@@ -29,6 +29,7 @@
 #include <algorithm>
 
 // md4qt include.
+#include <md4qt/src/utils.h>
 #include <md4qt/src/yaml_parser.h>
 
 namespace MdEditor
@@ -228,10 +229,9 @@ SyntaxVisitor::SyntaxVisitor(const SyntaxVisitor &other)
 SyntaxVisitor &SyntaxVisitor::operator=(const SyntaxVisitor &other)
 {
     if (this != &other) {
-        m_cache = other.m_cache;
-        m_skipInCache = other.m_skipInCache;
-        m_anchors = other.m_anchors;
-        m_doc = other.m_doc;
+        cache() = other.cache();
+        skipInCache() = other.skipInCache();
+        anchors() = other.anchors();
         *m_d = *other.m_d;
     }
 
@@ -896,7 +896,7 @@ void SyntaxVisitor::onImage(MD::Image *i)
 void SyntaxVisitor::onFootnoteRef(MD::FootnoteRef *ref)
 {
     if (m_d->m_colors.m_enabled) {
-        if (m_doc->footnotesMap().find(ref->id()) != m_doc->footnotesMap().cend()) {
+        if (doc()->footnotesMap().find(ref->id()) != doc()->footnotesMap().cend()) {
             QTextCharFormat format;
             format.setForeground(m_d->m_colors.m_linkColor);
             format.setFont(m_d->styleFont(ref->opts() | m_d->m_additionalStyle));
