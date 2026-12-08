@@ -70,7 +70,13 @@ set(LIB_SRC
     widgets.cpp
     preview_settings.h
     preview_settings.cpp
-    preview_settings.ui)
+    preview_settings.ui
+    blocks/blockbase.cpp
+    blocks/blockbase.h
+    blocks/blockspane.cpp
+    blocks/blockspane.h
+    blocks/blockscollection.cpp
+    blocks/blockscollection.h)
 
 set(SRC main.cpp)
 
