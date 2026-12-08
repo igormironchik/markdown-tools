@@ -16,8 +16,23 @@ namespace MdEditor
 BlockBase::BlockBase(QWidget *parent)
     : QWidget(parent)
 {
+    QSizePolicy policy(QSizePolicy::Preferred, QSizePolicy::Fixed);
+    policy.setHeightForWidth(true);
+    setSizePolicy(policy);
 }
 
 BlockBase::~BlockBase() = default;
+
+QSize BlockBase::sizeHint() const
+{
+    return minimumSizeHint();
+}
+
+QSize BlockBase::minimumSizeHint() const
+{
+    static const int s_defaultWidth = 600;
+
+    return QSize(s_defaultWidth, heightForWidth(s_defaultWidth));
+}
 
 } /* namespace MdEditor */

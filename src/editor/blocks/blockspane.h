@@ -12,6 +12,10 @@
 #include <QVector>
 #include <QWidget>
 
+QT_BEGIN_NAMESPACE
+class QVBoxLayout;
+QT_END_NAMESPACE
+
 namespace MdEditor
 {
 
@@ -39,10 +43,14 @@ public:
     //! \return Index of the block.
     qsizetype blockIndex(BlockBase *child) override;
 
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+
 private:
     Q_DISABLE_COPY(BlocksPane)
 
     QVector<BlockBase *> m_children;
+    QVBoxLayout *m_layout = nullptr;
 }; // class BlocksPane
 
 } /* namespace MdEditor */

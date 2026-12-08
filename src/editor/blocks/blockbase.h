@@ -24,6 +24,9 @@ public:
     BlockBase(QWidget *parent);
     ~BlockBase() override;
 
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+
 private:
     Q_DISABLE_COPY(BlockBase)
 }; // class BlockBase

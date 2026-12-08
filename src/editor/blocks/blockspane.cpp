@@ -7,6 +7,9 @@
 #include "blockspane.h"
 #include "blockbase.h"
 
+// Qt include.
+#include <QVBoxLayout>
+
 namespace MdEditor
 {
 
@@ -16,7 +19,13 @@ namespace MdEditor
 
 BlocksPane::BlocksPane(QWidget *parent)
     : QWidget(parent)
+    , m_layout(new QVBoxLayout(this))
 {
+    m_layout->setContentsMargins(0, 0, 0, 0);
+    m_layout->setSpacing(0);
+    QSizePolicy policy(QSizePolicy::Preferred, QSizePolicy::Fixed);
+    policy.setHeightForWidth(true);
+    setSizePolicy(policy);
 }
 
 BlocksPane::~BlocksPane() = default;
@@ -25,6 +34,10 @@ void BlocksPane::appendBlock(BlockBase *child)
 {
     child->setParent(this);
     m_children.append(child);
+    m_layout->addWidget(child);
+
+    adjustSize();
+    update();
 }
 
 void BlocksPane::insertBlockAt(qsizetype idx,
@@ -32,12 +45,20 @@ void BlocksPane::insertBlockAt(qsizetype idx,
 {
     child->setParent(this);
     m_children.insert(idx, child);
+    m_layout->insertWidget(idx, child);
+
+    adjustSize();
+    update();
 }
 
 BlockBase *BlocksPane::takeBlockAt(qsizetype idx)
 {
     auto ret = m_children.takeAt(idx);
+    m_layout->removeWidget(ret);
     ret->setParent(nullptr);
+
+    adjustSize();
+    update();
 
     return ret;
 }
@@ -45,6 +66,18 @@ BlockBase *BlocksPane::takeBlockAt(qsizetype idx)
 qsizetype BlocksPane::blockIndex(BlockBase *child)
 {
     return m_children.indexOf(child);
+}
+
+QSize BlocksPane::sizeHint() const
+{
+    return minimumSizeHint();
+}
+
+QSize BlocksPane::minimumSizeHint() const
+{
+    static const int s_defaultWidth = 600;
+
+    return QSize(s_defaultWidth, heightForWidth(s_defaultWidth));
 }
 
 } /* namespace MdEditor */
