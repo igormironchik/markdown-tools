@@ -222,7 +222,7 @@ MainWindow::getFile(const QString &path)
 
 void MainWindow::openFile(const QString &path)
 {
-    if (m_d->m_loadAllFlag) {
+    if (isTextEditingMode() && m_d->m_loadAllFlag) {
         loadAllLinkedFilesImpl();
     }
 
@@ -235,31 +235,42 @@ void MainWindow::openFile(const QString &path)
         return;
     }
 
-    m_d->m_preview->stop();
     m_d->m_isDefaultFile = false;
-    m_d->m_editor->enableAutoSave(false);
-    m_d->m_editor->setDocName(path);
-    const auto wd = QFileInfo(path).absoluteDir().absolutePath();
-    m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
-    onWorkingDirectoryChange(wd);
-
-    m_d->m_editor->setText(f->readAll());
-    m_d->m_editor->enableAutoSave(true);
-    f->close();
-    updateWindowTitle();
-    m_d->m_editor->setFocus();
-    m_d->m_editor->document()->clearUndoRedoStacks();
-    m_d->m_editor->document()->setModified(autosavedLoaded);
-    onCursorPositionChanged();
-    m_d->m_loadAllAction->setEnabled(true);
     m_d->m_rootFilePath = path;
 
     if (m_d->m_convertToPdfAction) {
         m_d->m_convertToPdfAction->setEnabled(true);
     }
 
-    closeAllLinkedFiles();
-    updateLoadAllLinkedFilesMenuText();
+    if (isTextEditingMode()) {
+        m_d->m_preview->stop();
+        m_d->m_editor->enableAutoSave(false);
+        m_d->m_editor->setDocName(path);
+        const auto wd = QFileInfo(path).absoluteDir().absolutePath();
+        m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
+        onWorkingDirectoryChange(wd);
+
+        m_d->m_editor->setText(f->readAll());
+        m_d->m_editor->enableAutoSave(true);
+        f->close();
+        updateWindowTitle();
+        m_d->m_editor->setFocus();
+        m_d->m_editor->document()->clearUndoRedoStacks();
+        m_d->m_editor->document()->setModified(autosavedLoaded);
+        onCursorPositionChanged();
+        m_d->m_loadAllAction->setEnabled(true);
+
+        closeAllLinkedFiles();
+        updateLoadAllLinkedFilesMenuText();
+    } else {
+        const auto wd = QFileInfo(path).absoluteDir().absolutePath();
+        m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
+        onWorkingDirectoryChange(wd);
+
+        m_d->m_pane->load(path, f->readAll(), wd);
+        f->close();
+    }
+
     m_d->initMarkdownMenu();
 
     setWindowModified(autosavedLoaded);
@@ -292,27 +303,36 @@ void MainWindow::onFileNew()
         }
     }
 
-    m_d->m_preview->stop();
     m_d->m_isDefaultFile = true;
-    m_d->m_editor->setDocName(s_defaultFileName);
-    m_d->m_editor->setText({});
-    m_d->m_editor->document()->setModified(false);
-    m_d->m_editor->document()->clearUndoRedoStacks();
-    updateWindowTitle();
-
     const auto wd = QStandardPaths::standardLocations(QStandardPaths::HomeLocation).constFirst();
-    m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
-    onWorkingDirectoryChange(wd);
-    onCursorPositionChanged();
-    m_d->m_loadAllAction->setEnabled(false);
-    m_d->m_rootFilePath.clear();
 
     if (m_d->m_convertToPdfAction) {
         m_d->m_convertToPdfAction->setEnabled(false);
     }
 
-    closeAllLinkedFiles();
-    updateLoadAllLinkedFilesMenuText();
+    if (isTextEditingMode()) {
+        m_d->m_preview->stop();
+        m_d->m_editor->setDocName(s_defaultFileName);
+        m_d->m_editor->setText({});
+        m_d->m_editor->document()->setModified(false);
+        m_d->m_editor->document()->clearUndoRedoStacks();
+    } else {
+        m_d->m_pane->load(s_defaultFileName, QString(), wd);
+    }
+
+    updateWindowTitle();
+
+    m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
+    onWorkingDirectoryChange(wd);
+
+    if (isTextEditingMode()) {
+        onCursorPositionChanged();
+        m_d->m_loadAllAction->setEnabled(false);
+        m_d->m_rootFilePath.clear();
+        closeAllLinkedFiles();
+        updateLoadAllLinkedFilesMenuText();
+    }
+
     m_d->initMarkdownMenu();
 
     setWindowModified(false);
@@ -364,7 +384,7 @@ void MainWindow::onFileSave()
         return;
     }
 
-    QFile f(m_d->m_editor->docName());
+    QFile f(isTextEditingMode() ? m_d->m_editor->docName() : m_d->m_pane->docName());
     if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
         QMessageBox::warning(this,
                              windowTitle(),
@@ -374,16 +394,20 @@ void MainWindow::onFileSave()
         return;
     }
 
-    f.write(m_d->m_editor->content().toUtf8());
+    f.write(isTextEditingMode() ? m_d->m_editor->content().toUtf8() : m_d->m_pane->markdownContent().toUtf8());
     f.close();
 
-    m_d->m_editor->document()->setModified(false);
-    m_d->m_editor->fileWasSaved();
-    m_d->m_editor->clearAutoListStateOnAllBlocks();
+    if (isTextEditingMode()) {
+        m_d->m_editor->document()->setModified(false);
+        m_d->m_editor->fileWasSaved();
+        m_d->m_editor->clearAutoListStateOnAllBlocks();
+    }
 
     updateWindowTitle();
 
-    m_d->runWhenEditorReady(std::bind(&MainWindow::onEditorReady, this));
+    if (isTextEditingMode()) {
+        m_d->runWhenEditorReady(std::bind(&MainWindow::onEditorReady, this));
+    }
 }
 
 void MainWindow::onFileSaveAs()
@@ -399,26 +423,34 @@ void MainWindow::onFileSaveAs()
         return;
     }
 
-    m_d->m_editor->fileWasSaved();
     m_d->m_isDefaultFile = false;
-    m_d->m_editor->setDocName(dialog.selectedFiles().constFirst());
-    const auto wd = QFileInfo(m_d->m_editor->docName()).absoluteDir().absolutePath();
-    m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
-    m_d->m_rootFilePath = m_d->m_editor->docName();
 
     if (m_d->m_convertToPdfAction) {
         m_d->m_convertToPdfAction->setEnabled(true);
     }
 
+    const auto fileName = dialog.selectedFiles().constFirst();
+
+    if (isTextEditingMode()) {
+        m_d->m_editor->fileWasSaved();
+        m_d->m_editor->setDocName(fileName);
+    }
+
+    const auto wd = QFileInfo(fileName).absoluteDir().absolutePath();
+    m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
+    m_d->m_rootFilePath = fileName;
+
     onFileSave();
 
     onWorkingDirectoryChange(wd);
 
-    closeAllLinkedFiles();
+    if (isTextEditingMode()) {
+        closeAllLinkedFiles();
 
-    updateLoadAllLinkedFilesMenuText();
+        updateLoadAllLinkedFilesMenuText();
 
-    m_d->m_editor->fileWasSaved();
+        m_d->m_editor->fileWasSaved();
+    }
 }
 
 void MainWindow::closeEvent(QCloseEvent *e)
@@ -1055,10 +1087,6 @@ void MainWindow::onModeChange()
         m_d->m_editor->document()->setModified(false);
         m_d->m_editor->document()->clearUndoRedoStacks();
         m_d->m_editor->fileWasSaved();
-        m_d->m_pane->load(m_d->m_rootFilePath.isEmpty() ? s_defaultFileName : m_d->m_rootFilePath,
-                          m_d->m_workingDirectoryWidget->isRelative()
-                              ? m_d->m_workingDirectoryWidget->workingDirectory()
-                              : m_d->m_workingDirectoryWidget->fullPath());
     } else {
         m_d->m_modeAction->setIcon(
             QIcon::fromTheme(QStringLiteral("code-block"), QIcon(QStringLiteral(":/res/img/code-block.png"))));
@@ -1066,14 +1094,14 @@ void MainWindow::onModeChange()
         enableTextEditingActions(true);
         m_d->m_stack->setCurrentIndex(0);
         m_d->m_pane->stop();
+    }
 
-        if (!m_d->m_rootFilePath.isEmpty()) {
-            const auto wd = m_d->m_workingDirectoryWidget->workingDirectory();
-            openFile(m_d->m_rootFilePath);
-            onWorkingDirectoryChange(wd);
-        } else {
-            onFileNew();
-        }
+    if (!m_d->m_rootFilePath.isEmpty()) {
+        const auto wd = m_d->m_workingDirectoryWidget->workingDirectory();
+        openFile(m_d->m_rootFilePath);
+        onWorkingDirectoryChange(wd);
+    } else {
+        onFileNew();
     }
 
     setWindowModified(false);

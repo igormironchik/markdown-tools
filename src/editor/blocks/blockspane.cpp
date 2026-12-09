@@ -80,7 +80,18 @@ QSize BlocksPane::minimumSizeHint() const
     return QSize(s_defaultWidth, heightForWidth(s_defaultWidth));
 }
 
+const QString &BlocksPane::docName() const
+{
+    return m_docName;
+}
+
+QString BlocksPane::markdownContent() const
+{
+    return QString();
+}
+
 void BlocksPane::load(const QString &path,
+                      const QString &markdown,
                       const QString &wd)
 {
 }

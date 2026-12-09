@@ -46,9 +46,15 @@ public:
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
 
+    //! \return Current file name.
+    const QString &docName() const;
+    //! \return Markdown content.
+    QString markdownContent() const;
+
 public Q_SLOTS:
     //! Load the document.
     void load(const QString &path,
+              const QString &markdown,
               const QString &wd);
     //! Clear pane.
     void stop();
@@ -58,6 +64,7 @@ private:
 
     QVector<BlockBase *> m_children;
     QVBoxLayout *m_layout = nullptr;
+    QString m_docName;
 }; // class BlocksPane
 
 } /* namespace MdEditor */
