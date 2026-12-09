@@ -317,6 +317,13 @@ void MainWindowPrivate::initUi()
         &QWidget::close);
 
     m_editMenuAction = m_q->menuBar()->addAction(MainWindow::tr("&Edit"));
+
+    m_editBlocksMenuAction = m_q->menuBar()->addAction(MainWindow::tr("&Edit"));
+    m_blocksEditMenu = new QMenu(m_q->menuBar());
+    m_editBlocksMenuAction->setMenu(m_blocksEditMenu);
+    m_editBlocksMenuAction->setVisible(false);
+    m_editBlocksMenuAction->setEnabled(false);
+
     m_toggleFindAction =
         new QAction(QIcon::fromTheme(QStringLiteral("edit-find"), QIcon(QStringLiteral(":/res/img/edit-find.png"))),
                     MainWindow::tr("Find/Replace"),

@@ -124,6 +124,7 @@ struct MainWindowPrivate {
     QAction *m_toggleFindWebAction = nullptr;
     QAction *m_toggleGoToLineAction = nullptr;
     QAction *m_editMenuAction = nullptr;
+    QAction *m_editBlocksMenuAction = nullptr;
     QAction *m_loadAllSeparatorAction = nullptr;
     QAction *m_loadAllAction = nullptr;
     QAction *m_viewAction = nullptr;
@@ -148,6 +149,7 @@ struct MainWindowPrivate {
 #endif
     QMenu *m_actionMenu = nullptr;
     QMenu *m_standardEditMenu = nullptr;
+    QMenu *m_blocksEditMenu = nullptr;
     QMenu *m_settingsMenu = nullptr;
     QMenu *m_formatMenu = nullptr;
     QToolButton *m_backBtn = nullptr;

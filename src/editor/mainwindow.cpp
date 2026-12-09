@@ -1022,6 +1022,8 @@ void MainWindow::enableTextEditingActions(bool on)
     m_d->m_pinSeparator->setVisible(on);
     m_d->m_labelSeparator->setVisible(on);
     m_d->m_cursorPosLabel->setVisible(on);
+    m_d->m_editBlocksMenuAction->setVisible(!on);
+    m_d->m_editBlocksMenuAction->setEnabled(!on);
 }
 
 void MainWindow::onModeChange()
