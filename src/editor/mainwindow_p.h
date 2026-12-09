@@ -140,6 +140,9 @@ struct MainWindowPrivate {
     QAction *m_modeAction = nullptr;
     QAction *m_mdStandardAction = nullptr;
     QAction *m_refreshAction = nullptr;
+    QAction *m_toggleLineNumbersAction = nullptr;
+    QAction *m_toggleUnprintableCharacters = nullptr;
+    QAction *m_settingsSeparator = nullptr;
 #if defined(Q_OS_WIN) && defined(MD_BREEZE)
     QAction *m_themeAction = nullptr;
 #endif

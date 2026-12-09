@@ -1006,6 +1006,17 @@ void MainWindow::enableTextEditingActions(bool on)
     m_d->m_loadAllSeparatorAction->setEnabled(on);
     m_d->m_loadAllAction->setVisible(on);
     m_d->m_loadAllAction->setEnabled(on);
+    m_d->m_editMenuAction->setVisible(on);
+    m_d->m_editMenuAction->setEnabled(on);
+    m_d->m_toggleFindAction->setEnabled(on);
+    m_d->m_toggleFindWebAction->setEnabled(on);
+    m_d->m_toggleGoToLineAction->setEnabled(on);
+    m_d->m_formatMenu->menuAction()->setVisible(on);
+    m_d->m_formatMenu->menuAction()->setEnabled(on);
+    m_d->m_tabAction->setEnabled(on);
+    m_d->m_backtabAction->setEnabled(on);
+    m_d->m_toggleLineNumbersAction->setVisible(on);
+    m_d->m_toggleLineNumbersAction->setEnabled(on);
 }
 
 void MainWindow::onModeChange()

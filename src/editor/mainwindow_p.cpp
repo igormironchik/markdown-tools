@@ -418,26 +418,26 @@ void MainWindowPrivate::initUi()
     QObject::connect(m_orientAction, &QAction::triggered, m_q, &MainWindow::onChangeOrient);
 
     m_settingsMenu = m_q->menuBar()->addMenu(MainWindow::tr("&Settings"));
-    auto toggleLineNumbersAction =
+    m_toggleLineNumbersAction =
         new QAction(QIcon::fromTheme(QStringLiteral("view-table-of-contents-ltr"),
                                      QIcon(QStringLiteral(":/res/img/view-table-of-contents-ltr.png"))),
                     MainWindow::tr("Show Line Numbers"),
                     m_q);
-    toggleLineNumbersAction->setCheckable(true);
-    toggleLineNumbersAction->setShortcut(MainWindow::tr("Alt+L"));
-    toggleLineNumbersAction->setChecked(true);
-    m_settingsMenu->addAction(toggleLineNumbersAction);
+    m_toggleLineNumbersAction->setCheckable(true);
+    m_toggleLineNumbersAction->setShortcut(MainWindow::tr("Alt+L"));
+    m_toggleLineNumbersAction->setChecked(true);
+    m_settingsMenu->addAction(m_toggleLineNumbersAction);
 
-    auto toggleUnprintableCharacters = new QAction(
+    m_toggleUnprintableCharacters = new QAction(
         QIcon::fromTheme(QStringLiteral("character-set"), QIcon(QStringLiteral(":/res/img/character-set.png"))),
         MainWindow::tr("Show Tabs/Spaces"),
         m_q);
-    toggleUnprintableCharacters->setCheckable(true);
-    toggleUnprintableCharacters->setShortcut(MainWindow::tr("Alt+T"));
-    toggleUnprintableCharacters->setChecked(true);
-    m_settingsMenu->addAction(toggleUnprintableCharacters);
+    m_toggleUnprintableCharacters->setCheckable(true);
+    m_toggleUnprintableCharacters->setShortcut(MainWindow::tr("Alt+T"));
+    m_toggleUnprintableCharacters->setChecked(true);
+    m_settingsMenu->addAction(m_toggleUnprintableCharacters);
 
-    m_settingsMenu->addSeparator();
+    m_settingsSeparator = m_settingsMenu->addSeparator();
 
     m_settingsMenu->addAction(QIcon::fromTheme(QStringLiteral("format-font-size-less"),
                                                QIcon(QStringLiteral(":/res/img/format-font-size-less.png"))),
@@ -577,8 +577,8 @@ void MainWindowPrivate::initUi()
                      &Editor::lineNumberContextMenuRequested,
                      m_q,
                      &MainWindow::onLineNumberContextMenuRequested);
-    QObject::connect(toggleLineNumbersAction, &QAction::toggled, m_editor, &Editor::showLineNumbers);
-    QObject::connect(toggleUnprintableCharacters, &QAction::toggled, m_editor, &Editor::showUnprintableCharacters);
+    QObject::connect(m_toggleLineNumbersAction, &QAction::toggled, m_editor, &Editor::showLineNumbers);
+    QObject::connect(m_toggleUnprintableCharacters, &QAction::toggled, m_editor, &Editor::showUnprintableCharacters);
     QObject::connect(m_toggleFindAction, &QAction::triggered, m_q, &MainWindow::onFind);
     QObject::connect(m_toggleFindWebAction, &QAction::triggered, m_q, &MainWindow::onFindWeb);
     QObject::connect(m_toggleGoToLineAction, &QAction::triggered, m_q, &MainWindow::onGoToLine);
