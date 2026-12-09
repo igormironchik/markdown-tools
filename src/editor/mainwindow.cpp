@@ -1346,9 +1346,7 @@ void MainWindow::readCfg()
 
     const auto viewMode = s.value(s_viewMode, s_editingMode).toString();
     if (m_d->m_startupState.m_mode.isEmpty()) {
-        if (viewMode == s_blocksMode) {
-            m_d->m_modeAction->trigger();
-        }
+        m_d->m_startupState.m_mode = viewMode;
     }
 
     s.beginGroup(s_font);
