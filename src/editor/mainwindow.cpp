@@ -2142,30 +2142,37 @@ void MainWindow::updateLoadAllLinkedFilesMenuText()
     }
 }
 
+void MainWindow::enablePreviewActions(bool on)
+{
+    m_d->m_settingsMenu->menuAction()->setVisible(on);
+    m_d->m_editMenuAction->setVisible(on);
+    m_d->m_saveAction->setVisible(on);
+    m_d->m_saveAction->setEnabled(on);
+    m_d->m_saveAsAction->setVisible(on);
+    m_d->m_saveAsAction->setEnabled(on);
+    m_d->m_toggleFindAction->setEnabled(on);
+    m_d->m_toggleGoToLineAction->setEnabled(on);
+    m_d->m_newAction->setVisible(on);
+    m_d->m_newAction->setEnabled(on);
+    m_d->m_editor->setVisible(on);
+    m_d->m_livePreviewAction->setVisible(on);
+    m_d->m_livePreviewAction->setEnabled(on);
+    m_d->m_orientAction->setVisible(on);
+    m_d->m_orientAction->setEnabled(on);
+    m_d->m_formatMenu->menuAction()->setEnabled(on);
+    m_d->m_formatMenu->menuAction()->setVisible(on);
+    m_d->m_mdStandardAction->setEnabled(on);
+    m_d->m_actionMenu->menuAction()->setVisible(on);
+    m_d->m_editor->setEnabled(on);
+}
+
 void MainWindow::onTogglePreviewAction(bool checked)
 {
     m_d->m_previewMode = checked;
 
     if (checked) {
-        m_d->m_settingsMenu->menuAction()->setVisible(false);
-        m_d->m_editMenuAction->setVisible(false);
-        m_d->m_saveAction->setVisible(false);
-        m_d->m_saveAction->setEnabled(false);
-        m_d->m_saveAsAction->setVisible(false);
-        m_d->m_saveAsAction->setEnabled(false);
-        m_d->m_toggleFindAction->setEnabled(false);
-        m_d->m_toggleGoToLineAction->setEnabled(false);
-        m_d->m_newAction->setVisible(false);
-        m_d->m_newAction->setEnabled(false);
-        m_d->m_editor->setVisible(false);
-        m_d->m_livePreviewAction->setVisible(false);
-        m_d->m_livePreviewAction->setEnabled(false);
-        m_d->m_orientAction->setVisible(false);
-        m_d->m_orientAction->setEnabled(false);
-        m_d->m_formatMenu->menuAction()->setEnabled(false);
-        m_d->m_formatMenu->menuAction()->setVisible(false);
+        enablePreviewActions(false);
         m_d->m_sidebarPanel->hide();
-        m_d->m_mdStandardAction->setEnabled(false);
         m_d->m_tabEditorSplitter->handle(1)->setCursor(Qt::ArrowCursor);
         m_d->m_editorPreviewSplitter->handle(1)->setCursor(Qt::ArrowCursor);
         m_d->m_cursorPosLabel->hide();
@@ -2181,30 +2188,10 @@ void MainWindow::onTogglePreviewAction(bool checked)
         m_d->m_editorPreviewSplitter->handle(1)->setVisible(false);
         m_d->m_tabEditorSplitter->handle(1)->setEnabled(false);
         m_d->m_tabEditorSplitter->handle(1)->setVisible(false);
-
-        m_d->m_actionMenu->menuAction()->setVisible(false);
-        m_d->m_editor->setEnabled(false);
     } else {
-        m_d->m_settingsMenu->menuAction()->setVisible(true);
-        m_d->m_editMenuAction->setVisible(true);
-        m_d->m_saveAction->setVisible(true);
-        m_d->m_saveAction->setEnabled(true);
-        m_d->m_saveAsAction->setVisible(true);
-        m_d->m_saveAsAction->setEnabled(true);
-        m_d->m_toggleFindAction->setEnabled(true);
-        m_d->m_toggleGoToLineAction->setEnabled(true);
-        m_d->m_newAction->setVisible(true);
-        m_d->m_newAction->setEnabled(true);
-        m_d->m_orientAction->setVisible(true);
-        m_d->m_orientAction->setEnabled(true);
-        m_d->m_editor->setVisible(true);
-        m_d->m_sidebarPanel->show();
-        m_d->m_livePreviewAction->setVisible(true);
-        m_d->m_livePreviewAction->setEnabled(true);
-        m_d->m_formatMenu->menuAction()->setEnabled(true);
-        m_d->m_formatMenu->menuAction()->setVisible(true);
-        m_d->m_mdStandardAction->setEnabled(true);
+        enablePreviewActions(true);
 
+        m_d->m_sidebarPanel->show();
         m_d->m_cursorPosLabel->show();
 
         if (m_d->m_loadAllFlag) {
@@ -2217,7 +2204,6 @@ void MainWindow::onTogglePreviewAction(bool checked)
 
         setStateOfEditorPreviewSplitter(false);
 
-        m_d->m_editor->setEnabled(true);
         m_d->m_editor->setFocus();
     }
 

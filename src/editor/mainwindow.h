@@ -178,6 +178,8 @@ private:
     bool isTextEditingMode() const;
     //! Enable/disable actions not needed in blocks mode.
     void enableTextEditingActions(bool on);
+    //! Enable/disable actions not needed in preview mode.
+    void enablePreviewActions(bool on);
 
 private:
     //! \return Is document was changed?
