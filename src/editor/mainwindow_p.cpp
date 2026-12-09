@@ -557,9 +557,11 @@ void MainWindowPrivate::initUi()
     QObject::connect(m_pinPreviewEditor, &QToolButton::toggled, m_q, &MainWindow::onPinPreviewEditor);
 
     m_q->statusBar()->addPermanentWidget(m_pinPreviewEditor);
-    m_q->statusBar()->addPermanentWidget(makeSeparator());
+    m_pinSeparator = makeSeparator();
+    m_q->statusBar()->addPermanentWidget(m_pinSeparator);
     m_q->statusBar()->addPermanentWidget(m_workingDirectoryWidget);
-    m_q->statusBar()->addPermanentWidget(makeSeparator());
+    m_labelSeparator = makeSeparator();
+    m_q->statusBar()->addPermanentWidget(m_labelSeparator);
     m_q->statusBar()->addPermanentWidget(m_cursorPosLabel);
     m_workingDirectoryWidget->hide();
 

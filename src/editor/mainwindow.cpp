@@ -1017,6 +1017,11 @@ void MainWindow::enableTextEditingActions(bool on)
     m_d->m_backtabAction->setEnabled(on);
     m_d->m_toggleLineNumbersAction->setVisible(on);
     m_d->m_toggleLineNumbersAction->setEnabled(on);
+    m_d->m_pinPreviewEditor->setVisible(on);
+    m_d->m_pinPreviewEditor->setEnabled(on);
+    m_d->m_pinSeparator->setVisible(on);
+    m_d->m_labelSeparator->setVisible(on);
+    m_d->m_cursorPosLabel->setVisible(on);
 }
 
 void MainWindow::onModeChange()
