@@ -49,8 +49,8 @@ struct StartupState {
     QString m_workingDir;
     //! Should all linked files be loaded on startup?
     bool m_loadAllLinked;
-    //! Should editor be opened in preview mode?
-    bool m_previewMode;
+    //! Startup mode.
+    QString m_mode;
 }; // strucy StartupState
 
 //

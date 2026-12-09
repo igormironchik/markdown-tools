@@ -24,6 +24,10 @@ QT_END_NAMESPACE
 namespace MdEditor
 {
 
+static const QString s_editingMode = QStringLiteral("editor");
+static const QString s_previewMode = QStringLiteral("preview");
+static const QString s_blocksMode = QStringLiteral("blocks");
+
 //
 // MainWindow
 //

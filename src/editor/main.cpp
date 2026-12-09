@@ -46,10 +46,12 @@ int main(int argc,
     parser.setApplicationDescription(QStringLiteral("Markdown editor and viewer."));
     parser.addHelpOption();
     parser.addPositionalArgument(QStringLiteral("markdown"), QStringLiteral("Markdown file to open."));
-    QCommandLineOption view(QStringList()
-                                << "v"
-                                << "view",
-                            QStringLiteral("Open Markdown file in view (HTML preview) mode."));
+    QCommandLineOption mode(
+        QStringList()
+            << "m"
+            << "mode",
+        QStringLiteral("Mode of the application."),
+        QStringLiteral("%1|%2|%3").arg(MdEditor::s_editingMode, MdEditor::s_previewMode, MdEditor::s_blocksMode));
     QCommandLineOption all(QStringList()
                                << "a"
                                << "all",
@@ -59,7 +61,7 @@ int main(int argc,
                                       << "working-directory",
                                   QStringLiteral("Use set working directory."),
                                   QStringLiteral("dir"));
-    parser.addOption(view);
+    parser.addOption(mode);
     parser.addOption(all);
     parser.addOption(workingDir);
 
@@ -94,7 +96,7 @@ int main(int argc,
     const auto screenSize = app.primaryScreen()->availableGeometry().size();
     w.resize(qRound((double)screenSize.width() * 0.85), qRound((double)screenSize.height() * 0.85));
 
-    if (parser.isSet(view) && fileName.isEmpty()) {
+    if (parser.isSet(mode) && parser.value(mode) == MdEditor::s_previewMode && fileName.isEmpty()) {
         qDebug() << QStringLiteral("File name was not specified.");
 
         return 0;
@@ -110,7 +112,7 @@ int main(int argc,
     state.m_fileName = fileName;
     state.m_workingDir = parser.value(workingDir);
     state.m_loadAllLinked = parser.isSet(all);
-    state.m_previewMode = parser.isSet(view);
+    state.m_mode = parser.isSet(mode) ? parser.value(mode) : MdEditor::s_editingMode;
 
     w.setStartupState(state);
 

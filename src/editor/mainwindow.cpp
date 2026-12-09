@@ -1843,8 +1843,10 @@ void MainWindow::onFirstTimeShown()
         setWorkingDirectory(m_d->m_startupState.m_workingDir);
     }
 
-    if (m_d->m_startupState.m_loadAllLinked) {
-        loadAllLinkedFiles();
+    if (m_d->m_startupState.m_mode != s_blocksMode) {
+        if (m_d->m_startupState.m_loadAllLinked) {
+            loadAllLinkedFiles();
+        }
     }
 
     if (!m_d->m_horizontalOrient) {
@@ -1852,8 +1854,10 @@ void MainWindow::onFirstTimeShown()
         onChangeOrient();
     }
 
-    if (m_d->m_startupState.m_previewMode) {
+    if (m_d->m_startupState.m_mode == s_previewMode) {
         openInPreviewMode();
+    } else if (m_d->m_startupState.m_mode == s_blocksMode) {
+        m_d->m_modeAction->trigger();
     }
 
     connect(m_d->m_editor->document(), &QTextDocument::modificationChanged, this, &MainWindow::setWindowModified);
