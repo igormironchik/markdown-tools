@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "mainwindow.h"
+#include "blocks/blockspane.h"
 #include "colorsdlg.h"
 #include "const.h"
 #include "find.h"
@@ -30,6 +31,7 @@
 #include <QSettings>
 #include <QSortFilterProxyModel>
 #include <QSplitter>
+#include <QStackedWidget>
 #include <QStandardPaths>
 #include <QStatusBar>
 #include <QStyleFactory>
@@ -983,6 +985,73 @@ void MainWindow::onMermaidReady(QHash<QString,
                                       QString> svg)
 {
     HtmlConv::setMmdSvg(svg);
+}
+
+bool MainWindow::isTextEditingMode() const
+{
+    return m_d->m_stack->currentIndex() == 0;
+}
+
+void MainWindow::onModeChange()
+{
+    if (isModified()) {
+        QMessageBox::StandardButton button = QMessageBox::question(
+            this,
+            windowTitle(),
+            tr("You have unsaved changes. Save the document? Otherwise, all changes will be lost."),
+            QMessageBox::Yes | QMessageBox::No,
+            QMessageBox::Yes);
+
+        if (button == QMessageBox::Yes) {
+            onFileSave();
+        }
+
+        closeAllLinkedFiles();
+        updateLoadAllLinkedFilesMenuText();
+    }
+
+    if (isTextEditingMode()) {
+        m_d->m_modeAction->setIcon(
+            QIcon::fromTheme(QStringLiteral("text-field"), QIcon(QStringLiteral(":/res/img/text-field.png"))));
+        m_d->m_modeAction->setText(tr("Switch To Text Editor"));
+        m_d->m_viewAction->setVisible(false);
+        m_d->m_livePreviewAction->setVisible(false);
+        m_d->m_orientAction->setVisible(false);
+        m_d->m_modeSeparator->setVisible(false);
+        m_d->m_stack->setCurrentIndex(1);
+        m_d->m_preview->stop();
+        m_d->m_editor->setText({});
+        m_d->m_editor->document()->setModified(false);
+        m_d->m_editor->document()->clearUndoRedoStacks();
+        m_d->m_editor->fileWasSaved();
+        m_d->m_pane->load(m_d->m_rootFilePath.isEmpty() ? s_defaultFileName : m_d->m_rootFilePath,
+                          m_d->m_workingDirectoryWidget->isRelative()
+                              ? m_d->m_workingDirectoryWidget->workingDirectory()
+                              : m_d->m_workingDirectoryWidget->fullPath());
+    } else {
+        m_d->m_modeAction->setIcon(
+            QIcon::fromTheme(QStringLiteral("code-block"), QIcon(QStringLiteral(":/res/img/code-block.png"))));
+        m_d->m_modeAction->setText(tr("Switch To Block Editor"));
+        m_d->m_viewAction->setVisible(true);
+        m_d->m_livePreviewAction->setVisible(true);
+        m_d->m_orientAction->setVisible(true);
+        m_d->m_modeSeparator->setVisible(true);
+        m_d->m_stack->setCurrentIndex(0);
+        m_d->m_pane->stop();
+
+        if (!m_d->m_rootFilePath.isEmpty()) {
+            const auto wd = m_d->m_workingDirectoryWidget->workingDirectory();
+            openFile(m_d->m_rootFilePath);
+            onWorkingDirectoryChange(wd);
+        } else {
+            onFileNew();
+        }
+    }
+
+    setWindowModified(false);
+    updateWindowTitle();
+
+    m_d->initMarkdownMenu();
 }
 
 void MainWindow::onLineNumberContextMenuRequested(int lineNumber,

@@ -13,6 +13,8 @@ QT_BEGIN_NAMESPACE
 class QSplitter;
 class QTreeWidget;
 class QSortFilterProxyModel;
+class QStackedWidget;
+class QScrollArea;
 QT_END_NAMESPACE
 
 // Qt include.
@@ -33,6 +35,7 @@ class TabWidget;
 class WorkingDirectoryWidget;
 class TocTreeView;
 class TocModel;
+class BlocksPane;
 
 //
 // StartupState
@@ -101,6 +104,9 @@ struct MainWindowPrivate {
     Editor *m_editor = nullptr;
     WebView *m_preview = nullptr;
     PreviewPage *m_page = nullptr;
+    QStackedWidget *m_stack = nullptr;
+    QScrollArea *m_scroll = nullptr;
+    BlocksPane *m_pane = nullptr;
     QSplitter *m_tabEditorSplitter = nullptr;
     QSplitter *m_editorPreviewSplitter = nullptr;
     QWidget *m_sidebarPanel = nullptr;
@@ -129,6 +135,8 @@ struct MainWindowPrivate {
     QAction *m_goBackAction = nullptr;
     QAction *m_goFwdAction = nullptr;
     QAction *m_orientAction = nullptr;
+    QAction *m_modeSeparator = nullptr;
+    QAction *m_modeAction = nullptr;
     QAction *m_mdStandardAction = nullptr;
     QAction *m_refreshAction = nullptr;
 #if defined(Q_OS_WIN) && defined(MD_BREEZE)

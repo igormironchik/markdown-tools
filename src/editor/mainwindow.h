@@ -127,6 +127,7 @@ private Q_SLOTS:
 #endif
     void onMermaidReady(QHash<QString,
                               QString> svg);
+    void onModeChange();
 
 private:
     template<class Func>
@@ -168,6 +169,9 @@ private:
     void updateStyle(bool updateHtml,
                      bool switchToDefaultColors,
                      bool doApplyTheme);
+
+    //! \return Is editor in text editing mode?
+    bool isTextEditingMode() const;
 
 private:
     //! \return Is document was changed?

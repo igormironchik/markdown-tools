@@ -80,4 +80,13 @@ QSize BlocksPane::minimumSizeHint() const
     return QSize(s_defaultWidth, heightForWidth(s_defaultWidth));
 }
 
+void BlocksPane::load(const QString &path,
+                      const QString &wd)
+{
+}
+
+void BlocksPane::stop()
+{
+}
+
 } /* namespace MdEditor */

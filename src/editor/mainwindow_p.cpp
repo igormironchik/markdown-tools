@@ -4,6 +4,7 @@
 */
 
 // md-editor include.
+#include "blocks/blockspane.h"
 #include "find.h"
 #include "findweb.h"
 #include "gotoline.h"
@@ -28,8 +29,10 @@
 #include <QFutureWatcher>
 #include <QHeaderView>
 #include <QMenuBar>
+#include <QScrollArea>
 #include <QSortFilterProxyModel>
 #include <QSplitter>
+#include <QStackedWidget>
 #include <QStatusBar>
 #include <QStringListModel>
 #include <QStyleHints>
@@ -185,8 +188,11 @@ void MainWindowPrivate::initUi()
 
     m_tocPanel->hide();
 
+    m_stack = new QStackedWidget(m_tabEditorSplitter);
+
     // Editor.
-    m_editorPreviewWidget = new QWidget(m_tabEditorSplitter);
+    m_editorPreviewWidget = new QWidget(m_stack);
+    m_stack->addWidget(m_editorPreviewWidget);
     auto editorPreviewLayout = new QVBoxLayout(m_editorPreviewWidget);
     m_editorPreviewSplitter = new QSplitter(m_editorPreviewWidget);
     m_editorPreviewSplitter->setOrientation(Qt::Orientation::Horizontal);
@@ -222,7 +228,7 @@ void MainWindowPrivate::initUi()
     m_findWeb->hide();
 
     m_tabEditorSplitter->addWidget(m_sidebarPanel);
-    m_tabEditorSplitter->addWidget(m_editorPreviewWidget);
+    m_tabEditorSplitter->addWidget(m_stack);
 
     this->m_tabEditorSplitter->handle(1)->setCursor(Qt::ArrowCursor);
 
@@ -245,6 +251,12 @@ void MainWindowPrivate::initUi()
                      m_q,
                      &MainWindow::onOpenFileInEditor,
                      Qt::QueuedConnection);
+
+    m_scroll = new QScrollArea(m_stack);
+    m_stack->addWidget(m_scroll);
+    m_scroll->setWidgetResizable(true);
+    m_pane = new BlocksPane(m_scroll);
+    m_scroll->setWidget(m_pane);
 
 #ifdef Q_OS_WIN
     m_mdPdfExe = QStringLiteral("md-pdf-gui.exe");
@@ -395,6 +407,13 @@ void MainWindowPrivate::initUi()
                                  m_q);
     m_orientAction->setShortcut(MainWindow::tr("Ctrl+Alt+S"));
     viewMenu->addAction(m_orientAction);
+    m_modeSeparator = viewMenu->addSeparator();
+    m_modeAction =
+        new QAction(QIcon::fromTheme(QStringLiteral("code-block"), QIcon(QStringLiteral(":/res/img/code-block.png"))),
+                    MainWindow::tr("Switch To Block Editor"),
+                    m_q);
+    m_modeAction->setShortcut(MainWindow::tr("Ctrl+B"));
+    viewMenu->addAction(m_modeAction);
 
     QObject::connect(m_orientAction, &QAction::triggered, m_q, &MainWindow::onChangeOrient);
 
@@ -573,6 +592,7 @@ void MainWindowPrivate::initUi()
     QObject::connect(m_editor, &QPlainTextEdit::cursorPositionChanged, m_q, &MainWindow::onCursorPositionChanged);
     QObject::connect(m_viewAction, &QAction::toggled, m_q, &MainWindow::onTogglePreviewAction);
     QObject::connect(m_livePreviewAction, &QAction::toggled, m_q, &MainWindow::onToggleLivePreviewAction);
+    QObject::connect(m_modeAction, &QAction::triggered, m_q, &MainWindow::onModeChange);
     QObject::connect(m_addTOCAction, &QAction::triggered, m_q, &MainWindow::onAddTOC);
     QObject::connect(m_tabs, &QTabWidget::tabBarClicked, m_q, &MainWindow::onTabClicked);
     QObject::connect(m_tocTree, &QTreeView::activated, m_q, &MainWindow::onTocClicked);

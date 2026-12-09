@@ -46,6 +46,13 @@ public:
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
 
+public Q_SLOTS:
+    //! Load the document.
+    void load(const QString &path,
+              const QString &wd);
+    //! Clear pane.
+    void stop();
+
 private:
     Q_DISABLE_COPY(BlocksPane)
 
