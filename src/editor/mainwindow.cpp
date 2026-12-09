@@ -129,14 +129,13 @@ void MainWindow::onWorkingDirectoryChange(const QString &)
 {
     QDir::setCurrent(m_d->m_workingDirectoryWidget->workingDirectory());
 
-    m_d->m_baseUrl =
-        QString("file:%1/")
-            .arg(QString(QUrl::toPercentEncoding(m_d->m_workingDirectoryWidget->workingDirectory(), "/\\:", {})));
-    m_d->m_page->setHtml(htmlContent(), m_d->m_baseUrl);
-    m_d->m_editor->onWorkingDirectoryChange(m_d->m_workingDirectoryWidget->workingDirectory(),
-                                            m_d->m_workingDirectoryWidget->useWorkingDir());
-
     if (isTextEditingMode()) {
+        m_d->m_baseUrl =
+            QString("file:%1/")
+                .arg(QString(QUrl::toPercentEncoding(m_d->m_workingDirectoryWidget->workingDirectory(), "/\\:", {})));
+        m_d->m_page->setHtml(htmlContent(), m_d->m_baseUrl);
+        m_d->m_editor->onWorkingDirectoryChange(m_d->m_workingDirectoryWidget->workingDirectory(),
+                                                m_d->m_workingDirectoryWidget->useWorkingDir());
         m_d->runWhenEditorReady(std::bind(&MainWindow::onEditorReady, this));
     }
 }
