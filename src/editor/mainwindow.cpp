@@ -992,6 +992,22 @@ bool MainWindow::isTextEditingMode() const
     return m_d->m_stack->currentIndex() == 0;
 }
 
+void MainWindow::enableTextEditingActions(bool on)
+{
+    m_d->m_viewAction->setVisible(on);
+    m_d->m_viewAction->setEnabled(on);
+    m_d->m_livePreviewAction->setVisible(on);
+    m_d->m_livePreviewAction->setEnabled(on);
+    m_d->m_orientAction->setVisible(on);
+    m_d->m_orientAction->setEnabled(on);
+    m_d->m_modeSeparator->setVisible(on);
+    m_d->m_modeSeparator->setEnabled(on);
+    m_d->m_loadAllSeparatorAction->setVisible(on);
+    m_d->m_loadAllSeparatorAction->setEnabled(on);
+    m_d->m_loadAllAction->setVisible(on);
+    m_d->m_loadAllAction->setEnabled(on);
+}
+
 void MainWindow::onModeChange()
 {
     if (isModified()) {
@@ -1014,10 +1030,7 @@ void MainWindow::onModeChange()
         m_d->m_modeAction->setIcon(
             QIcon::fromTheme(QStringLiteral("text-field"), QIcon(QStringLiteral(":/res/img/text-field.png"))));
         m_d->m_modeAction->setText(tr("Switch To Text Editor"));
-        m_d->m_viewAction->setVisible(false);
-        m_d->m_livePreviewAction->setVisible(false);
-        m_d->m_orientAction->setVisible(false);
-        m_d->m_modeSeparator->setVisible(false);
+        enableTextEditingActions(false);
         m_d->m_stack->setCurrentIndex(1);
         m_d->m_preview->stop();
         m_d->m_editor->setText({});
@@ -1032,10 +1045,7 @@ void MainWindow::onModeChange()
         m_d->m_modeAction->setIcon(
             QIcon::fromTheme(QStringLiteral("code-block"), QIcon(QStringLiteral(":/res/img/code-block.png"))));
         m_d->m_modeAction->setText(tr("Switch To Block Editor"));
-        m_d->m_viewAction->setVisible(true);
-        m_d->m_livePreviewAction->setVisible(true);
-        m_d->m_orientAction->setVisible(true);
-        m_d->m_modeSeparator->setVisible(true);
+        enableTextEditingActions(true);
         m_d->m_stack->setCurrentIndex(0);
         m_d->m_pane->stop();
 

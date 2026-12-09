@@ -292,7 +292,7 @@ void MainWindowPrivate::initUi()
         MainWindow::tr("Save As"),
         m_q,
         &MainWindow::onFileSaveAs);
-    fileMenu->addSeparator();
+    m_loadAllSeparatorAction = fileMenu->addSeparator();
     m_loadAllAction = fileMenu->addAction(MainWindow::tr("Load All Linked Files..."),
                                           MainWindow::tr("Ctrl+R"),
                                           m_q,

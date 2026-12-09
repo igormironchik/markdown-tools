@@ -124,6 +124,7 @@ struct MainWindowPrivate {
     QAction *m_toggleFindWebAction = nullptr;
     QAction *m_toggleGoToLineAction = nullptr;
     QAction *m_editMenuAction = nullptr;
+    QAction *m_loadAllSeparatorAction = nullptr;
     QAction *m_loadAllAction = nullptr;
     QAction *m_viewAction = nullptr;
     QAction *m_livePreviewAction = nullptr;

@@ -172,6 +172,8 @@ private:
 
     //! \return Is editor in text editing mode?
     bool isTextEditingMode() const;
+    //! Enable/disable actions not needed in blocks mode.
+    void enableTextEditingActions(bool on);
 
 private:
     //! \return Is document was changed?
