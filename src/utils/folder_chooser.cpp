@@ -315,6 +315,8 @@ void FolderChooser::setPath(const QString &path)
     resize(sizeHint());
     setMinimumSize(sizeHint());
     setMaximumSize(sizeHint());
+
+    Q_EMIT pathSelected(currentPath());
 }
 
 void FolderChooser::setPopup(bool on)

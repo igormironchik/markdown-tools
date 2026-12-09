@@ -134,9 +134,11 @@ void MainWindow::onWorkingDirectoryChange(const QString &)
             .arg(QString(QUrl::toPercentEncoding(m_d->m_workingDirectoryWidget->workingDirectory(), "/\\:", {})));
     m_d->m_page->setHtml(htmlContent(), m_d->m_baseUrl);
     m_d->m_editor->onWorkingDirectoryChange(m_d->m_workingDirectoryWidget->workingDirectory(),
-                                            !m_d->m_workingDirectoryWidget->isRelative());
+                                            m_d->m_workingDirectoryWidget->useWorkingDir());
 
-    m_d->runWhenEditorReady(std::bind(&MainWindow::onEditorReady, this));
+    if (isTextEditingMode()) {
+        m_d->runWhenEditorReady(std::bind(&MainWindow::onEditorReady, this));
+    }
 }
 
 void MainWindow::onScrollWebViewTo(const QString &id)
@@ -248,7 +250,6 @@ void MainWindow::openFile(const QString &path)
         m_d->m_editor->setDocName(path);
         const auto wd = QFileInfo(path).absoluteDir().absolutePath();
         m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
-        onWorkingDirectoryChange(wd);
 
         m_d->m_editor->setText(f->readAll());
         m_d->m_editor->enableAutoSave(true);
@@ -265,7 +266,6 @@ void MainWindow::openFile(const QString &path)
     } else {
         const auto wd = QFileInfo(path).absoluteDir().absolutePath();
         m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
-        onWorkingDirectoryChange(wd);
 
         m_d->m_pane->load(path, f->readAll(), wd);
         f->close();
@@ -323,7 +323,6 @@ void MainWindow::onFileNew()
     updateWindowTitle();
 
     m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
-    onWorkingDirectoryChange(wd);
 
     if (isTextEditingMode()) {
         onCursorPositionChanged();
@@ -441,8 +440,6 @@ void MainWindow::onFileSaveAs()
     m_d->m_rootFilePath = fileName;
 
     onFileSave();
-
-    onWorkingDirectoryChange(wd);
 
     if (isTextEditingMode()) {
         closeAllLinkedFiles();
@@ -1099,7 +1096,7 @@ void MainWindow::onModeChange()
     if (!m_d->m_rootFilePath.isEmpty()) {
         const auto wd = m_d->m_workingDirectoryWidget->workingDirectory();
         openFile(m_d->m_rootFilePath);
-        onWorkingDirectoryChange(wd);
+        m_d->m_workingDirectoryWidget->folderChooser()->emulateClick(MdUtils::FolderChooser::splitPath(wd).size() - 1);
     } else {
         onFileNew();
     }
@@ -1902,7 +1899,7 @@ void MainWindow::readAllLinked(bool updateRootFileName)
         MD::Parser parser;
         setPlugins(parser, m_d->m_editor->settings().m_pluginsCfg, true);
 
-        if (m_d->m_workingDirectoryWidget->isRelative()) {
+        if (!m_d->m_workingDirectoryWidget->useWorkingDir()) {
             m_d->m_mdDoc = parser.parse(m_d->m_rootFilePath,
                                         true,
                                         {QStringLiteral("md"), QStringLiteral("mkd"), QStringLiteral("markdown")});

@@ -112,8 +112,8 @@ public:
     const QString &workingDirectory() const;
     //! \return Full path available for selection in this widget.
     const QString &fullPath() const;
-    //! Should relative path be used?
-    bool isRelative() const;
+    //! Should working directory be used?
+    bool useWorkingDir() const;
     //! \return Folder chooser widget.
     MdUtils::FolderChooser *folderChooser();
 

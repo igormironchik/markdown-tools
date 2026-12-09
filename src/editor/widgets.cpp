@@ -152,7 +152,7 @@ int WorkingDirectoryWidget::labelHeight() const
 
 const QString &WorkingDirectoryWidget::workingDirectory() const
 {
-    return (isRelative() ? m_fullPath : m_currentPath);
+    return (useWorkingDir() ? m_currentPath : m_fullPath);
 }
 
 const QString &WorkingDirectoryWidget::fullPath() const
@@ -160,9 +160,9 @@ const QString &WorkingDirectoryWidget::fullPath() const
     return m_fullPath;
 }
 
-bool WorkingDirectoryWidget::isRelative() const
+bool WorkingDirectoryWidget::useWorkingDir() const
 {
-    return !m_useWorkingDir->isChecked();
+    return m_useWorkingDir->isChecked();
 }
 
 MdUtils::FolderChooser *WorkingDirectoryWidget::folderChooser()
@@ -206,14 +206,14 @@ void WorkingDirectoryWidget::onPathChanged(const QString &path)
         connect(m_useWorkingDir, &QCheckBox::checkStateChanged, this, &WorkingDirectoryWidget::onUseWorkingDirChanged);
 
         setWorkingDirectory(path, false);
-
-        Q_EMIT workingDirectoryChanged(path);
     }
+
+    Q_EMIT workingDirectoryChanged(path);
 }
 
 void WorkingDirectoryWidget::onUseWorkingDirChanged(Qt::CheckState)
 {
-    Q_EMIT workingDirectoryChanged(m_currentPath);
+    Q_EMIT workingDirectoryChanged(workingDirectory());
 }
 
 } /* namespace MdEditor */
