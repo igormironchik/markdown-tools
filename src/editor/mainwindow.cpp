@@ -1104,6 +1104,8 @@ void MainWindow::onModeChange()
     updateWindowTitle();
 
     m_d->initMarkdownMenu();
+
+    saveCfg();
 }
 
 void MainWindow::onLineNumberContextMenuRequested(int lineNumber,
@@ -1231,6 +1233,7 @@ static const QString s_lastCheckForUpdates = QStringLiteral("lastCheckForUpdates
 static const QString s_updatesAvailable = QStringLiteral("updatesAvailable");
 static const QString s_updates = QStringLiteral("updates");
 static const QString s_updatesUrl = QStringLiteral("updatesUrl");
+static const QString s_viewMode = QStringLiteral("viewMode");
 
 void MainWindow::saveCfg() const
 {
@@ -1239,6 +1242,8 @@ void MainWindow::saveCfg() const
     QSettings s(QStringLiteral("Igor Mironchik"), QStringLiteral("Markdown Editor"));
 
     s.beginGroup(s_ui);
+
+    s.setValue(s_viewMode, isTextEditingMode() ? s_editingMode : s_blocksMode);
 
     s.beginGroup(s_font);
     s.setValue(s_family, f.family());
@@ -1338,6 +1343,13 @@ void MainWindow::readCfg()
     QSettings s(QStringLiteral("Igor Mironchik"), QStringLiteral("Markdown Editor"));
 
     s.beginGroup(s_ui);
+
+    const auto viewMode = s.value(s_viewMode, s_editingMode).toString();
+    if (m_d->m_startupState.m_mode.isEmpty()) {
+        if (viewMode == s_blocksMode) {
+            m_d->m_modeAction->trigger();
+        }
+    }
 
     s.beginGroup(s_font);
 

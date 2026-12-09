@@ -112,7 +112,7 @@ int main(int argc,
     state.m_fileName = fileName;
     state.m_workingDir = parser.value(workingDir);
     state.m_loadAllLinked = parser.isSet(all);
-    state.m_mode = parser.isSet(mode) ? parser.value(mode) : MdEditor::s_editingMode;
+    state.m_mode = parser.isSet(mode) ? parser.value(mode) : QString();
 
     w.setStartupState(state);
 
