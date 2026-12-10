@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "tablecell.h"
+#include "paragraphlayout.h"
 
 namespace MdEditor
 {
@@ -13,8 +14,10 @@ namespace MdEditor
 // TableCell
 //
 
-TableCell::TableCell(QWidget *parent)
-    : BlocksCollection(parent)
+TableCell::TableCell(MD::TableCell *tc,
+                     QWidget *parent)
+    : BlocksCollection(parent, new ParagraphLayout, false)
+    , m_tc(tc)
 {
 }
 

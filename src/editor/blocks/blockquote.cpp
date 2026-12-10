@@ -6,6 +6,9 @@
 // md-editor include.
 #include "blockquote.h"
 
+// Qt include.
+#include <QVBoxLayout>
+
 namespace MdEditor
 {
 
@@ -13,8 +16,10 @@ namespace MdEditor
 // Blockquote
 //
 
-Blockquote::Blockquote(QWidget *parent)
-    : BlocksCollection(parent)
+Blockquote::Blockquote(MD::Blockquote *b,
+                       QWidget *parent)
+    : BlocksCollection(parent, new QVBoxLayout, true)
+    , m_b(b)
 {
 }
 

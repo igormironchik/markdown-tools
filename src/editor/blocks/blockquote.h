@@ -8,6 +8,13 @@
 // md-editor include.
 #include "blockscollection.h"
 
+namespace MD
+{
+
+class Blockquote;
+
+}
+
 namespace MdEditor
 {
 
@@ -21,11 +28,14 @@ class Blockquote : public BlocksCollection
     Q_OBJECT
 
 public:
-    explicit Blockquote(QWidget *parent);
+    Blockquote(MD::Blockquote *b,
+               QWidget *parent);
     ~Blockquote() override;
 
 private:
     Q_DISABLE_COPY(Blockquote)
+
+    MD::Blockquote *m_b = nullptr;
 }; // class Blockquote
 
 } /* namespace MdEditor */

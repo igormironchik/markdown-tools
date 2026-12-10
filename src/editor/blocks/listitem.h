@@ -8,6 +8,13 @@
 // md-editor include.
 #include "blockscollection.h"
 
+namespace MD
+{
+
+class ListItem;
+
+}
+
 namespace MdEditor
 {
 
@@ -21,11 +28,14 @@ class ListItem : public BlocksCollection
     Q_OBJECT
 
 public:
-    explicit ListItem(QWidget *parent);
+    ListItem(MD::ListItem *li,
+             QWidget *parent);
     ~ListItem() override;
 
 private:
     Q_DISABLE_COPY(ListItem)
+
+    MD::ListItem *m_li = nullptr;
 }; // class ListItem
 
 } /* namespace MdEditor */

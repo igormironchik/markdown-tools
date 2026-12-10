@@ -1,0 +1,45 @@
+/*
+    SPDX-FileCopyrightText: 2026 Igor Mironchik <igor.mironchik@gmail.com>
+    SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+#pragma once
+
+// Qt include.
+#include <QLayout>
+#include <QList>
+#include <QRect>
+#include <QStyle>
+
+namespace MdEditor
+{
+
+//
+// ParagraphLayout
+//
+
+class ParagraphLayout : public QLayout
+{
+public:
+    explicit ParagraphLayout(QWidget *parent = nullptr,
+                             int margin = -1);
+    ~ParagraphLayout() override;
+
+    void addItem(QLayoutItem *item) override;
+    Qt::Orientations expandingDirections() const override;
+    bool hasHeightForWidth() const override;
+    int heightForWidth(int width) const override;
+    int count() const override;
+    QLayoutItem *itemAt(int index) const override;
+    QSize minimumSize() const override;
+    void setGeometry(const QRect &rect) override;
+    QSize sizeHint() const override;
+    QLayoutItem *takeAt(int index) override;
+
+private:
+    int doLayout(const QRect &rect) const;
+
+    QVector<QLayoutItem *> m_items;
+}; // class ParagraphLayout
+
+} /* namespace MdEditor */

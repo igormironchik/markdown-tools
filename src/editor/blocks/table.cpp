@@ -5,6 +5,10 @@
 
 // md-editor include.
 #include "table.h"
+#include "tablecell.h"
+
+// Qt include.
+#include <QGridLayout>
 
 namespace MdEditor
 {
@@ -13,11 +17,22 @@ namespace MdEditor
 // Table
 //
 
-Table::Table(QWidget *parent)
-    : BlocksCollection(parent)
+Table::Table(MD::Table *t,
+             QWidget *parent)
+    : BlocksCollection(parent, nullptr, true)
+    , m_t(t)
+    , m_layout(new QGridLayout)
 {
+    setChildrenLayout(m_layout);
 }
 
 Table::~Table() = default;
+
+void Table::insertCell(TableCell *c, int row, int column)
+{
+    m_layout->addWidget(c, row, column);
+
+    BlocksCollection::appendBlock(c);
+}
 
 } /* namespace MdEditor */

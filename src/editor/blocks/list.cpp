@@ -6,6 +6,9 @@
 // md-editor include.
 #include "list.h"
 
+// Qt include.
+#include <QVBoxLayout>
+
 namespace MdEditor
 {
 
@@ -13,8 +16,10 @@ namespace MdEditor
 // List
 //
 
-List::List(QWidget *parent)
-    : BlocksCollection(parent)
+List::List(MD::List *l,
+           QWidget *parent)
+    : BlocksCollection(parent, new QVBoxLayout, true)
+    , m_l(l)
 {
 }
 

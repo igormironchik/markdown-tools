@@ -6,6 +6,9 @@
 // md-editor include.
 #include "footnote.h"
 
+// Qt include.
+#include <QVBoxLayout>
+
 namespace MdEditor
 {
 
@@ -13,8 +16,10 @@ namespace MdEditor
 // Footnote
 //
 
-Footnote::Footnote(QWidget *parent)
-    : BlocksCollection(parent)
+Footnote::Footnote(MD::Footnote *f,
+                   QWidget *parent)
+    : BlocksCollection(parent, new QVBoxLayout, true)
+    , m_f(f)
 {
 }
 

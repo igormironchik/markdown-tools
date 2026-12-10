@@ -8,6 +8,13 @@
 // md-editor include.
 #include "blockscollection.h"
 
+namespace MD
+{
+
+class Paragraph;
+
+}
+
 namespace MdEditor
 {
 
@@ -21,13 +28,16 @@ class Paragraph : public BlocksCollection
     Q_OBJECT
 
 public:
-    explicit Paragraph(QWidget *parent);
+    Paragraph(MD::Paragraph *p,
+              QWidget *parent);
     ~Paragraph() override;
 
     int heightForWidth(int w) const override;
 
 private:
     Q_DISABLE_COPY(Paragraph)
+
+    MD::Paragraph *m_p = nullptr;
 }; // class Paragraph
 
 } /* namespace MdEditor */

@@ -11,6 +11,9 @@
 // md-pdf-lib include.
 #include <md-pdf-lib/src/utils.h>
 
+// Qt include.
+#include <QVBoxLayout>
+
 namespace MdEditor
 {
 
@@ -19,7 +22,9 @@ namespace MdEditor
 //
 
 BlocksPane::BlocksPane(QWidget *parent)
-    : BlocksCollection(parent, false)
+    : BlocksCollection(parent,
+                       new QVBoxLayout,
+                       false)
 {
 }
 

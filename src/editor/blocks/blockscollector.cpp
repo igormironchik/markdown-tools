@@ -5,28 +5,44 @@
 
 // md-editor include.
 #include "blockscollector.h"
+#include "blockquote.h"
 #include "blockscollection.h"
 #include "blockspane.h"
-#include "blockquote.h"
-#include "paragraph.h"
+#include "code.h"
+#include "emoji.h"
 #include "footnote.h"
+#include "footnoteref.h"
+#include "heading.h"
+#include "horizontalline.h"
+#include "image.h"
+#include "inlinecode.h"
+#include "link.h"
 #include "list.h"
 #include "listitem.h"
+#include "math.h"
+#include "paragraph.h"
+#include "rawhtml.h"
 #include "table.h"
 #include "tablecell.h"
+#include "text.h"
+#include "yaml.h"
+
+// md-pdf-lib include.
+#include <md-pdf-lib/src/emoji_parser.h>
 
 namespace MdEditor
 {
 
-template <class T>
-struct Appender
-{
-    Appender(BlocksPane *pane, QStack<BlocksCollection *> &stack)
+template<class T, class I>
+struct Appender {
+    Appender(BlocksPane *pane,
+             QStack<BlocksCollection *> &stack,
+             I *i)
         : m_stack(stack)
     {
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
 
-        m_stack.push(new T(parent));
+        m_stack.push(new T(i, parent));
 
         parent->appendBlock(m_stack.top());
     }
@@ -37,6 +53,18 @@ struct Appender
     }
 
     QStack<BlocksCollection *> &m_stack;
+};
+
+template<class T, class I>
+struct InlineAppender {
+    InlineAppender(BlocksPane *pane,
+                   QStack<BlocksCollection *> &stack,
+                   I *i)
+    {
+        auto parent = stack.isEmpty() ? pane : stack.top();
+
+        parent->appendBlock(new T(i, parent));
+    }
 };
 
 BlocksCollector::BlocksCollector() = default;
@@ -54,16 +82,23 @@ void BlocksCollector::onAddLineEnding()
 {
 }
 
-void BlocksCollector::onUserDefined(MD::Item *)
+void BlocksCollector::onUserDefined(MD::Item *i)
 {
+    if (i->type() == MdPdf::EmojiItem::emojiType()) {
+        auto e = static_cast<MdPdf::EmojiItem *>(i);
+
+        InlineAppender<Emoji, MdPdf::EmojiItem> a(m_pane, m_stack, e);
+    }
 }
 
 void BlocksCollector::onText(MD::Text *t)
 {
+    InlineAppender<Text, MD::Text> a(m_pane, m_stack, t);
 }
 
 void BlocksCollector::onMath(MD::Math *m)
 {
+    InlineAppender<Math, MD::Math> a(m_pane, m_stack, m);
 }
 
 void BlocksCollector::onLineBreak(MD::LineBreak *b)
@@ -74,33 +109,38 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
                                   bool wrap,
                                   bool skipOpeningWrap)
 {
-    Appender<Paragraph> a(m_pane, m_stack);
+    Appender<Paragraph, MD::Paragraph> a(m_pane, m_stack, p);
 
     MD::Visitor::onParagraph(p, wrap, skipOpeningWrap);
 }
 
 void BlocksCollector::onHeading(MD::Heading *h)
 {
+    Appender<Heading, MD::Heading> a(m_pane, m_stack, h);
+
+    MD::Visitor::onParagraph(h->text().get(), false, true);
 }
 
 void BlocksCollector::onCode(MD::Code *c)
 {
+    InlineAppender<Code, MD::Code> a(m_pane, m_stack, c);
 }
 
 void BlocksCollector::onInlineCode(MD::Code *c)
 {
+    InlineAppender<Code, MD::Code> a(m_pane, m_stack, c);
 }
 
 void BlocksCollector::onBlockquote(MD::Blockquote *b)
 {
-    Appender<Blockquote> a(m_pane, m_stack);
+    Appender<Blockquote, MD::Blockquote> a(m_pane, m_stack, b);
 
     MD::Visitor::onBlockquote(b);
 }
 
 void BlocksCollector::onList(MD::List *l)
 {
-    Appender<List> a(m_pane, m_stack);
+    Appender<List, MD::List> a(m_pane, m_stack, l);
 
     bool first = true;
 
@@ -117,29 +157,54 @@ void BlocksCollector::onList(MD::List *l)
 
 void BlocksCollector::onTable(MD::Table *t)
 {
-    Appender<Table> a(m_pane, m_stack);
+    Appender<Table, MD::Table> a(m_pane, m_stack, t);
+
+    auto table = static_cast<Table *>(m_stack.top());
 
     int columns = 0;
+    int row = 0;
+    int column = 0;
+
+    auto insertCell = [&](MD::TableCell *cell) {
+        m_stack.push(new TableCell(cell, m_stack.top()));
+
+        if (cell) {
+            MD::Visitor::onTableCell(cell);
+        }
+
+        table->insertCell(static_cast<TableCell *>(m_stack.top()), row, column);
+
+        m_stack.pop();
+    };
 
     for (auto th = (*t->rows().cbegin())->cells().cbegin(), last = (*t->rows().cbegin())->cells().cend(); th != last;
          ++th) {
-        this->onTableCell(th->get());
+        insertCell(th->get());
 
+        ++column;
         ++columns;
     }
 
+    column = 0;
+    ++row;
+
     for (auto r = std::next(t->rows().cbegin()), rlast = t->rows().cend(); r != rlast; ++r) {
-        int i = 0;
-
         for (auto c = (*r)->cells().cbegin(), clast = (*r)->cells().cend(); c != clast; ++c) {
-            this->onTableCell(c->get());
+            insertCell(c->get());
 
-            ++i;
+            ++column;
 
-            if (i == columns) {
+            if (column == columns) {
                 break;
             }
         }
+
+        for (; column < columns; ++column) {
+            insertCell(nullptr);
+        }
+
+        column = 0;
+        ++row;
     }
 }
 
@@ -149,22 +214,27 @@ void BlocksCollector::onAnchor(MD::Anchor *)
 
 void BlocksCollector::onRawHtml(MD::RawHtml *h)
 {
+    InlineAppender<RawHtml, MD::RawHtml> a(m_pane, m_stack, h);
 }
 
 void BlocksCollector::onHorizontalLine(MD::HorizontalLine *l)
 {
+    InlineAppender<HorizontalLine, MD::HorizontalLine> a(m_pane, m_stack, l);
 }
 
 void BlocksCollector::onLink(MD::Link *l)
 {
+    InlineAppender<Link, MD::Link> a(m_pane, m_stack, l);
 }
 
 void BlocksCollector::onImage(MD::Image *i)
 {
+    InlineAppender<Image, MD::Image> a(m_pane, m_stack, i);
 }
 
 void BlocksCollector::onFootnoteRef(MD::FootnoteRef *ref)
 {
+    InlineAppender<FootnoteRef, MD::FootnoteRef> a(m_pane, m_stack, ref);
 }
 
 void BlocksCollector::onListItem(MD::ListItem *i,
@@ -172,27 +242,21 @@ void BlocksCollector::onListItem(MD::ListItem *i,
                                  bool skipOpeningWrap,
                                  MD::ListLooseness looseness)
 {
-    Appender<ListItem> a(m_pane, m_stack);
+    Appender<ListItem, MD::ListItem> a(m_pane, m_stack, i);
 
     MD::Visitor::onListItem(i, first, skipOpeningWrap, looseness);
 }
 
-void BlocksCollector::onTableCell(MD::TableCell *c)
-{
-    Appender<TableCell> a(m_pane, m_stack);
-
-    MD::Visitor::onTableCell(c);
-}
-
 void BlocksCollector::onFootnote(MD::Footnote *f)
 {
-    Appender<Footnote> a(m_pane, m_stack);
+    Appender<Footnote, MD::Footnote> a(m_pane, m_stack, f);
 
     MD::Visitor::onFootnote(f);
 }
 
 void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
 {
+    InlineAppender<Yaml, MD::YAMLHeader> a(m_pane, m_stack, h);
 }
 
 } /* namespace MdEditor */

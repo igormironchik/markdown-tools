@@ -8,8 +8,21 @@
 // md-editor include.
 #include "blockscollection.h"
 
+QT_BEGIN_NAMESPACE
+class QGridLayout;
+QT_END_NAMESPACE
+
+namespace MD
+{
+
+class Table;
+
+}
+
 namespace MdEditor
 {
+
+class TableCell;
 
 //
 // Table
@@ -21,11 +34,17 @@ class Table : public BlocksCollection
     Q_OBJECT
 
 public:
-    explicit Table(QWidget *parent);
+    Table(MD::Table *t,
+          QWidget *parent);
     ~Table() override;
+
+    void insertCell(TableCell *c, int row, int column);
 
 private:
     Q_DISABLE_COPY(Table)
+
+    MD::Table *m_t = nullptr;
+    QGridLayout *m_layout = nullptr;
 }; // class Table
 
 } /* namespace MdEditor */

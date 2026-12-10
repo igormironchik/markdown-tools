@@ -1,0 +1,129 @@
+/*
+    SPDX-FileCopyrightText: 2026 Igor Mironchik <igor.mironchik@gmail.com>
+    SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+// md-editor include.
+#include "paragraphlayout.h"
+
+// Qt include.
+#include <QWidget>
+
+namespace MdEditor
+{
+
+//
+// ParagraphLayout
+//
+
+ParagraphLayout::ParagraphLayout(QWidget *parent,
+                                 int margin)
+    : QLayout(parent)
+{
+    setContentsMargins(margin, margin, margin, margin);
+}
+
+ParagraphLayout::~ParagraphLayout()
+{
+    QLayoutItem *item;
+    while ((item = takeAt(0))) {
+        delete item;
+    }
+}
+
+void ParagraphLayout::addItem(QLayoutItem *item)
+{
+    m_items.append(item);
+}
+
+int ParagraphLayout::count() const
+{
+    return m_items.size();
+}
+
+QLayoutItem *ParagraphLayout::itemAt(int index) const
+{
+    if (index >= 0 && index < m_items.size()) {
+        return m_items.at(index);
+    }
+
+    return nullptr;
+}
+
+QLayoutItem *ParagraphLayout::takeAt(int index)
+{
+    if (index >= 0 && index < m_items.size()) {
+        return m_items.takeAt(index);
+    }
+
+    return nullptr;
+}
+
+Qt::Orientations ParagraphLayout::expandingDirections() const
+{
+    return {};
+}
+
+bool ParagraphLayout::hasHeightForWidth() const
+{
+    return true;
+}
+
+int ParagraphLayout::heightForWidth(int width) const
+{
+    return doLayout(QRect(0, 0, width, 0));
+}
+
+void ParagraphLayout::setGeometry(const QRect &rect)
+{
+    QLayout::setGeometry(rect);
+    doLayout(rect);
+}
+
+QSize ParagraphLayout::sizeHint() const
+{
+    return minimumSize();
+}
+
+QSize ParagraphLayout::minimumSize() const
+{
+    QSize size;
+
+    for (const QLayoutItem *item : std::as_const(m_items)) {
+        size = size.expandedTo(item->minimumSize());
+    }
+
+    const QMargins margins = contentsMargins();
+    size += QSize(margins.left() + margins.right(), margins.top() + margins.bottom());
+
+    return size;
+}
+
+int ParagraphLayout::doLayout(const QRect &rect) const
+{
+    int left, top, right, bottom;
+    getContentsMargins(&left, &top, &right, &bottom);
+    QRect effectiveRect = rect.adjusted(+left, +top, -right, -bottom);
+    int x = effectiveRect.x();
+    int y = effectiveRect.y();
+    int lineHeight = 0;
+
+    for (QLayoutItem *item : std::as_const(m_items)) {
+        int nextX = x + item->sizeHint().width();
+        if (nextX > effectiveRect.right() && lineHeight > 0) {
+            x = effectiveRect.x();
+            y = y + lineHeight;
+            nextX = x + item->sizeHint().width();
+            lineHeight = 0;
+        }
+
+        item->setGeometry(QRect(QPoint(x, y), item->sizeHint()));
+
+        x = nextX;
+        lineHeight = qMax(lineHeight, item->sizeHint().height());
+    }
+
+    return y + lineHeight;
+}
+
+} /* namespace MdEditor */

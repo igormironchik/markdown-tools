@@ -1,0 +1,41 @@
+/*
+    SPDX-FileCopyrightText: 2026 Igor Mironchik <igor.mironchik@gmail.com>
+    SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+#pragma once
+
+// md-editor include.
+#include "blockbase.h"
+
+namespace MdPdf
+{
+
+class EmojiItem;
+
+}
+
+namespace MdEditor
+{
+
+//
+// Emoji
+//
+
+//! Emoji.
+class Emoji : public BlockBase
+{
+    Q_OBJECT
+
+public:
+    Emoji(MdPdf::EmojiItem *i,
+          QWidget *parent);
+    ~Emoji() override;
+
+private:
+    Q_DISABLE_COPY(Emoji)
+
+    MdPdf::EmojiItem *m_i = nullptr;
+}; // class Emoji
+
+} /* namespace MdEditor */

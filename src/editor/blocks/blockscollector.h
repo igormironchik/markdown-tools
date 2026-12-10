@@ -57,7 +57,6 @@ protected:
                     bool first,
                     bool skipOpeningWrap = false,
                     MD::ListLooseness looseness = MD::ListLooseness::Unknown) override;
-    void onTableCell(MD::TableCell *c) override;
     void onFootnote(MD::Footnote *f) override;
     void onYamlHeader(MD::YAMLHeader *h) override;
 

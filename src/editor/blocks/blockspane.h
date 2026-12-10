@@ -6,8 +6,8 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
 #include "../settings.h"
+#include "blockscollection.h"
 
 namespace MdEditor
 {

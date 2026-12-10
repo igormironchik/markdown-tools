@@ -92,7 +92,35 @@ set(LIB_SRC
     blocks/table.cpp
     blocks/table.h
     blocks/tablecell.cpp
-    blocks/tablecell.h)
+    blocks/tablecell.h
+    blocks/heading.cpp
+    blocks/heading.h
+    blocks/emoji.cpp
+    blocks/emoji.h
+    blocks/code.cpp
+    blocks/code.h
+    blocks/emoji.cpp
+    blocks/emoji.h
+    blocks/horizontalline.cpp
+    blocks/horizontalline.h
+    blocks/image.cpp
+    blocks/image.h
+    blocks/inlinecode.cpp
+    blocks/inlinecode.h
+    blocks/link.cpp
+    blocks/link.h
+    blocks/math.cpp
+    blocks/math.h
+    blocks/rawhtml.cpp
+    blocks/rawhtml.h
+    blocks/text.cpp
+    blocks/text.h
+    blocks/yaml.cpp
+    blocks/yaml.h
+    blocks/footnoteref.cpp
+    blocks/footnoteref.h
+    blocks/paragraphlayout.cpp
+    blocks/paragraphlayout.h)
 
 set(SRC main.cpp)
 

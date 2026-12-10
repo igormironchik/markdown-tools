@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "paragraph.h"
+#include "paragraphlayout.h"
 
 namespace MdEditor
 {
@@ -13,8 +14,12 @@ namespace MdEditor
 // Paragraph
 //
 
-Paragraph::Paragraph(QWidget *parent)
-    : BlocksCollection(parent)
+Paragraph::Paragraph(MD::Paragraph *p,
+                     QWidget *parent)
+    : BlocksCollection(parent,
+                       new ParagraphLayout,
+                       true)
+    , m_p(p)
 {
 }
 

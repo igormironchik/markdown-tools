@@ -8,6 +8,13 @@
 // md-editor include.
 #include "blockscollection.h"
 
+namespace MD
+{
+
+class TableCell;
+
+}
+
 namespace MdEditor
 {
 
@@ -21,11 +28,14 @@ class TableCell : public BlocksCollection
     Q_OBJECT
 
 public:
-    explicit TableCell(QWidget *parent);
+    TableCell(MD::TableCell *tc,
+              QWidget *parent);
     ~TableCell() override;
 
 private:
     Q_DISABLE_COPY(TableCell)
+
+    MD::TableCell *m_tc = nullptr;
 }; // class TableCell
 
 } /* namespace MdEditor */

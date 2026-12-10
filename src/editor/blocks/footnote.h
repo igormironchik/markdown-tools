@@ -8,6 +8,13 @@
 // md-editor include.
 #include "blockscollection.h"
 
+namespace MD
+{
+
+class Footnote;
+
+}
+
 namespace MdEditor
 {
 
@@ -21,11 +28,14 @@ class Footnote : public BlocksCollection
     Q_OBJECT
 
 public:
-    explicit Footnote(QWidget *parent);
+    Footnote(MD::Footnote *f,
+             QWidget *parent);
     ~Footnote() override;
 
 private:
     Q_DISABLE_COPY(Footnote)
+
+    MD::Footnote *m_f;
 }; // class Footnote
 
 } /* namespace MdEditor */

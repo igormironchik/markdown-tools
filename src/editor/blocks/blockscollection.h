@@ -9,13 +9,15 @@
 #include "blockbase.h"
 
 QT_BEGIN_NAMESPACE
-class QVBoxLayout;
+class QLayout;
+class QHBoxLayout;
 QT_END_NAMESPACE
 
 namespace MdEditor
 {
 
 class BlockBase;
+class Handle;
 
 //
 // BlocksCollection
@@ -25,33 +27,45 @@ class BlockBase;
 class BlocksCollection : public BlockBase
 {
 protected:
-    BlocksCollection(QWidget *parent, bool enableHandle = true);
+    BlocksCollection(QWidget *parent,
+                     QLayout *l,
+                     bool useHandle);
 
 public:
     ~BlocksCollection() override;
 
     //! Append child block.
-    void appendBlock(BlockBase *child);
+    virtual void appendBlock(BlockBase *child);
     //! Insert the block at the given position.
-    void insertBlockAt(qsizetype idx,
-                               BlockBase *child);
+    virtual void insertBlockAt(qsizetype idx,
+                       BlockBase *child);
     //! Take the block at the give position.
     //! Caller takes ownership of the returned block.
-    BlockBase *takeBlockAt(qsizetype idx);
+    virtual BlockBase *takeBlockAt(qsizetype idx);
     //! \return Index of the block.
-    qsizetype blockIndex(BlockBase *child);
+    virtual qsizetype blockIndex(BlockBase *child);
     //! \return Children.
-    QVector<BlockBase *> &childrenBlocks();
+    virtual QVector<BlockBase *> &childrenBlocks();
     //! \return Children.
-    const QVector<BlockBase *> &childrenBlocks() const;
+    virtual const QVector<BlockBase *> &childrenBlocks() const;
 
-    int heightForWidth(int w) const override;
+    //! Insert children layout in UI just.
+    void setChildrenLayout(QLayout *l);
+
+protected:
+    void enterEvent(QEnterEvent *e) override;
+    void leaveEvent(QEvent *e) override;
+    void resizeEvent(QResizeEvent *e) override;
 
 private:
     Q_DISABLE_COPY(BlocksCollection)
 
     QVector<BlockBase *> m_children;
-    QVBoxLayout *m_layout = nullptr;
+    QLayout *m_childrenLayout = nullptr;
+    QHBoxLayout *m_layout = nullptr;
+    Handle *m_handle = nullptr;
+    int m_cachedW = 0;
+    int m_cachedH = 0;
 }; // class BlocksCollection
 
 } /* namespace MdEditor */
