@@ -98,6 +98,9 @@ void BlocksPane::load(const QString &path,
 
 void BlocksPane::stop()
 {
+    while (!m_children.isEmpty()) {
+        takeBlockAt(0)->deleteLater();
+    }
 }
 
 } /* namespace MdEditor */

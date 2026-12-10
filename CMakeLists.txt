@@ -3,7 +3,7 @@
 
 cmake_minimum_required(VERSION 3.19)
 
-project(markdown-tools VERSION "17.16.2")
+project(markdown-tools VERSION "18.0.0")
 
 option(BUILD_MD_TESTS "Build tests? Default OFF." OFF)
 
