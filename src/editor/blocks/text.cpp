@@ -36,13 +36,14 @@ QSize Text::sizeHint() const
 
 QSize Text::minimumSizeHint() const
 {
-    return fontMetrics().boundingRect(m_t->text()).size();
+    QFontMetrics fm = fontMetrics();
+
+    return QSize(fm.horizontalAdvance(m_t->text()), fm.lineSpacing());
 }
 
 void Text::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
-    p.setRenderHint(QPainter::Antialiasing);
     p.drawText(rect(), Qt::AlignCenter, m_t->text());
 }
 

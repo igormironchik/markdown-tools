@@ -12,6 +12,7 @@
 #include <md-pdf-lib/src/utils.h>
 
 // Qt include.
+#include <QSpacerItem>
 #include <QVBoxLayout>
 
 namespace MdEditor
@@ -60,6 +61,8 @@ void BlocksPane::load(const QString &fileName,
 
     BlocksCollector c;
     c.collect(m_doc, this);
+
+    appendSpacer();
 
     adjustSize();
     update();

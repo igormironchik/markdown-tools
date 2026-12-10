@@ -36,7 +36,7 @@ public:
     {
         setBackgroundRole(QPalette::Base);
         setAutoFillBackground(true);
-        setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+        setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
     }
 
     ~Handle() override = default;
@@ -48,22 +48,13 @@ public:
 
     QSize minimumSizeHint() const override
     {
-        return QSize(s_handleWidth, m_height);
+        return QSize(s_handleWidth, 5);
     }
 
 public Q_SLOTS:
     void enableDrawing(bool on)
     {
         m_drawHandle = on;
-
-        update();
-    }
-
-    void setHeight(int h)
-    {
-        m_height = h;
-
-        adjustSize();
 
         update();
     }
@@ -105,7 +96,6 @@ private:
 
 private:
     bool m_drawHandle = false;
-    int m_height = s_handleHeight;
 };
 
 //
@@ -153,6 +143,13 @@ void BlocksCollection::setChildrenLayout(QLayout *l)
         m_layout->addLayout(l);
     } else {
         setLayout(l);
+    }
+}
+
+void BlocksCollection::appendSpacer() const
+{
+    if (m_childrenLayout) {
+        m_childrenLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Fixed, QSizePolicy::Expanding));
     }
 }
 
@@ -234,15 +231,6 @@ void BlocksCollection::leaveEvent(QEvent *e)
 {
     if (m_handle) {
         m_handle->enableDrawing(false);
-    }
-
-    e->accept();
-}
-
-void BlocksCollection::resizeEvent(QResizeEvent *e)
-{
-    if (m_handle) {
-        m_handle->setHeight(e->size().height());
     }
 
     e->accept();

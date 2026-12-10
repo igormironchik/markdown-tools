@@ -25,9 +25,4 @@ Paragraph::Paragraph(MD::Paragraph *p,
 
 Paragraph::~Paragraph() = default;
 
-int Paragraph::heightForWidth(int w) const
-{
-    return BlockBase::heightForWidth(w);
-}
-
 } /* namespace MdEditor */

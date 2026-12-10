@@ -51,11 +51,12 @@ public:
 
     //! Insert children layout in UI just.
     void setChildrenLayout(QLayout *l);
+    //! Append spacer.
+    void appendSpacer() const;
 
 protected:
     void enterEvent(QEnterEvent *e) override;
     void leaveEvent(QEvent *e) override;
-    void resizeEvent(QResizeEvent *e) override;
 
 private:
     Q_DISABLE_COPY(BlocksCollection)

@@ -32,8 +32,6 @@ public:
               QWidget *parent);
     ~Paragraph() override;
 
-    int heightForWidth(int w) const override;
-
 private:
     Q_DISABLE_COPY(Paragraph)
 
