@@ -25,25 +25,27 @@ class BlockBase;
 class BlocksCollection : public BlockBase
 {
 protected:
-    explicit BlocksCollection(QWidget *parent);
+    BlocksCollection(QWidget *parent, bool enableHandle = true);
 
 public:
     ~BlocksCollection() override;
 
     //! Append child block.
-    virtual void appendBlock(BlockBase *child);
+    void appendBlock(BlockBase *child);
     //! Insert the block at the given position.
-    virtual void insertBlockAt(qsizetype idx,
+    void insertBlockAt(qsizetype idx,
                                BlockBase *child);
     //! Take the block at the give position.
     //! Caller takes ownership of the returned block.
-    virtual BlockBase *takeBlockAt(qsizetype idx);
+    BlockBase *takeBlockAt(qsizetype idx);
     //! \return Index of the block.
-    virtual qsizetype blockIndex(BlockBase *child);
+    qsizetype blockIndex(BlockBase *child);
     //! \return Children.
-    virtual QVector<BlockBase *> &children();
+    QVector<BlockBase *> &childrenBlocks();
     //! \return Children.
-    virtual const QVector<BlockBase *> &children() const;
+    const QVector<BlockBase *> &childrenBlocks() const;
+
+    int heightForWidth(int w) const override;
 
 private:
     Q_DISABLE_COPY(BlocksCollection)

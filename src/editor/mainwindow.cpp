@@ -266,7 +266,8 @@ void MainWindow::openFile(const QString &path)
         const auto wd = QFileInfo(path).absoluteDir().absolutePath();
         m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
 
-        m_d->m_pane->load(path, f->readAll(), wd);
+        m_d->m_pane->setSettings(m_d->m_editor->settings());
+        m_d->m_pane->load(QFileInfo(path).fileName(), f->readAll(), wd);
         f->close();
     }
 
@@ -316,6 +317,7 @@ void MainWindow::onFileNew()
         m_d->m_editor->document()->setModified(false);
         m_d->m_editor->document()->clearUndoRedoStacks();
     } else {
+        m_d->m_pane->setSettings(m_d->m_editor->settings());
         m_d->m_pane->load(s_defaultFileName, QString(), wd);
     }
 

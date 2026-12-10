@@ -6,6 +6,10 @@
 // md-editor include.
 #include "blockspane.h"
 #include "blockbase.h"
+#include "blockscollector.h"
+
+// md-pdf-lib include.
+#include <md-pdf-lib/src/utils.h>
 
 namespace MdEditor
 {
@@ -15,7 +19,7 @@ namespace MdEditor
 //
 
 BlocksPane::BlocksPane(QWidget *parent)
-    : BlocksCollection(parent)
+    : BlocksCollection(parent, false)
 {
 }
 
@@ -31,17 +35,39 @@ QString BlocksPane::markdownContent() const
     return QString();
 }
 
-void BlocksPane::load(const QString &path,
+void BlocksPane::setSettings(const Settings &s)
+{
+    m_settings = &s;
+
+    setPlugins(m_parser, m_settings->m_pluginsCfg, true);
+}
+
+void BlocksPane::load(const QString &fileName,
                       const QString &markdown,
                       const QString &wd)
 {
+    stop();
+
+    QString tmpString = markdown;
+    QTextStream stream(&tmpString);
+
+    m_doc = m_parser.parse(stream, wd, fileName);
+
+    BlocksCollector c;
+    c.collect(m_doc, this);
+
+    adjustSize();
+    update();
 }
 
 void BlocksPane::stop()
 {
-    while (!children().isEmpty()) {
+    while (!childrenBlocks().isEmpty()) {
         takeBlockAt(0)->deleteLater();
     }
+
+    adjustSize();
+    update();
 }
 
 } /* namespace MdEditor */

@@ -7,6 +7,7 @@
 
 // md-editor include.
 #include "blockscollection.h"
+#include "../settings.h"
 
 namespace MdEditor
 {
@@ -29,9 +30,12 @@ public:
     //! \return Markdown content.
     QString markdownContent() const;
 
+    //! Set settings.
+    void setSettings(const Settings &s);
+
 public Q_SLOTS:
     //! Load the document.
-    void load(const QString &path,
+    void load(const QString &fileName,
               const QString &markdown,
               const QString &wd);
     //! Clear pane.
@@ -41,6 +45,9 @@ private:
     Q_DISABLE_COPY(BlocksPane)
 
     QString m_docName;
+    const Settings *m_settings = nullptr;
+    QSharedPointer<MD::Document> m_doc;
+    MD::Parser m_parser;
 }; // class BlocksPane
 
 } /* namespace MdEditor */

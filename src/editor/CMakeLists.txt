@@ -80,7 +80,19 @@ set(LIB_SRC
     blocks/blockscollector.cpp
     blocks/blockscollector.h
     blocks/blockquote.cpp
-    blocks/blockquote.h)
+    blocks/blockquote.h
+    blocks/paragraph.cpp
+    blocks/paragraph.h
+    blocks/footnote.cpp
+    blocks/footnote.h
+    blocks/list.cpp
+    blocks/list.h
+    blocks/listitem.cpp
+    blocks/listitem.h
+    blocks/table.cpp
+    blocks/table.h
+    blocks/tablecell.cpp
+    blocks/tablecell.h)
 
 set(SRC main.cpp)
 

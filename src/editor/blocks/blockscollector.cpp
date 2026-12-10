@@ -8,6 +8,12 @@
 #include "blockscollection.h"
 #include "blockspane.h"
 #include "blockquote.h"
+#include "paragraph.h"
+#include "footnote.h"
+#include "list.h"
+#include "listitem.h"
+#include "table.h"
+#include "tablecell.h"
 
 namespace MdEditor
 {
@@ -68,7 +74,7 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
                                   bool wrap,
                                   bool skipOpeningWrap)
 {
-    Appender<BlocksPane> a(m_pane, m_stack);
+    Appender<Paragraph> a(m_pane, m_stack);
 
     MD::Visitor::onParagraph(p, wrap, skipOpeningWrap);
 }
@@ -94,7 +100,7 @@ void BlocksCollector::onBlockquote(MD::Blockquote *b)
 
 void BlocksCollector::onList(MD::List *l)
 {
-    Appender<BlocksPane> a(m_pane, m_stack);
+    Appender<List> a(m_pane, m_stack);
 
     bool first = true;
 
@@ -111,7 +117,7 @@ void BlocksCollector::onList(MD::List *l)
 
 void BlocksCollector::onTable(MD::Table *t)
 {
-    Appender<BlocksPane> a(m_pane, m_stack);
+    Appender<Table> a(m_pane, m_stack);
 
     int columns = 0;
 
@@ -166,21 +172,21 @@ void BlocksCollector::onListItem(MD::ListItem *i,
                                  bool skipOpeningWrap,
                                  MD::ListLooseness looseness)
 {
-    Appender<BlocksPane> a(m_pane, m_stack);
+    Appender<ListItem> a(m_pane, m_stack);
 
     MD::Visitor::onListItem(i, first, skipOpeningWrap, looseness);
 }
 
 void BlocksCollector::onTableCell(MD::TableCell *c)
 {
-    Appender<BlocksPane> a(m_pane, m_stack);
+    Appender<TableCell> a(m_pane, m_stack);
 
     MD::Visitor::onTableCell(c);
 }
 
 void BlocksCollector::onFootnote(MD::Footnote *f)
 {
-    Appender<BlocksPane> a(m_pane, m_stack);
+    Appender<Footnote> a(m_pane, m_stack);
 
     MD::Visitor::onFootnote(f);
 }

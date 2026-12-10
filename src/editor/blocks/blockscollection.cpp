@@ -16,8 +16,8 @@ namespace MdEditor
 // BlocksCollection
 //
 
-BlocksCollection::BlocksCollection(QWidget *parent)
-    : BlockBase(parent)
+BlocksCollection::BlocksCollection(QWidget *parent, bool enableHandle)
+    : BlockBase(parent, enableHandle)
     , m_layout(new QVBoxLayout(this))
 {
     m_layout->setContentsMargins(0, 0, 0, 0);
@@ -64,14 +64,26 @@ qsizetype BlocksCollection::blockIndex(BlockBase *child)
     return m_children.indexOf(child);
 }
 
-QVector<BlockBase *> &BlocksCollection::children()
+QVector<BlockBase *> &BlocksCollection::childrenBlocks()
 {
     return m_children;
 }
 
-const QVector<BlockBase *> &BlocksCollection::children() const
+const QVector<BlockBase *> &BlocksCollection::childrenBlocks() const
 {
     return m_children;
+}
+
+
+int BlocksCollection::heightForWidth(int w) const
+{
+    int h = 0;
+
+    for (const auto &c : std::as_const(childrenBlocks())) {
+        h += c->heightForWidth(w);
+    }
+
+    return h;
 }
 
 } /* namespace MdEditor */
