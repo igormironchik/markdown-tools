@@ -5,8 +5,12 @@
 
 #pragma once
 
-// Qt include.
-#include <QWidget>
+// md-editor include.
+#include "blockbase.h"
+
+QT_BEGIN_NAMESPACE
+class QVBoxLayout;
+QT_END_NAMESPACE
 
 namespace MdEditor
 {
@@ -18,23 +22,34 @@ class BlockBase;
 //
 
 //! Interface for collection of blocks.
-class BlocksCollection
+class BlocksCollection : public BlockBase
 {
 protected:
-    BlocksCollection();
-    virtual ~BlocksCollection();
+    explicit BlocksCollection(QWidget *parent);
 
 public:
+    ~BlocksCollection() override;
+
     //! Append child block.
-    virtual void appendBlock(BlockBase *child) = 0;
+    virtual void appendBlock(BlockBase *child);
     //! Insert the block at the given position.
     virtual void insertBlockAt(qsizetype idx,
-                               BlockBase *child) = 0;
+                               BlockBase *child);
     //! Take the block at the give position.
     //! Caller takes ownership of the returned block.
-    virtual BlockBase *takeBlockAt(qsizetype idx) = 0;
+    virtual BlockBase *takeBlockAt(qsizetype idx);
     //! \return Index of the block.
-    virtual qsizetype blockIndex(BlockBase *child) = 0;
+    virtual qsizetype blockIndex(BlockBase *child);
+    //! \return Children.
+    virtual QVector<BlockBase *> &children();
+    //! \return Children.
+    virtual const QVector<BlockBase *> &children() const;
+
+private:
+    Q_DISABLE_COPY(BlocksCollection)
+
+    QVector<BlockBase *> m_children;
+    QVBoxLayout *m_layout = nullptr;
 }; // class BlocksCollection
 
 } /* namespace MdEditor */

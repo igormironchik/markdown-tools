@@ -20,8 +20,10 @@ class BlockBase : public QWidget
 {
     Q_OBJECT
 
-public:
+protected:
     explicit BlockBase(QWidget *parent);
+
+public:
     ~BlockBase() override;
 
     QSize sizeHint() const override;

@@ -78,7 +78,9 @@ set(LIB_SRC
     blocks/blockscollection.cpp
     blocks/blockscollection.h
     blocks/blockscollector.cpp
-    blocks/blockscollector.h)
+    blocks/blockscollector.h
+    blocks/blockquote.cpp
+    blocks/blockquote.h)
 
 set(SRC main.cpp)
 

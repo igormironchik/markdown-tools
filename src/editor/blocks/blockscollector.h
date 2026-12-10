@@ -5,9 +5,6 @@
 
 #pragma once
 
-// md-editor include.
-#include "blockscollection.h"
-
 // md4qt include.
 #include <md4qt/src/visitor.h>
 
@@ -18,7 +15,7 @@ namespace MdEditor
 {
 
 class BlocksPane;
-class BlockBase;
+class BlocksCollection;
 
 //
 // BlocksCollector

@@ -5,8 +5,9 @@
 
 // md-editor include.
 #include "blockscollector.h"
-#include "blockbase.h"
+#include "blockscollection.h"
 #include "blockspane.h"
+#include "blockquote.h"
 
 namespace MdEditor
 {
@@ -17,11 +18,11 @@ struct Appender
     Appender(BlocksPane *pane, QStack<BlocksCollection *> &stack)
         : m_stack(stack)
     {
-        auto parent = m_stack.isEmpty() ? static_cast<BlocksCollection *>(pane) : m_stack.top();
+        auto parent = m_stack.isEmpty() ? pane : m_stack.top();
 
-        m_stack.push(new T(dynamic_cast<QWidget *>(parent)));
+        m_stack.push(new T(parent));
 
-        parent->appendBlock(dynamic_cast<BlockBase *>(m_stack.top()));
+        parent->appendBlock(m_stack.top());
     }
 
     ~Appender()
@@ -86,7 +87,7 @@ void BlocksCollector::onInlineCode(MD::Code *c)
 
 void BlocksCollector::onBlockquote(MD::Blockquote *b)
 {
-    Appender<BlocksPane> a(m_pane, m_stack);
+    Appender<Blockquote> a(m_pane, m_stack);
 
     MD::Visitor::onBlockquote(b);
 }
