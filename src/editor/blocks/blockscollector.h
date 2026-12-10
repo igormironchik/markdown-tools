@@ -1,0 +1,74 @@
+/*
+    SPDX-FileCopyrightText: 2026 Igor Mironchik <igor.mironchik@gmail.com>
+    SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+#pragma once
+
+// md-editor include.
+#include "blockscollection.h"
+
+// md4qt include.
+#include <md4qt/src/visitor.h>
+
+// Qt include.
+#include <QStack>
+
+namespace MdEditor
+{
+
+class BlocksPane;
+class BlockBase;
+
+//
+// BlocksCollector
+//
+
+//! Collects blocks from MD::Document.
+class BlocksCollector : public MD::Visitor
+{
+public:
+    BlocksCollector();
+    ~BlocksCollector() override;
+
+    //! Collect blocks.
+    void collect(QSharedPointer<MD::Document> doc,
+                 BlocksPane *pane);
+
+protected:
+    void onAddLineEnding() override;
+    void onUserDefined(MD::Item *item) override;
+    void onText(MD::Text *t) override;
+    void onMath(MD::Math *m) override;
+    void onLineBreak(MD::LineBreak *b) override;
+    void onParagraph(MD::Paragraph *p,
+                     bool wrap,
+                     bool skipOpeningWrap = false) override;
+    void onHeading(MD::Heading *h) override;
+    void onCode(MD::Code *c) override;
+    void onInlineCode(MD::Code *c) override;
+    void onBlockquote(MD::Blockquote *b) override;
+    void onList(MD::List *l) override;
+    void onTable(MD::Table *t) override;
+    void onAnchor(MD::Anchor *a) override;
+    void onRawHtml(MD::RawHtml *h) override;
+    void onHorizontalLine(MD::HorizontalLine *l) override;
+    void onLink(MD::Link *l) override;
+    void onImage(MD::Image *i) override;
+    void onFootnoteRef(MD::FootnoteRef *ref) override;
+    void onListItem(MD::ListItem *i,
+                    bool first,
+                    bool skipOpeningWrap = false,
+                    MD::ListLooseness looseness = MD::ListLooseness::Unknown) override;
+    void onTableCell(MD::TableCell *c) override;
+    void onFootnote(MD::Footnote *f) override;
+    void onYamlHeader(MD::YAMLHeader *h) override;
+
+private:
+    Q_DISABLE_COPY(BlocksCollector)
+
+    BlocksPane *m_pane;
+    QStack<BlockBase *> m_stack;
+}; // class BlocksCollector
+
+} /* namespace MdEditor */

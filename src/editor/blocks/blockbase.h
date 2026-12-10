@@ -21,7 +21,7 @@ class BlockBase : public QWidget
     Q_OBJECT
 
 public:
-    BlockBase(QWidget *parent);
+    explicit BlockBase(QWidget *parent);
     ~BlockBase() override;
 
     QSize sizeHint() const override;
