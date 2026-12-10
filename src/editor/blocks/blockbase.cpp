@@ -30,7 +30,7 @@ QSize BlockBase::sizeHint() const
 
 QSize BlockBase::minimumSizeHint() const
 {
-    static const int s_defaultWidth = 600;
+    static const int s_defaultWidth = 100;
 
     return QSize(s_defaultWidth, heightForWidth(s_defaultWidth));
 }
