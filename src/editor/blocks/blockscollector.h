@@ -68,7 +68,7 @@ private:
     Q_DISABLE_COPY(BlocksCollector)
 
     BlocksPane *m_pane;
-    QStack<BlockBase *> m_stack;
+    QStack<BlocksCollection *> m_stack;
 }; // class BlocksCollector
 
 } /* namespace MdEditor */

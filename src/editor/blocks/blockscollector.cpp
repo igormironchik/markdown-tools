@@ -11,6 +11,27 @@
 namespace MdEditor
 {
 
+template <class T>
+struct Appender
+{
+    Appender(BlocksPane *pane, QStack<BlocksCollection *> &stack)
+        : m_stack(stack)
+    {
+        auto parent = m_stack.isEmpty() ? static_cast<BlocksCollection *>(pane) : m_stack.top();
+
+        m_stack.push(new T(dynamic_cast<QWidget *>(parent)));
+
+        parent->appendBlock(dynamic_cast<BlockBase *>(m_stack.top()));
+    }
+
+    ~Appender()
+    {
+        m_stack.pop();
+    }
+
+    QStack<BlocksCollection *> &m_stack;
+};
+
 BlocksCollector::BlocksCollector() = default;
 BlocksCollector::~BlocksCollector() = default;
 
@@ -46,12 +67,9 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
                                   bool wrap,
                                   bool skipOpeningWrap)
 {
-    m_stack.push(
-        new BlockBase(m_stack.isEmpty() ? static_cast<QWidget *>(m_pane) : static_cast<QWidget *>(m_stack.top())));
+    Appender<BlocksPane> a(m_pane, m_stack);
 
     MD::Visitor::onParagraph(p, wrap, skipOpeningWrap);
-
-    m_stack.pop();
 }
 
 void BlocksCollector::onHeading(MD::Heading *h)
@@ -68,18 +86,14 @@ void BlocksCollector::onInlineCode(MD::Code *c)
 
 void BlocksCollector::onBlockquote(MD::Blockquote *b)
 {
-    m_stack.push(
-        new BlockBase(m_stack.isEmpty() ? static_cast<QWidget *>(m_pane) : static_cast<QWidget *>(m_stack.top())));
+    Appender<BlocksPane> a(m_pane, m_stack);
 
     MD::Visitor::onBlockquote(b);
-
-    m_stack.pop();
 }
 
 void BlocksCollector::onList(MD::List *l)
 {
-    m_stack.push(
-        new BlockBase(m_stack.isEmpty() ? static_cast<QWidget *>(m_pane) : static_cast<QWidget *>(m_stack.top())));
+    Appender<BlocksPane> a(m_pane, m_stack);
 
     bool first = true;
 
@@ -92,14 +106,11 @@ void BlocksCollector::onList(MD::List *l)
             first = false;
         }
     }
-
-    m_stack.pop();
 }
 
 void BlocksCollector::onTable(MD::Table *t)
 {
-    m_stack.push(
-        new BlockBase(m_stack.isEmpty() ? static_cast<QWidget *>(m_pane) : static_cast<QWidget *>(m_stack.top())));
+    Appender<BlocksPane> a(m_pane, m_stack);
 
     int columns = 0;
 
@@ -123,8 +134,6 @@ void BlocksCollector::onTable(MD::Table *t)
             }
         }
     }
-
-    m_stack.pop();
 }
 
 void BlocksCollector::onAnchor(MD::Anchor *)
@@ -156,32 +165,23 @@ void BlocksCollector::onListItem(MD::ListItem *i,
                                  bool skipOpeningWrap,
                                  MD::ListLooseness looseness)
 {
-    m_stack.push(
-        new BlockBase(m_stack.isEmpty() ? static_cast<QWidget *>(m_pane) : static_cast<QWidget *>(m_stack.top())));
+    Appender<BlocksPane> a(m_pane, m_stack);
 
     MD::Visitor::onListItem(i, first, skipOpeningWrap, looseness);
-
-    m_stack.pop();
 }
 
 void BlocksCollector::onTableCell(MD::TableCell *c)
 {
-    m_stack.push(
-        new BlockBase(m_stack.isEmpty() ? static_cast<QWidget *>(m_pane) : static_cast<QWidget *>(m_stack.top())));
+    Appender<BlocksPane> a(m_pane, m_stack);
 
     MD::Visitor::onTableCell(c);
-
-    m_stack.pop();
 }
 
 void BlocksCollector::onFootnote(MD::Footnote *f)
 {
-    m_stack.push(
-        new BlockBase(m_stack.isEmpty() ? static_cast<QWidget *>(m_pane) : static_cast<QWidget *>(m_stack.top())));
+    Appender<BlocksPane> a(m_pane, m_stack);
 
     MD::Visitor::onFootnote(f);
-
-    m_stack.pop();
 }
 
 void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
