@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "blockscollector.h"
+#include "../settings.h"
 #include "blockquote.h"
 #include "blockscollection.h"
 #include "blockspane.h"
@@ -26,7 +27,6 @@
 #include "tablecell.h"
 #include "text.h"
 #include "yaml.h"
-#include "../settings.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/emoji_parser.h>
@@ -99,9 +99,13 @@ void BlocksCollector::onUserDefined(MD::Item *i)
 
 void BlocksCollector::onText(MD::Text *t)
 {
-    bool spaceBefore = false;
     if (t->text()[0] == MD::s_spaceChar || m_lastLine != t->startLine()) {
-        spaceBefore = true;
+        auto &children = m_stack.top()->childrenBlocks();
+        if (Text *tmp = children.isEmpty() ? nullptr : dynamic_cast<Text *>(children.back()); tmp != nullptr) {
+            tmp->appendSpace();
+        } else {
+            m_stack.top()->appendBlock(new Text(QString(1, MD::s_spaceChar), t, m_stack.top()));
+        }
     }
 
     m_lastLine = t->startLine();
@@ -117,9 +121,7 @@ void BlocksCollector::onText(MD::Text *t)
 
         first = false;
 
-        m_stack.top()->appendBlock(
-            new Text(QString(1, (spaceBefore ? MD::s_spaceChar : QChar())) + w, t, m_stack.top()));
-        spaceBefore = false;
+        m_stack.top()->appendBlock(new Text(w, t, m_stack.top()));
     }
 
     if (t->text().length() > 1 && t->text()[t->text().length() - 1] == MD::s_spaceChar) {
