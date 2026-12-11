@@ -26,7 +26,7 @@ class BlocksPane : public BlocksCollection
     Q_OBJECT
 
 public:
-    BlocksPane(QWidget *parent);
+    explicit BlocksPane(QWidget *parent);
     ~BlocksPane() override;
 
     //! \return Current file name.

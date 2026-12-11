@@ -16,6 +16,7 @@ namespace MdEditor
 
 class BlocksPane;
 class BlocksCollection;
+class Settings;
 
 //
 // BlocksCollector
@@ -29,7 +30,8 @@ public:
     ~BlocksCollector() override;
 
     //! Collect blocks.
-    void collect(QSharedPointer<MD::Document> doc,
+    void collect(const Settings &settings,
+                 QSharedPointer<MD::Document> doc,
                  BlocksPane *pane);
 
 protected:

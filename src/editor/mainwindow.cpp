@@ -1172,6 +1172,7 @@ void MainWindow::onChooseFont()
 
     if (dlg.exec() == QDialog::Accepted) {
         m_d->m_editor->applyFont(dlg.currentFont());
+        m_d->m_pane->updateFont(dlg.currentFont());
 
         m_d->m_editor->doUpdate();
 
@@ -2505,6 +2506,8 @@ void MainWindow::onSettings()
 
             m_d->m_editor->setIndentMode(settings.m_indentMode);
             m_d->m_editor->setIndentSpacesCount(settings.m_indentSpacesCount);
+
+            m_d->m_pane->updateFont(settings.m_font);
         }
     }
 

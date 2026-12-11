@@ -30,6 +30,8 @@ public:
     int heightForWidth(int w) const override;
     QSize sizeHint() const override;
 
+    virtual void updateFont(const QFont &font);
+
 private:
     Q_DISABLE_COPY(BlockBase)
 }; // class BlockBase

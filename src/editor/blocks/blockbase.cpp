@@ -45,4 +45,11 @@ QSize BlockBase::sizeHint() const
     return QWidget::sizeHint();
 }
 
+void BlockBase::updateFont(const QFont &font)
+{
+    setFont(font);
+
+    updateGeometry();
+}
+
 } /* namespace MdEditor */

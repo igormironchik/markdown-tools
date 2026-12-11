@@ -68,7 +68,7 @@ void BlocksPane::load(const QString &fileName,
     m_doc = m_parser.parse(stream, wd, fileName);
 
     BlocksCollector c;
-    c.collect(m_doc, this);
+    c.collect(*m_settings, m_doc, this);
 
     if (layout()) {
         layout()->setEnabled(true);

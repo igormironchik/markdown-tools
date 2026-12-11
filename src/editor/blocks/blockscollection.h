@@ -53,6 +53,8 @@ public:
     void setChildrenLayout(QLayout *l,
                            QLayout *forAppending);
 
+    void updateFont(const QFont &font) override;
+
 protected:
     void enterEvent(QEnterEvent *e) override;
     void leaveEvent(QEvent *e) override;

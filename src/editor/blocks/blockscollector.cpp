@@ -26,6 +26,7 @@
 #include "tablecell.h"
 #include "text.h"
 #include "yaml.h"
+#include "../settings.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/emoji_parser.h>
@@ -70,12 +71,15 @@ struct InlineAppender {
 BlocksCollector::BlocksCollector() = default;
 BlocksCollector::~BlocksCollector() = default;
 
-void BlocksCollector::collect(QSharedPointer<MD::Document> doc,
+void BlocksCollector::collect(const Settings &settings,
+                              QSharedPointer<MD::Document> doc,
                               BlocksPane *pane)
 {
     m_pane = pane;
 
     MD::Visitor::process(doc);
+
+    m_pane->updateFont(settings.m_font);
 }
 
 void BlocksCollector::onAddLineEnding()
@@ -148,6 +152,8 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
 void BlocksCollector::onHeading(MD::Heading *h)
 {
     Appender<Heading, MD::Heading> a(m_pane, m_stack, h);
+
+    m_lastLine = h->startLine();
 
     MD::Visitor::onParagraph(h->text().get(), false, true);
 }

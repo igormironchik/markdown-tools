@@ -150,6 +150,13 @@ void BlocksCollection::setChildrenLayout(QLayout *l,
     m_childrenLayout = forAppending;
 }
 
+void BlocksCollection::updateFont(const QFont &font)
+{
+    for (auto i = 0; i < m_children.size(); ++i) {
+        m_children[i]->updateFont(font);
+    }
+}
+
 void BlocksCollection::appendBlock(BlockBase *child)
 {
     child->setParent(this);

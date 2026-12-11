@@ -28,7 +28,6 @@ Text::Text(const QString &word,
     , m_t(t)
     , m_word(word)
 {
-    calcGeometry();
 }
 
 Text::~Text() = default;
@@ -56,14 +55,21 @@ void Text::calcGeometry()
 void Text::appendSpace()
 {
     m_word.append(MD::s_spaceChar);
-
-    calcGeometry();
 }
 
 void Text::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
     p.drawText(rect(), Qt::AlignCenter, m_word);
+}
+
+void Text::updateFont(const QFont &font)
+{
+    setFont(font);
+
+    calcGeometry();
+
+    updateGeometry();
 }
 
 } /* namespace MdEditor */
