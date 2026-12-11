@@ -50,7 +50,7 @@ public:
     virtual const QVector<BlockBase *> &childrenBlocks() const;
 
     //! Insert children layout in UI just.
-    void setChildrenLayout(QLayout *l);
+    void setChildrenLayout(QLayout *l, QLayout *forAppending);
 
 protected:
     void enterEvent(QEnterEvent *e) override;

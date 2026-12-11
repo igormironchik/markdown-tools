@@ -23,7 +23,7 @@ Table::Table(MD::Table *t,
     , m_t(t)
     , m_layout(new QGridLayout)
 {
-    setChildrenLayout(m_layout);
+    setChildrenLayout(m_layout, nullptr);
 }
 
 Table::~Table() = default;

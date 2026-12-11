@@ -22,7 +22,7 @@ namespace MdEditor
 // Handle
 //
 
-static const int s_handleWidth = 10;
+static const int s_handleWidth = 12;
 static const int s_handleHeight = 5;
 static const int s_margin = 3;
 
@@ -88,11 +88,14 @@ protected:
 private:
     void drawHandle(QPainter *p)
     {
+        static const QString s_text = QString(2, QChar(0x205D));
         p->save();
         p->setRenderHint(QPainter::Antialiasing);
         p->setPen(Qt::NoPen);
-        p->setBrush(qApp->palette().color(QPalette::Dark));
+        p->setBrush(palette().color(QPalette::Mid));
         p->drawRoundedRect(rect(), s_margin, s_margin);
+        p->setPen(palette().color(QPalette::WindowText));
+        p->drawText(rect(), Qt::AlignCenter, s_text);
         p->restore();
     }
 
@@ -136,16 +139,17 @@ BlocksCollection::BlocksCollection(QWidget *parent,
 
 BlocksCollection::~BlocksCollection() = default;
 
-void BlocksCollection::setChildrenLayout(QLayout *l)
+void BlocksCollection::setChildrenLayout(QLayout *l, QLayout *forAppending)
 {
     l->setContentsMargins(0, 0, 0, 0);
-    l->setSpacing(0);
 
     if (m_layout) {
         m_layout->addLayout(l);
     } else {
         setLayout(l);
     }
+
+    m_childrenLayout = forAppending;
 }
 
 void BlocksCollection::appendBlock(BlockBase *child)
