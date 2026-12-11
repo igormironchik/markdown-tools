@@ -26,6 +26,10 @@ protected:
 public:
     ~BlockBase() override;
 
+    bool hasHeightForWidth() const override;
+    int heightForWidth(int w) const override;
+    QSize sizeHint() const override;
+
 private:
     Q_DISABLE_COPY(BlockBase)
 }; // class BlockBase

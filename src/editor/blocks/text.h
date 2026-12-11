@@ -28,7 +28,8 @@ class Text : public BlockBase
     Q_OBJECT
 
 public:
-    Text(MD::Text *t,
+    Text(const QString &word,
+         MD::Text *t,
          QWidget *parent);
     ~Text() override;
 
@@ -42,6 +43,9 @@ private:
     Q_DISABLE_COPY(Text)
 
     MD::Text *m_t = nullptr;
+    QString m_word;
+    int m_width = -1;
+    int m_height;
 }; // class Text
 
 } /* namespace MdEditor */

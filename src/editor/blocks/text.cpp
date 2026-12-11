@@ -20,11 +20,17 @@ namespace MdEditor
 // Text
 //
 
-Text::Text(MD::Text *t,
+Text::Text(const QString &word,
+           MD::Text *t,
            QWidget *parent)
     : BlockBase(parent)
     , m_t(t)
+    , m_word(word)
 {
+    QFontMetrics fm = fontMetrics();
+
+    m_width = fm.horizontalAdvance(m_word);
+    m_height = fm.lineSpacing();
 }
 
 Text::~Text() = default;
@@ -36,15 +42,13 @@ QSize Text::sizeHint() const
 
 QSize Text::minimumSizeHint() const
 {
-    QFontMetrics fm = fontMetrics();
-
-    return QSize(fm.horizontalAdvance(m_t->text()), fm.lineSpacing());
+    return QSize(m_width, m_height);
 }
 
 void Text::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
-    p.drawText(rect(), Qt::AlignCenter, m_t->text());
+    p.drawText(rect(), Qt::AlignCenter, m_word);
 }
 
 } /* namespace MdEditor */

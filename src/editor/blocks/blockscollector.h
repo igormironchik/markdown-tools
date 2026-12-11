@@ -65,6 +65,7 @@ private:
 
     BlocksPane *m_pane;
     QStack<BlocksCollection *> m_stack;
+    qsizetype m_lastLine = -1;
 }; // class BlocksCollector
 
 } /* namespace MdEditor */

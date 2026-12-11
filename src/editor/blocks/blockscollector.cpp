@@ -88,17 +88,43 @@ void BlocksCollector::onUserDefined(MD::Item *i)
         auto e = static_cast<MdPdf::EmojiItem *>(i);
 
         InlineAppender<Emoji, MdPdf::EmojiItem> a(m_pane, m_stack, e);
+
+        m_lastLine = e->endLine();
     }
 }
 
 void BlocksCollector::onText(MD::Text *t)
 {
-    InlineAppender<Text, MD::Text> a(m_pane, m_stack, t);
+    if (t->text()[0] == MD::s_spaceChar || m_lastLine != t->startLine()) {
+        m_stack.top()->appendBlock(new Text(QString(1, MD::s_spaceChar), t, m_stack.top()));
+    }
+
+    m_lastLine = t->startLine();
+
+    const auto words = t->text().split(MD::s_spaceChar, Qt::SkipEmptyParts);
+
+    bool first = true;
+
+    for (const auto &w : words) {
+        if (!first) {
+            m_stack.top()->appendBlock(new Text(QString(1, MD::s_spaceChar), t, m_stack.top()));
+        }
+
+        first = false;
+
+        m_stack.top()->appendBlock(new Text(w, t, m_stack.top()));
+    }
+
+    if (t->text().length() > 1 && t->text()[t->text().length() - 1] == MD::s_spaceChar) {
+        m_stack.top()->appendBlock(new Text(QString(1, MD::s_spaceChar), t, m_stack.top()));
+    }
 }
 
 void BlocksCollector::onMath(MD::Math *m)
 {
     InlineAppender<Math, MD::Math> a(m_pane, m_stack, m);
+
+    m_lastLine = m->endLine();
 }
 
 void BlocksCollector::onLineBreak(MD::LineBreak *b)
@@ -110,6 +136,8 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
                                   bool skipOpeningWrap)
 {
     Appender<Paragraph, MD::Paragraph> a(m_pane, m_stack, p);
+
+    m_lastLine = p->startLine();
 
     MD::Visitor::onParagraph(p, wrap, skipOpeningWrap);
 }
@@ -129,6 +157,8 @@ void BlocksCollector::onCode(MD::Code *c)
 void BlocksCollector::onInlineCode(MD::Code *c)
 {
     InlineAppender<Code, MD::Code> a(m_pane, m_stack, c);
+
+    m_lastLine = c->endLine();
 }
 
 void BlocksCollector::onBlockquote(MD::Blockquote *b)
@@ -215,6 +245,8 @@ void BlocksCollector::onAnchor(MD::Anchor *)
 void BlocksCollector::onRawHtml(MD::RawHtml *h)
 {
     InlineAppender<RawHtml, MD::RawHtml> a(m_pane, m_stack, h);
+
+    m_lastLine = h->endLine();
 }
 
 void BlocksCollector::onHorizontalLine(MD::HorizontalLine *l)
@@ -225,16 +257,22 @@ void BlocksCollector::onHorizontalLine(MD::HorizontalLine *l)
 void BlocksCollector::onLink(MD::Link *l)
 {
     InlineAppender<Link, MD::Link> a(m_pane, m_stack, l);
+
+    m_lastLine = l->endLine();
 }
 
 void BlocksCollector::onImage(MD::Image *i)
 {
     InlineAppender<Image, MD::Image> a(m_pane, m_stack, i);
+
+    m_lastLine = i->endLine();
 }
 
 void BlocksCollector::onFootnoteRef(MD::FootnoteRef *ref)
 {
     InlineAppender<FootnoteRef, MD::FootnoteRef> a(m_pane, m_stack, ref);
+
+    m_lastLine = ref->endLine();
 }
 
 void BlocksCollector::onListItem(MD::ListItem *i,
