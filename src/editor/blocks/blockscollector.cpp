@@ -31,6 +31,9 @@
 // md-pdf-lib include.
 #include <md-pdf-lib/src/emoji_parser.h>
 
+// Qt include.
+#include <QApplication>
+
 namespace MdEditor
 {
 
@@ -144,6 +147,8 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
                                   bool wrap,
                                   bool skipOpeningWrap)
 {
+    QApplication::processEvents();
+
     Appender<Paragraph, MD::Paragraph> a(m_pane, m_stack, p);
 
     m_lastLine = p->startLine();
@@ -153,6 +158,8 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
 
 void BlocksCollector::onHeading(MD::Heading *h)
 {
+    QApplication::processEvents();
+
     Appender<Heading, MD::Heading> a(m_pane, m_stack, h);
 
     m_lastLine = h->startLine();
@@ -174,6 +181,8 @@ void BlocksCollector::onInlineCode(MD::Code *c)
 
 void BlocksCollector::onBlockquote(MD::Blockquote *b)
 {
+    QApplication::processEvents();
+
     Appender<Blockquote, MD::Blockquote> a(m_pane, m_stack, b);
 
     MD::Visitor::onBlockquote(b);
@@ -181,6 +190,8 @@ void BlocksCollector::onBlockquote(MD::Blockquote *b)
 
 void BlocksCollector::onList(MD::List *l)
 {
+    QApplication::processEvents();
+
     Appender<List, MD::List> a(m_pane, m_stack, l);
 
     bool first = true;
@@ -198,6 +209,8 @@ void BlocksCollector::onList(MD::List *l)
 
 void BlocksCollector::onTable(MD::Table *t)
 {
+    QApplication::processEvents();
+
     Appender<Table, MD::Table> a(m_pane, m_stack, t);
 
     auto table = static_cast<Table *>(m_stack.top());
@@ -298,6 +311,8 @@ void BlocksCollector::onListItem(MD::ListItem *i,
 
 void BlocksCollector::onFootnote(MD::Footnote *f)
 {
+    QApplication::processEvents();
+
     Appender<Footnote, MD::Footnote> a(m_pane, m_stack, f);
 
     MD::Visitor::onFootnote(f);

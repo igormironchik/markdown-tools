@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "blocks/blockspane.h"
+#include "blocks/busyindicator.h"
 #include "find.h"
 #include "findweb.h"
 #include "gotoline.h"
@@ -271,6 +272,16 @@ void MainWindowPrivate::initUi()
     m_scroll->setWidgetResizable(true);
     m_pane = new BlocksPane(m_scroll);
     m_scroll->setWidget(m_pane);
+
+    auto busyPage = new QWidget(m_stack);
+    m_busy = new BusyIndicator(busyPage);
+    m_busy->setShowPercent(false);
+    m_busy->setRadius(75);
+    auto bl = new QVBoxLayout(busyPage);
+    bl->addItem(new QSpacerItem(10, 0, QSizePolicy::Fixed, QSizePolicy::Expanding));
+    bl->addWidget(m_busy);
+    bl->addItem(new QSpacerItem(10, 0, QSizePolicy::Fixed, QSizePolicy::Expanding));
+    m_stack->addWidget(busyPage);
 
 #ifdef Q_OS_WIN
     m_mdPdfExe = QStringLiteral("md-pdf-gui.exe");

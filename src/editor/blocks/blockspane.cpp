@@ -12,6 +12,7 @@
 #include <md-pdf-lib/src/utils.h>
 
 // Qt include.
+#include <QApplication>
 #include <QScopedValueRollback>
 #include <QSpacerItem>
 #include <QStackedWidget>
@@ -87,8 +88,15 @@ void BlocksPane::stop()
         layout()->setEnabled(false);
     }
 
+    int i = 0;
+
     while (!childrenBlocks().isEmpty()) {
         takeBlockAt(0)->deleteLater();
+
+        if (++i == 10) {
+            QApplication::processEvents();
+            i = 0;
+        }
     }
 
     if (layout()) {

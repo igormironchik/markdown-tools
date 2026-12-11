@@ -36,6 +36,7 @@ class WorkingDirectoryWidget;
 class TocTreeView;
 class TocModel;
 class BlocksPane;
+class BusyIndicator;
 
 //
 // StartupState
@@ -162,6 +163,7 @@ struct MainWindowPrivate {
     QWidget *m_previewPanel = nullptr;
     QFrame *m_pinSeparator = nullptr;
     QFrame *m_labelSeparator = nullptr;
+    BusyIndicator *m_busy = nullptr;
     WorkingDirectoryWidget *m_workingDirectoryWidget = nullptr;
     TocTreeView *m_tocTree = nullptr;
     TocModel *m_tocModel = nullptr;

@@ -6,6 +6,7 @@
 // md-editor include.
 #include "mainwindow.h"
 #include "blocks/blockspane.h"
+#include "blocks/busyindicator.h"
 #include "colorsdlg.h"
 #include "const.h"
 #include "find.h"
@@ -256,8 +257,13 @@ void MainWindow::openFile(const QString &path)
         m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
 
         m_d->m_pane->setSettings(m_d->m_editor->settings());
+        m_d->m_stack->setCurrentIndex(2);
+        m_d->m_busy->setRunning(true);
+        QApplication::processEvents();
         m_d->m_pane->load(QFileInfo(path).fileName(), f->readAll(), wd);
         f->close();
+        m_d->m_busy->setRunning(false);
+        m_d->m_stack->setCurrentIndex(1);
     }
 
     m_d->initMarkdownMenu();
@@ -307,7 +313,11 @@ void MainWindow::onFileNew()
         m_d->m_editor->document()->clearUndoRedoStacks();
     } else {
         m_d->m_pane->setSettings(m_d->m_editor->settings());
+        m_d->m_stack->setCurrentIndex(2);
+        m_d->m_busy->setRunning(true);
         m_d->m_pane->load(s_defaultFileName, QString(), wd);
+        m_d->m_busy->setRunning(false);
+        m_d->m_stack->setCurrentIndex(1);
     }
 
     updateWindowTitle();
@@ -1088,7 +1098,10 @@ void MainWindow::onModeChange()
             QIcon::fromTheme(QStringLiteral("code-block"), QIcon(QStringLiteral(":/res/img/code-block.png"))));
         m_d->m_modeAction->setText(tr("Switch To Block Editor"));
         enableTextEditingActions(true);
+        m_d->m_stack->setCurrentIndex(2);
+        m_d->m_busy->setRunning(true);
         m_d->m_pane->stop();
+        m_d->m_busy->setRunning(false);
         m_d->m_stack->setCurrentIndex(0);
     }
 

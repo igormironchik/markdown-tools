@@ -120,7 +120,9 @@ set(LIB_SRC
     blocks/footnoteref.cpp
     blocks/footnoteref.h
     blocks/paragraphlayout.cpp
-    blocks/paragraphlayout.h)
+    blocks/paragraphlayout.h
+    blocks/busyindicator.cpp
+    blocks/busyindicator.h)
 
 set(SRC main.cpp)
 
