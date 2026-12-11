@@ -8,6 +8,7 @@
 
 // md4qt include.
 #include <md4qt/src/doc.h>
+#include <md4qt/src/constants.h>
 
 // Qt include.
 #include <QFontMetrics>
@@ -27,10 +28,7 @@ Text::Text(const QString &word,
     , m_t(t)
     , m_word(word)
 {
-    QFontMetrics fm = fontMetrics();
-
-    m_width = fm.horizontalAdvance(m_word);
-    m_height = fm.lineSpacing();
+    calcGeometry();
 }
 
 Text::~Text() = default;
@@ -43,6 +41,23 @@ QSize Text::sizeHint() const
 QSize Text::minimumSizeHint() const
 {
     return QSize(m_width, m_height);
+}
+
+void Text::calcGeometry()
+{
+    QFontMetrics fm = fontMetrics();
+
+    m_width = fm.horizontalAdvance(m_word);
+    m_height = fm.lineSpacing();
+
+    updateGeometry();
+}
+
+void Text::appendSpace()
+{
+    m_word.append(MD::s_spaceChar);
+
+    calcGeometry();
 }
 
 void Text::paintEvent(QPaintEvent *)

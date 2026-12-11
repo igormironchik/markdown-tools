@@ -36,8 +36,13 @@ public:
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
 
+    void appendSpace();
+
 protected:
     void paintEvent(QPaintEvent *) override;
+
+private:
+    void calcGeometry();
 
 private:
     Q_DISABLE_COPY(Text)

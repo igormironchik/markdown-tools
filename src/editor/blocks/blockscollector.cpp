@@ -95,8 +95,9 @@ void BlocksCollector::onUserDefined(MD::Item *i)
 
 void BlocksCollector::onText(MD::Text *t)
 {
+    bool spaceBefore = false;
     if (t->text()[0] == MD::s_spaceChar || m_lastLine != t->startLine()) {
-        m_stack.top()->appendBlock(new Text(QString(1, MD::s_spaceChar), t, m_stack.top()));
+        spaceBefore = true;
     }
 
     m_lastLine = t->startLine();
@@ -107,16 +108,17 @@ void BlocksCollector::onText(MD::Text *t)
 
     for (const auto &w : words) {
         if (!first) {
-            m_stack.top()->appendBlock(new Text(QString(1, MD::s_spaceChar), t, m_stack.top()));
+            static_cast<Text *>(m_stack.top()->childrenBlocks().back())->appendSpace();
         }
 
         first = false;
 
-        m_stack.top()->appendBlock(new Text(w, t, m_stack.top()));
+        m_stack.top()->appendBlock(new Text(w + (spaceBefore ? MD::s_spaceChar : QChar()), t, m_stack.top()));
+        spaceBefore = false;
     }
 
     if (t->text().length() > 1 && t->text()[t->text().length() - 1] == MD::s_spaceChar) {
-        m_stack.top()->appendBlock(new Text(QString(1, MD::s_spaceChar), t, m_stack.top()));
+        static_cast<Text *>(m_stack.top()->childrenBlocks().back())->appendSpace();
     }
 }
 
