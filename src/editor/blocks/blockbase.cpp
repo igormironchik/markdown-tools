@@ -16,6 +16,7 @@ namespace MdEditor
 BlockBase::BlockBase(QWidget *parent)
     : QWidget(parent)
 {
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 }
 
 BlockBase::~BlockBase() = default;

@@ -178,17 +178,6 @@ void MainWindow::resizeEvent(QResizeEvent *e)
     e->accept();
 }
 
-void MainWindow::showEvent(QShowEvent *e)
-{
-    if (!m_d->m_shownAlready) {
-        m_d->m_shownAlready = true;
-
-        QTimer::singleShot(0, this, &MainWindow::onFirstTimeShown);
-    }
-
-    e->accept();
-}
-
 QPair<QSharedPointer<QFile>,
       bool>
 MainWindow::getFile(const QString &path)
@@ -522,6 +511,14 @@ bool MainWindow::event(QEvent *event)
             onToolHide();
 
             return true;
+        }
+    } break;
+
+    case QEvent::WindowActivate: {
+        if (!m_d->m_shownAlready) {
+            m_d->m_shownAlready = true;
+
+            QTimer::singleShot(0, this, &MainWindow::onFirstTimeShown);
         }
     } break;
 
@@ -1085,6 +1082,7 @@ void MainWindow::onModeChange()
         m_d->m_editor->document()->setModified(false);
         m_d->m_editor->document()->clearUndoRedoStacks();
         m_d->m_editor->fileWasSaved();
+        setWindowModified(false);
     } else {
         m_d->m_modeAction->setIcon(
             QIcon::fromTheme(QStringLiteral("code-block"), QIcon(QStringLiteral(":/res/img/code-block.png"))));
@@ -1102,8 +1100,8 @@ void MainWindow::onModeChange()
         onFileNew();
     }
 
-    setWindowModified(false);
     updateWindowTitle();
+    setWindowModified(false);
 
     m_d->initMarkdownMenu();
 
@@ -2125,7 +2123,7 @@ void MainWindow::onOpenFileInEditor(const QString &anchor,
 void MainWindow::updateWindowTitle()
 {
     setWindowTitle(tr("%1[*] - Markdown Editor%2")
-                       .arg(QFileInfo(m_d->m_editor->docName()).fileName(),
+                       .arg(m_d->m_isDefaultFile ? s_defaultFileName : QFileInfo(m_d->m_editor->docName()).fileName(),
                             m_d->m_previewMode ? tr(" [Preview Mode]") : QString()));
 }
 

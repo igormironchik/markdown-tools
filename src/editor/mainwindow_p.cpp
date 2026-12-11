@@ -621,6 +621,8 @@ void MainWindowPrivate::initUi()
     m_updateWatcher = new QFutureWatcher<Update>(m_q);
 
     QObject::connect(m_updateWatcher, &QFutureWatcher<Update>::finished, m_q, &MainWindow::onCheckForUpdatesFinished);
+
+    m_q->updateWindowTitle();
 }
 
 void MainWindowPrivate::handleCurrentTab()
