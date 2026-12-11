@@ -76,6 +76,18 @@ QFrame *MainWindowPrivate::makeSeparator() const
     return separator;
 }
 
+class PaneScrollView : public QScrollArea
+{
+public:
+    PaneScrollView(QWidget *parent)
+        : QScrollArea(parent)
+    {
+        setViewportMargins(6, 6, 6, 6);
+    }
+
+    ~PaneScrollView() override = default;
+};
+
 void MainWindowPrivate::initUi()
 {
     {
@@ -252,8 +264,10 @@ void MainWindowPrivate::initUi()
                      &MainWindow::onOpenFileInEditor,
                      Qt::QueuedConnection);
 
-    m_scroll = new QScrollArea(m_stack);
+    m_scroll = new PaneScrollView(m_stack);
     m_stack->addWidget(m_scroll);
+    m_scroll->viewport()->setBackgroundRole(QPalette::Base);
+    m_scroll->viewport()->setAutoFillBackground(true);
     m_scroll->setWidgetResizable(true);
     m_pane = new BlocksPane(m_scroll);
     m_scroll->setWidget(m_pane);

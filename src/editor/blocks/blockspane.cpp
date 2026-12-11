@@ -62,8 +62,6 @@ void BlocksPane::load(const QString &fileName,
     BlocksCollector c;
     c.collect(m_doc, this);
 
-    appendSpacer();
-
     adjustSize();
     update();
 }

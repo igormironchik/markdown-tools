@@ -21,14 +21,4 @@ BlockBase::BlockBase(QWidget *parent)
 
 BlockBase::~BlockBase() = default;
 
-QSize BlockBase::sizeHint() const
-{
-    return minimumSizeHint();
-}
-
-QSize BlockBase::minimumSizeHint() const
-{
-    return QSize(10, 10);
-}
-
 } /* namespace MdEditor */

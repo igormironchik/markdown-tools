@@ -111,7 +111,7 @@ BlocksCollection::BlocksCollection(QWidget *parent,
     , m_handle(useHandle ? new Handle(this) : nullptr)
 {
     if (m_layout) {
-        m_layout->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
+        m_layout->setContentsMargins(0, 0, 0, 0);
         m_layout->setSpacing(s_margin);
 
         m_layout->addWidget(m_handle);
@@ -143,13 +143,6 @@ void BlocksCollection::setChildrenLayout(QLayout *l)
         m_layout->addLayout(l);
     } else {
         setLayout(l);
-    }
-}
-
-void BlocksCollection::appendSpacer() const
-{
-    if (m_childrenLayout) {
-        m_childrenLayout->addItem(new QSpacerItem(0, 0, QSizePolicy::Fixed, QSizePolicy::Expanding));
     }
 }
 

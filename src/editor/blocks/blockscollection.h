@@ -51,8 +51,6 @@ public:
 
     //! Insert children layout in UI just.
     void setChildrenLayout(QLayout *l);
-    //! Append spacer.
-    void appendSpacer() const;
 
 protected:
     void enterEvent(QEnterEvent *e) override;
