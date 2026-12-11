@@ -12,10 +12,10 @@
 #include <md-pdf-lib/src/utils.h>
 
 // Qt include.
-#include <QSpacerItem>
-#include <QVBoxLayout>
-#include <QStackedWidget>
 #include <QScopedValueRollback>
+#include <QSpacerItem>
+#include <QStackedWidget>
+#include <QVBoxLayout>
 
 namespace MdEditor
 {

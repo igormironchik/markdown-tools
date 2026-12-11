@@ -7,8 +7,8 @@
 #include "text.h"
 
 // md4qt include.
-#include <md4qt/src/doc.h>
 #include <md4qt/src/constants.h>
+#include <md4qt/src/doc.h>
 
 // Qt include.
 #include <QFontMetrics>

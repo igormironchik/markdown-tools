@@ -22,6 +22,8 @@ public:
         : QWidget(parent)
     {
         setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+
+        m_markerHeight += fontMetrics().lineSpacing() / 2 - m_markerHeight / 2;
     }
 
     ~Marker() override = default;
@@ -51,7 +53,8 @@ protected:
         if (m_text.isEmpty()) {
             p.setPen(Qt::NoPen);
             p.setBrush(palette().color(QPalette::Highlight));
-            p.drawEllipse(rect());
+            const auto r = rect();
+            p.drawEllipse(QRect(r.left(), r.bottom() - 4, r.width(), 5));
         } else {
             p.drawText(rect(), Qt::AlignCenter, m_text);
         }
@@ -77,7 +80,12 @@ ListItem::ListItem(MD::ListItem *li,
 {
     auto l = new QHBoxLayout;
     l->setSpacing(3);
-    l->addWidget(m_marker);
+    auto v = new QVBoxLayout;
+    v->setContentsMargins(0, 0, 0, 0);
+    v->setSpacing(0);
+    v->addWidget(m_marker);
+    v->addItem(new QSpacerItem(0, 0, QSizePolicy::Fixed, QSizePolicy::Expanding));
+    l->addLayout(v);
     auto c = new QVBoxLayout;
     l->addLayout(c);
 

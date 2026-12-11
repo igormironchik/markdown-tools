@@ -113,7 +113,8 @@ void BlocksCollector::onText(MD::Text *t)
 
         first = false;
 
-        m_stack.top()->appendBlock(new Text(w + (spaceBefore ? MD::s_spaceChar : QChar()), t, m_stack.top()));
+        m_stack.top()->appendBlock(
+            new Text(QString(1, (spaceBefore ? MD::s_spaceChar : QChar())) + w, t, m_stack.top()));
         spaceBefore = false;
     }
 
