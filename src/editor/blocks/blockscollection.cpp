@@ -22,8 +22,8 @@ namespace MdEditor
 // Handle
 //
 
-static const int s_handleWidth = 15;
-static const int s_handleHeight = 25;
+static const int s_handleWidth = 10;
+static const int s_handleHeight = 5;
 static const int s_margin = 3;
 
 class Handle : public QWidget
@@ -48,15 +48,17 @@ public:
 
     QSize minimumSizeHint() const override
     {
-        return QSize(s_handleWidth, 5);
+        return (m_drawHandle ? QSize(s_handleWidth, s_handleHeight) : QSize(0, 0));
     }
 
 public Q_SLOTS:
     void enableDrawing(bool on)
     {
-        m_drawHandle = on;
-
-        update();
+        if (m_drawHandle != on) {
+            m_drawHandle = on;
+            updateGeometry();
+            update();
+        }
     }
 
 protected:
@@ -89,7 +91,7 @@ private:
         p->save();
         p->setRenderHint(QPainter::Antialiasing);
         p->setPen(Qt::NoPen);
-        p->setBrush(qApp->palette().color(QPalette::Window));
+        p->setBrush(qApp->palette().color(QPalette::Dark));
         p->drawRoundedRect(rect(), s_margin, s_margin);
         p->restore();
     }

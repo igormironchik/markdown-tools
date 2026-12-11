@@ -71,13 +71,13 @@ bool ParagraphLayout::hasHeightForWidth() const
 
 int ParagraphLayout::heightForWidth(int width) const
 {
-    return doLayout(QRect(0, 0, width, 0));
+    return doLayout(QRect(0, 0, width, 0), true);
 }
 
 void ParagraphLayout::setGeometry(const QRect &rect)
 {
     QLayout::setGeometry(rect);
-    doLayout(rect);
+    doLayout(rect, false);
 }
 
 QSize ParagraphLayout::sizeHint() const
@@ -99,7 +99,7 @@ QSize ParagraphLayout::minimumSize() const
     return size;
 }
 
-int ParagraphLayout::doLayout(const QRect &rect) const
+int ParagraphLayout::doLayout(const QRect &rect, bool test) const
 {
     int left, top, right, bottom;
     getContentsMargins(&left, &top, &right, &bottom);
@@ -117,7 +117,9 @@ int ParagraphLayout::doLayout(const QRect &rect) const
             lineHeight = 0;
         }
 
-        item->setGeometry(QRect(QPoint(x, y), item->sizeHint()));
+        if (!test) {
+            item->setGeometry(QRect(QPoint(x, y), item->sizeHint()));
+        }
 
         x = nextX;
         lineHeight = qMax(lineHeight, item->sizeHint().height());
