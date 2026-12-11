@@ -1088,8 +1088,8 @@ void MainWindow::onModeChange()
             QIcon::fromTheme(QStringLiteral("code-block"), QIcon(QStringLiteral(":/res/img/code-block.png"))));
         m_d->m_modeAction->setText(tr("Switch To Block Editor"));
         enableTextEditingActions(true);
-        m_d->m_stack->setCurrentIndex(0);
         m_d->m_pane->stop();
+        m_d->m_stack->setCurrentIndex(0);
     }
 
     if (!m_d->m_rootFilePath.isEmpty()) {

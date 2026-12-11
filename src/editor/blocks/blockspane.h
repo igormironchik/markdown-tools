@@ -9,6 +9,10 @@
 #include "../settings.h"
 #include "blockscollection.h"
 
+QT_BEGIN_NAMESPACE
+class QStackedWidget;
+QT_END_NAMESPACE
+
 namespace MdEditor
 {
 
@@ -22,7 +26,7 @@ class BlocksPane : public BlocksCollection
     Q_OBJECT
 
 public:
-    explicit BlocksPane(QWidget *parent);
+    BlocksPane(QWidget *parent);
     ~BlocksPane() override;
 
     //! \return Current file name.
@@ -46,6 +50,7 @@ private:
 
     QString m_docName;
     const Settings *m_settings = nullptr;
+    QStackedWidget *m_stack = nullptr;
     QSharedPointer<MD::Document> m_doc;
     MD::Parser m_parser;
 }; // class BlocksPane

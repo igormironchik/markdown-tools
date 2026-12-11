@@ -14,6 +14,8 @@
 // Qt include.
 #include <QSpacerItem>
 #include <QVBoxLayout>
+#include <QStackedWidget>
+#include <QScopedValueRollback>
 
 namespace MdEditor
 {
@@ -54,6 +56,12 @@ void BlocksPane::load(const QString &fileName,
 {
     stop();
 
+    setUpdatesEnabled(false);
+
+    if (layout()) {
+        layout()->setEnabled(false);
+    }
+
     QString tmpString = markdown;
     QTextStream stream(&tmpString);
 
@@ -62,18 +70,34 @@ void BlocksPane::load(const QString &fileName,
     BlocksCollector c;
     c.collect(m_doc, this);
 
+    if (layout()) {
+        layout()->setEnabled(true);
+        layout()->activate();
+    }
+
     adjustSize();
-    update();
+    setUpdatesEnabled(true);
 }
 
 void BlocksPane::stop()
 {
+    setUpdatesEnabled(false);
+
+    if (layout()) {
+        layout()->setEnabled(false);
+    }
+
     while (!childrenBlocks().isEmpty()) {
         takeBlockAt(0)->deleteLater();
     }
 
+    if (layout()) {
+        layout()->setEnabled(true);
+        layout()->activate();
+    }
+
     adjustSize();
-    update();
+    setUpdatesEnabled(true);
 }
 
 } /* namespace MdEditor */
