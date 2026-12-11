@@ -259,9 +259,13 @@ void MainWindow::openFile(const QString &path)
         m_d->m_pane->setSettings(m_d->m_editor->settings());
         m_d->m_stack->setCurrentIndex(2);
         m_d->m_busy->setRunning(true);
+        m_d->m_tabs->setEnabled(false);
+        menuBar()->setEnabled(false);
         QApplication::processEvents();
         m_d->m_pane->load(QFileInfo(path).fileName(), f->readAll(), wd);
         f->close();
+        m_d->m_tabs->setEnabled(true);
+        menuBar()->setEnabled(true);
         m_d->m_busy->setRunning(false);
         m_d->m_stack->setCurrentIndex(1);
     }
@@ -314,8 +318,12 @@ void MainWindow::onFileNew()
     } else {
         m_d->m_pane->setSettings(m_d->m_editor->settings());
         m_d->m_stack->setCurrentIndex(2);
+        m_d->m_tabs->setEnabled(false);
+        menuBar()->setEnabled(false);
         m_d->m_busy->setRunning(true);
         m_d->m_pane->load(s_defaultFileName, QString(), wd);
+        m_d->m_tabs->setEnabled(true);
+        menuBar()->setEnabled(true);
         m_d->m_busy->setRunning(false);
         m_d->m_stack->setCurrentIndex(1);
     }
@@ -1099,8 +1107,12 @@ void MainWindow::onModeChange()
         m_d->m_modeAction->setText(tr("Switch To Block Editor"));
         enableTextEditingActions(true);
         m_d->m_stack->setCurrentIndex(2);
+        m_d->m_tabs->setEnabled(false);
+        menuBar()->setEnabled(false);
         m_d->m_busy->setRunning(true);
         m_d->m_pane->stop();
+        m_d->m_tabs->setEnabled(true);
+        menuBar()->setEnabled(true);
         m_d->m_busy->setRunning(false);
         m_d->m_stack->setCurrentIndex(0);
     }
