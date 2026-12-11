@@ -37,7 +37,8 @@ public:
     QLayoutItem *takeAt(int index) override;
 
 private:
-    int doLayout(const QRect &rect, bool test) const;
+    int doLayout(const QRect &rect,
+                 bool test) const;
 
     QVector<QLayoutItem *> m_items;
 }; // class ParagraphLayout

@@ -16,7 +16,9 @@ namespace MdEditor
 
 TableCell::TableCell(MD::TableCell *tc,
                      QWidget *parent)
-    : BlocksCollection(parent, new ParagraphLayout, false)
+    : BlocksCollection(parent,
+                       new ParagraphLayout,
+                       false)
     , m_tc(tc)
 {
 }

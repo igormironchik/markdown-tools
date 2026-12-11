@@ -38,7 +38,7 @@ public:
     virtual void appendBlock(BlockBase *child);
     //! Insert the block at the given position.
     virtual void insertBlockAt(qsizetype idx,
-                       BlockBase *child);
+                               BlockBase *child);
     //! Take the block at the give position.
     //! Caller takes ownership of the returned block.
     virtual BlockBase *takeBlockAt(qsizetype idx);
@@ -50,7 +50,8 @@ public:
     virtual const QVector<BlockBase *> &childrenBlocks() const;
 
     //! Insert children layout in UI just.
-    void setChildrenLayout(QLayout *l, QLayout *forAppending);
+    void setChildrenLayout(QLayout *l,
+                           QLayout *forAppending);
 
 protected:
     void enterEvent(QEnterEvent *e) override;

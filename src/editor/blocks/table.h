@@ -38,7 +38,9 @@ public:
           QWidget *parent);
     ~Table() override;
 
-    void insertCell(TableCell *c, int row, int column);
+    void insertCell(TableCell *c,
+                    int row,
+                    int column);
 
 private:
     Q_DISABLE_COPY(Table)

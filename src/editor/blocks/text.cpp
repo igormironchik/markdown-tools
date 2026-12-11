@@ -10,8 +10,8 @@
 #include <md4qt/src/doc.h>
 
 // Qt include.
-#include <QPainter>
 #include <QFontMetrics>
+#include <QPainter>
 
 namespace MdEditor
 {

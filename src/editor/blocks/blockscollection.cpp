@@ -7,11 +7,11 @@
 #include "blockscollection.h"
 
 // Qt include.
-#include <QPainter>
-#include <QHBoxLayout>
 #include <QApplication>
 #include <QEnterEvent>
+#include <QHBoxLayout>
 #include <QMouseEvent>
+#include <QPainter>
 #include <QPalette>
 #include <QResizeEvent>
 
@@ -72,17 +72,14 @@ protected:
 
     void mousePressEvent(QMouseEvent *e) override
     {
-
     }
 
     void mouseMoveEvent(QMouseEvent *e) override
     {
-
     }
 
     void mouseReleaseEvent(QMouseEvent *e) override
     {
-
     }
 
 private:
@@ -139,7 +136,8 @@ BlocksCollection::BlocksCollection(QWidget *parent,
 
 BlocksCollection::~BlocksCollection() = default;
 
-void BlocksCollection::setChildrenLayout(QLayout *l, QLayout *forAppending)
+void BlocksCollection::setChildrenLayout(QLayout *l,
+                                         QLayout *forAppending)
 {
     l->setContentsMargins(0, 0, 0, 0);
 

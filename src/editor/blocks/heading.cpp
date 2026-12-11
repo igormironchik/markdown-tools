@@ -16,7 +16,9 @@ namespace MdEditor
 
 Heading::Heading(MD::Heading *h,
                  QWidget *parent)
-    : BlocksCollection(parent, new ParagraphLayout, true)
+    : BlocksCollection(parent,
+                       new ParagraphLayout,
+                       true)
     , m_h(h)
 {
 }

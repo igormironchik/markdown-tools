@@ -18,6 +18,8 @@ class ListItem;
 namespace MdEditor
 {
 
+class Marker;
+
 //
 // ListItem
 //
@@ -32,10 +34,14 @@ public:
              QWidget *parent);
     ~ListItem() override;
 
+    void setMarkerWidth(int w);
+    void setMarkerText(const QString &t);
+
 private:
     Q_DISABLE_COPY(ListItem)
 
     MD::ListItem *m_li = nullptr;
+    Marker *m_marker = nullptr;
 }; // class ListItem
 
 } /* namespace MdEditor */

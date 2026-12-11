@@ -18,7 +18,9 @@ namespace MdEditor
 
 Blockquote::Blockquote(MD::Blockquote *b,
                        QWidget *parent)
-    : BlocksCollection(parent, new QVBoxLayout, true)
+    : BlocksCollection(parent,
+                       new QVBoxLayout,
+                       true)
     , m_b(b)
 {
 }

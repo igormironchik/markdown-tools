@@ -7,10 +7,10 @@
 #include "listitem.h"
 
 // Qt include.
-#include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QPainter>
 #include <QPalette>
+#include <QVBoxLayout>
 
 namespace MdEditor
 {
@@ -28,7 +28,18 @@ public:
 
     QSize sizeHint() const override
     {
-        return QSize(5, 5);
+        return QSize(m_markerWidth, m_markerHeight);
+    }
+
+    void setMarkerWidth(int w)
+    {
+        m_markerWidth = w;
+        m_markerHeight = fontMetrics().lineSpacing();
+    }
+
+    void setMarkerText(const QString &t)
+    {
+        m_text = t;
     }
 
 protected:
@@ -37,10 +48,19 @@ protected:
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
 
-        p.setPen(Qt::NoPen);
-        p.setBrush(palette().color(QPalette::Highlight));
-        p.drawEllipse(rect());
+        if (m_text.isEmpty()) {
+            p.setPen(Qt::NoPen);
+            p.setBrush(palette().color(QPalette::Highlight));
+            p.drawEllipse(rect());
+        } else {
+            p.drawText(rect(), Qt::AlignCenter, m_text);
+        }
     }
+
+private:
+    int m_markerWidth = 5;
+    int m_markerHeight = 5;
+    QString m_text;
 };
 
 //
@@ -49,13 +69,15 @@ protected:
 
 ListItem::ListItem(MD::ListItem *li,
                    QWidget *parent)
-    : BlocksCollection(parent, nullptr, true)
+    : BlocksCollection(parent,
+                       nullptr,
+                       true)
     , m_li(li)
+    , m_marker(new Marker(this))
 {
     auto l = new QHBoxLayout;
     l->setSpacing(3);
-    auto m = new Marker(this);
-    l->addWidget(m);
+    l->addWidget(m_marker);
     auto c = new QVBoxLayout;
     l->addLayout(c);
 
@@ -63,5 +85,15 @@ ListItem::ListItem(MD::ListItem *li,
 }
 
 ListItem::~ListItem() = default;
+
+void ListItem::setMarkerWidth(int w)
+{
+    m_marker->setMarkerWidth(w);
+}
+
+void ListItem::setMarkerText(const QString &t)
+{
+    m_marker->setMarkerText(t);
+}
 
 } /* namespace MdEditor */

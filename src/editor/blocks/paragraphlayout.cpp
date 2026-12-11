@@ -99,7 +99,8 @@ QSize ParagraphLayout::minimumSize() const
     return size;
 }
 
-int ParagraphLayout::doLayout(const QRect &rect, bool test) const
+int ParagraphLayout::doLayout(const QRect &rect,
+                              bool test) const
 {
     int left, top, right, bottom;
     getContentsMargins(&left, &top, &right, &bottom);

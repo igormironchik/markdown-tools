@@ -19,7 +19,9 @@ namespace MdEditor
 
 Table::Table(MD::Table *t,
              QWidget *parent)
-    : BlocksCollection(parent, nullptr, true)
+    : BlocksCollection(parent,
+                       nullptr,
+                       true)
     , m_t(t)
     , m_layout(new QGridLayout)
 {
@@ -28,7 +30,9 @@ Table::Table(MD::Table *t,
 
 Table::~Table() = default;
 
-void Table::insertCell(TableCell *c, int row, int column)
+void Table::insertCell(TableCell *c,
+                       int row,
+                       int column)
 {
     m_layout->addWidget(c, row, column);
 
