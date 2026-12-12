@@ -89,14 +89,21 @@ void ParagraphLayout::setGeometry(const QRect &rect)
 {
     const bool widthChanged = (geometry().width() != rect.width());
     QLayout::setGeometry(rect);
+    doLayout(rect, false);
 
     if (widthChanged) {
-        doLayout(rect, false);
-        invalidate();
         if (QWidget *pw = parentWidget()) {
             pw->updateGeometry();
         }
     }
+}
+
+void ParagraphLayout::invalidate()
+{
+    m_cachedWidth = -1;
+    m_cachedHeight = -1;
+
+    QLayout::invalidate();
 }
 
 QSize ParagraphLayout::sizeHint() const

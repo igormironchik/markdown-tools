@@ -35,6 +35,7 @@ public:
     void setGeometry(const QRect &rect) override;
     QSize sizeHint() const override;
     QLayoutItem *takeAt(int index) override;
+    void invalidate() override;
 
 private:
     int doLayout(const QRect &rect,
