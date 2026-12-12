@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "blockbase.h"
+#include "../settings.h"
 
 // Qt include.
 #include <QLayout>
@@ -16,8 +17,10 @@ namespace MdEditor
 // BlockBase
 //
 
-BlockBase::BlockBase(QWidget *parent)
+BlockBase::BlockBase(const Settings &s,
+                     QWidget *parent)
     : QWidget(parent)
+    , m_settings(s)
 {
     QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Fixed);
     sp.setHeightForWidth(true);
@@ -25,6 +28,11 @@ BlockBase::BlockBase(QWidget *parent)
 }
 
 BlockBase::~BlockBase() = default;
+
+void BlockBase::init()
+{
+    updateFont(settings().m_font);
+}
 
 bool BlockBase::hasHeightForWidth() const
 {
@@ -50,6 +58,11 @@ void BlockBase::updateFont(const QFont &font)
     setFont(font);
 
     updateGeometry();
+}
+
+const Settings &BlockBase::settings() const
+{
+    return m_settings;
 }
 
 } /* namespace MdEditor */

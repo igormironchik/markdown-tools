@@ -27,7 +27,8 @@ class Handle;
 class BlocksCollection : public BlockBase
 {
 protected:
-    BlocksCollection(QWidget *parent,
+    BlocksCollection(const Settings &s,
+                     QWidget *parent,
                      QLayout *l,
                      bool useHandle);
 
@@ -50,10 +51,13 @@ public:
     virtual const QVector<BlockBase *> &childrenBlocks() const;
 
     //! Insert children layout in UI just.
-    void setChildrenLayout(QLayout *l,
-                           QLayout *forAppending);
+    virtual void setChildrenLayout(QLayout *l,
+                                   QLayout *forAppending);
 
-    void updateFont(const QFont &font) override;
+    void init() override;
+
+    //! \return Children layout.
+    virtual QLayout *childrenLayout() const;
 
 protected:
     void enterEvent(QEnterEvent *e) override;

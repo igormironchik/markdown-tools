@@ -13,9 +13,11 @@ namespace MdEditor
 // Image
 //
 
-Image::Image(MD::Image *i,
+Image::Image(const Settings &s,
+             MD::Image *i,
              QWidget *parent)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_i(i)
 {
 }

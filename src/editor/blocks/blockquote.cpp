@@ -16,9 +16,11 @@ namespace MdEditor
 // Blockquote
 //
 
-Blockquote::Blockquote(MD::Blockquote *b,
+Blockquote::Blockquote(const Settings &s,
+                       MD::Blockquote *b,
                        QWidget *parent)
-    : BlocksCollection(parent,
+    : BlocksCollection(s,
+                       parent,
                        new QVBoxLayout,
                        true)
     , m_b(b)

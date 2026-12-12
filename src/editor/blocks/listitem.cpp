@@ -70,9 +70,11 @@ private:
 // ListItem
 //
 
-ListItem::ListItem(MD::ListItem *li,
+ListItem::ListItem(const Settings &s,
+                   MD::ListItem *li,
                    QWidget *parent)
-    : BlocksCollection(parent,
+    : BlocksCollection(s,
+                       parent,
                        nullptr,
                        true)
     , m_li(li)

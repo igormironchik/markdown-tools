@@ -28,7 +28,8 @@ class Footnote : public BlocksCollection
     Q_OBJECT
 
 public:
-    Footnote(MD::Footnote *f,
+    Footnote(const Settings &s,
+             MD::Footnote *f,
              QWidget *parent);
     ~Footnote() override;
 

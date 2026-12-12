@@ -28,7 +28,8 @@ class RawHtml : public BlockBase
     Q_OBJECT
 
 public:
-    RawHtml(MD::RawHtml *h,
+    RawHtml(const Settings &s,
+            MD::RawHtml *h,
             QWidget *parent);
     ~RawHtml() override;
 

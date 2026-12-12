@@ -13,9 +13,11 @@ namespace MdEditor
 // Link
 //
 
-Link::Link(MD::Link *l,
+Link::Link(const Settings &s,
+           MD::Link *l,
            QWidget *parent)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_l(l)
 {
 }

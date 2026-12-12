@@ -28,7 +28,8 @@ class Blockquote : public BlocksCollection
     Q_OBJECT
 
 public:
-    Blockquote(MD::Blockquote *b,
+    Blockquote(const Settings &s,
+               MD::Blockquote *b,
                QWidget *parent);
     ~Blockquote() override;
 

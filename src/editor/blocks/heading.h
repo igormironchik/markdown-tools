@@ -28,7 +28,8 @@ class Heading : public BlocksCollection
     Q_OBJECT
 
 public:
-    Heading(MD::Heading *h,
+    Heading(const Settings &s,
+            MD::Heading *h,
             QWidget *parent);
     ~Heading() override;
 

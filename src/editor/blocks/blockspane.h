@@ -26,7 +26,8 @@ class BlocksPane : public BlocksCollection
     Q_OBJECT
 
 public:
-    explicit BlocksPane(QWidget *parent);
+    BlocksPane(const Settings &s,
+               QWidget *parent);
     ~BlocksPane() override;
 
     //! \return Current file name.
@@ -34,8 +35,7 @@ public:
     //! \return Markdown content.
     QString markdownContent() const;
 
-    //! Set settings.
-    void setSettings(const Settings &s);
+    void init() override;
 
 public Q_SLOTS:
     //! Load the document.
@@ -49,7 +49,6 @@ private:
     Q_DISABLE_COPY(BlocksPane)
 
     QString m_docName;
-    const Settings *m_settings = nullptr;
     QStackedWidget *m_stack = nullptr;
     QSharedPointer<MD::Document> m_doc;
     MD::Parser m_parser;

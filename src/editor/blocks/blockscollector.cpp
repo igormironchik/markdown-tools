@@ -39,14 +39,15 @@ namespace MdEditor
 
 template<class T, class I>
 struct Appender {
-    Appender(BlocksPane *pane,
+    Appender(const Settings &s,
+             BlocksPane *pane,
              QStack<BlocksCollection *> &stack,
              I *i)
         : m_stack(stack)
     {
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
 
-        m_stack.push(new T(i, parent));
+        m_stack.push(new T(s, i, parent));
 
         parent->appendBlock(m_stack.top());
     }
@@ -61,13 +62,14 @@ struct Appender {
 
 template<class T, class I>
 struct InlineAppender {
-    InlineAppender(BlocksPane *pane,
+    InlineAppender(const Settings &s,
+                   BlocksPane *pane,
                    QStack<BlocksCollection *> &stack,
                    I *i)
     {
         auto parent = stack.isEmpty() ? pane : stack.top();
 
-        parent->appendBlock(new T(i, parent));
+        parent->appendBlock(new T(s, i, parent));
     }
 };
 
@@ -80,9 +82,9 @@ void BlocksCollector::collect(const Settings &settings,
 {
     m_pane = pane;
 
-    MD::Visitor::process(doc);
+    m_settings = &settings;
 
-    m_pane->updateFont(settings.m_font);
+    MD::Visitor::process(doc);
 }
 
 void BlocksCollector::onAddLineEnding()
@@ -94,7 +96,7 @@ void BlocksCollector::onUserDefined(MD::Item *i)
     if (i->type() == MdPdf::EmojiItem::emojiType()) {
         auto e = static_cast<MdPdf::EmojiItem *>(i);
 
-        InlineAppender<Emoji, MdPdf::EmojiItem> a(m_pane, m_stack, e);
+        InlineAppender<Emoji, MdPdf::EmojiItem> a(*m_settings, m_pane, m_stack, e);
 
         m_lastLine = e->endLine();
     }
@@ -107,7 +109,7 @@ void BlocksCollector::onText(MD::Text *t)
         if (Text *tmp = children.isEmpty() ? nullptr : dynamic_cast<Text *>(children.back()); tmp != nullptr) {
             tmp->appendSpace();
         } else {
-            m_stack.top()->appendBlock(new Text(QString(1, MD::s_spaceChar), t, m_stack.top()));
+            m_stack.top()->appendBlock(new Text(*m_settings, QString(1, MD::s_spaceChar), t, m_stack.top()));
         }
     }
 
@@ -124,7 +126,7 @@ void BlocksCollector::onText(MD::Text *t)
 
         first = false;
 
-        m_stack.top()->appendBlock(new Text(w, t, m_stack.top()));
+        m_stack.top()->appendBlock(new Text(*m_settings, w, t, m_stack.top()));
     }
 
     if (t->text().length() > 1 && t->text()[t->text().length() - 1] == MD::s_spaceChar) {
@@ -134,7 +136,7 @@ void BlocksCollector::onText(MD::Text *t)
 
 void BlocksCollector::onMath(MD::Math *m)
 {
-    InlineAppender<Math, MD::Math> a(m_pane, m_stack, m);
+    InlineAppender<Math, MD::Math> a(*m_settings, m_pane, m_stack, m);
 
     m_lastLine = m->endLine();
 }
@@ -149,7 +151,7 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
 {
     QApplication::processEvents();
 
-    Appender<Paragraph, MD::Paragraph> a(m_pane, m_stack, p);
+    Appender<Paragraph, MD::Paragraph> a(*m_settings, m_pane, m_stack, p);
 
     m_lastLine = p->startLine();
 
@@ -160,7 +162,7 @@ void BlocksCollector::onHeading(MD::Heading *h)
 {
     QApplication::processEvents();
 
-    Appender<Heading, MD::Heading> a(m_pane, m_stack, h);
+    Appender<Heading, MD::Heading> a(*m_settings, m_pane, m_stack, h);
 
     m_lastLine = h->startLine();
 
@@ -169,12 +171,12 @@ void BlocksCollector::onHeading(MD::Heading *h)
 
 void BlocksCollector::onCode(MD::Code *c)
 {
-    InlineAppender<Code, MD::Code> a(m_pane, m_stack, c);
+    InlineAppender<Code, MD::Code> a(*m_settings, m_pane, m_stack, c);
 }
 
 void BlocksCollector::onInlineCode(MD::Code *c)
 {
-    InlineAppender<InlineCode, MD::Code> a(m_pane, m_stack, c);
+    InlineAppender<InlineCode, MD::Code> a(*m_settings, m_pane, m_stack, c);
 
     m_lastLine = c->endLine();
 }
@@ -183,7 +185,7 @@ void BlocksCollector::onBlockquote(MD::Blockquote *b)
 {
     QApplication::processEvents();
 
-    Appender<Blockquote, MD::Blockquote> a(m_pane, m_stack, b);
+    Appender<Blockquote, MD::Blockquote> a(*m_settings, m_pane, m_stack, b);
 
     MD::Visitor::onBlockquote(b);
 }
@@ -192,7 +194,7 @@ void BlocksCollector::onList(MD::List *l)
 {
     QApplication::processEvents();
 
-    Appender<List, MD::List> a(m_pane, m_stack, l);
+    Appender<List, MD::List> a(*m_settings, m_pane, m_stack, l);
 
     bool first = true;
 
@@ -211,7 +213,7 @@ void BlocksCollector::onTable(MD::Table *t)
 {
     QApplication::processEvents();
 
-    Appender<Table, MD::Table> a(m_pane, m_stack, t);
+    Appender<Table, MD::Table> a(*m_settings, m_pane, m_stack, t);
 
     auto table = static_cast<Table *>(m_stack.top());
 
@@ -220,7 +222,7 @@ void BlocksCollector::onTable(MD::Table *t)
     int column = 0;
 
     auto insertCell = [&](MD::TableCell *cell) {
-        m_stack.push(new TableCell(cell, m_stack.top()));
+        m_stack.push(new TableCell(*m_settings, cell, row, column, m_stack.top()));
 
         if (cell) {
             MD::Visitor::onTableCell(cell);
@@ -268,33 +270,33 @@ void BlocksCollector::onAnchor(MD::Anchor *)
 
 void BlocksCollector::onRawHtml(MD::RawHtml *h)
 {
-    InlineAppender<RawHtml, MD::RawHtml> a(m_pane, m_stack, h);
+    InlineAppender<RawHtml, MD::RawHtml> a(*m_settings, m_pane, m_stack, h);
 
     m_lastLine = h->endLine();
 }
 
 void BlocksCollector::onHorizontalLine(MD::HorizontalLine *l)
 {
-    InlineAppender<HorizontalLine, MD::HorizontalLine> a(m_pane, m_stack, l);
+    InlineAppender<HorizontalLine, MD::HorizontalLine> a(*m_settings, m_pane, m_stack, l);
 }
 
 void BlocksCollector::onLink(MD::Link *l)
 {
-    InlineAppender<Link, MD::Link> a(m_pane, m_stack, l);
+    InlineAppender<Link, MD::Link> a(*m_settings, m_pane, m_stack, l);
 
     m_lastLine = l->endLine();
 }
 
 void BlocksCollector::onImage(MD::Image *i)
 {
-    InlineAppender<Image, MD::Image> a(m_pane, m_stack, i);
+    InlineAppender<Image, MD::Image> a(*m_settings, m_pane, m_stack, i);
 
     m_lastLine = i->endLine();
 }
 
 void BlocksCollector::onFootnoteRef(MD::FootnoteRef *ref)
 {
-    InlineAppender<FootnoteRef, MD::FootnoteRef> a(m_pane, m_stack, ref);
+    InlineAppender<FootnoteRef, MD::FootnoteRef> a(*m_settings, m_pane, m_stack, ref);
 
     m_lastLine = ref->endLine();
 }
@@ -304,7 +306,7 @@ void BlocksCollector::onListItem(MD::ListItem *i,
                                  bool skipOpeningWrap,
                                  MD::ListLooseness looseness)
 {
-    Appender<ListItem, MD::ListItem> a(m_pane, m_stack, i);
+    Appender<ListItem, MD::ListItem> a(*m_settings, m_pane, m_stack, i);
 
     MD::Visitor::onListItem(i, first, skipOpeningWrap, looseness);
 }
@@ -313,14 +315,14 @@ void BlocksCollector::onFootnote(MD::Footnote *f)
 {
     QApplication::processEvents();
 
-    Appender<Footnote, MD::Footnote> a(m_pane, m_stack, f);
+    Appender<Footnote, MD::Footnote> a(*m_settings, m_pane, m_stack, f);
 
     MD::Visitor::onFootnote(f);
 }
 
 void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
 {
-    InlineAppender<Yaml, MD::YAMLHeader> a(m_pane, m_stack, h);
+    InlineAppender<Yaml, MD::YAMLHeader> a(*m_settings, m_pane, m_stack, h);
 }
 
 } /* namespace MdEditor */

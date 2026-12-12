@@ -28,7 +28,8 @@ class Paragraph : public BlocksCollection
     Q_OBJECT
 
 public:
-    Paragraph(MD::Paragraph *p,
+    Paragraph(const Settings &s,
+              MD::Paragraph *p,
               QWidget *parent);
     ~Paragraph() override;
 

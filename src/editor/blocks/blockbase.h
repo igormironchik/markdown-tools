@@ -11,6 +11,8 @@
 namespace MdEditor
 {
 
+class Settings;
+
 //
 // BlockBase
 //
@@ -21,7 +23,8 @@ class BlockBase : public QWidget
     Q_OBJECT
 
 protected:
-    BlockBase(QWidget *parent);
+    BlockBase(const Settings &s,
+              QWidget *parent);
 
 public:
     ~BlockBase() override;
@@ -30,10 +33,17 @@ public:
     int heightForWidth(int w) const override;
     QSize sizeHint() const override;
 
+    const Settings &settings() const;
+
+    virtual void init();
+
+protected:
     virtual void updateFont(const QFont &font);
 
 private:
     Q_DISABLE_COPY(BlockBase)
+
+    const Settings &m_settings;
 }; // class BlockBase
 
 } /* namespace MdEditor */

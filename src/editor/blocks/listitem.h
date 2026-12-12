@@ -30,7 +30,8 @@ class ListItem : public BlocksCollection
     Q_OBJECT
 
 public:
-    ListItem(MD::ListItem *li,
+    ListItem(const Settings &s,
+             MD::ListItem *li,
              QWidget *parent);
     ~ListItem() override;
 

@@ -256,7 +256,6 @@ void MainWindow::openFile(const QString &path)
         const auto wd = QFileInfo(path).absoluteDir().absolutePath();
         m_d->m_workingDirectoryWidget->setWorkingDirectory(wd);
 
-        m_d->m_pane->setSettings(m_d->m_editor->settings());
         m_d->m_stack->setCurrentIndex(2);
         m_d->m_busy->setRunning(true);
         m_d->m_tabs->setEnabled(false);
@@ -316,7 +315,6 @@ void MainWindow::onFileNew()
         m_d->m_editor->document()->setModified(false);
         m_d->m_editor->document()->clearUndoRedoStacks();
     } else {
-        m_d->m_pane->setSettings(m_d->m_editor->settings());
         m_d->m_stack->setCurrentIndex(2);
         m_d->m_tabs->setEnabled(false);
         menuBar()->setEnabled(false);
@@ -1197,7 +1195,7 @@ void MainWindow::onChooseFont()
 
     if (dlg.exec() == QDialog::Accepted) {
         m_d->m_editor->applyFont(dlg.currentFont());
-        m_d->m_pane->updateFont(dlg.currentFont());
+        m_d->m_pane->init();
 
         m_d->m_editor->doUpdate();
 
@@ -2532,7 +2530,7 @@ void MainWindow::onSettings()
             m_d->m_editor->setIndentMode(settings.m_indentMode);
             m_d->m_editor->setIndentSpacesCount(settings.m_indentSpacesCount);
 
-            m_d->m_pane->updateFont(settings.m_font);
+            m_d->m_pane->init();
         }
     }
 

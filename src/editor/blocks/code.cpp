@@ -13,9 +13,11 @@ namespace MdEditor
 // Code
 //
 
-Code::Code(MD::Code *c,
+Code::Code(const Settings &s,
+           MD::Code *c,
            QWidget *parent)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_c(c)
 {
 }

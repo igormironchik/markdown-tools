@@ -28,7 +28,8 @@ class Emoji : public BlockBase
     Q_OBJECT
 
 public:
-    Emoji(MdPdf::EmojiItem *i,
+    Emoji(const Settings &s,
+          MdPdf::EmojiItem *i,
           QWidget *parent);
     ~Emoji() override;
 

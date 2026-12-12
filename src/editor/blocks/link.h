@@ -28,7 +28,8 @@ class Link : public BlockBase
     Q_OBJECT
 
 public:
-    Link(MD::Link *l,
+    Link(const Settings &s,
+         MD::Link *l,
          QWidget *parent);
     ~Link() override;
 

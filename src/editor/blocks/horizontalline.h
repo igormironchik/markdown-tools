@@ -28,7 +28,8 @@ class HorizontalLine : public BlockBase
     Q_OBJECT
 
 public:
-    HorizontalLine(MD::HorizontalLine *hl,
+    HorizontalLine(const Settings &s,
+                   MD::HorizontalLine *hl,
                    QWidget *parent);
     ~HorizontalLine() override;
 

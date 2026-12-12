@@ -205,4 +205,3 @@ void BusyIndicator::_q_update(const QVariant &)
 }
 
 } /* namespace MdEditor */
-

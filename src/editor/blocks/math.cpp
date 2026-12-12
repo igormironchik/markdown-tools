@@ -13,9 +13,11 @@ namespace MdEditor
 // Math
 //
 
-Math::Math(MD::Math *m,
+Math::Math(const Settings &s,
+           MD::Math *m,
            QWidget *parent)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_m(m)
 {
 }

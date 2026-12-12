@@ -13,9 +13,11 @@ namespace MdEditor
 // Yaml
 //
 
-Yaml::Yaml(MD::YAMLHeader *y,
+Yaml::Yaml(const Settings &s,
+           MD::YAMLHeader *y,
            QWidget *parent)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_y(y)
 {
 }

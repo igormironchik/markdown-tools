@@ -16,9 +16,11 @@ namespace MdEditor
 // Footnote
 //
 
-Footnote::Footnote(MD::Footnote *f,
+Footnote::Footnote(const Settings &s,
+                   MD::Footnote *f,
                    QWidget *parent)
-    : BlocksCollection(parent,
+    : BlocksCollection(s,
+                       parent,
                        new QVBoxLayout,
                        true)
     , m_f(f)

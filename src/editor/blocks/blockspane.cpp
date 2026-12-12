@@ -25,8 +25,10 @@ namespace MdEditor
 // BlocksPane
 //
 
-BlocksPane::BlocksPane(QWidget *parent)
-    : BlocksCollection(parent,
+BlocksPane::BlocksPane(const Settings &s,
+                       QWidget *parent)
+    : BlocksCollection(s,
+                       parent,
                        new QVBoxLayout,
                        false)
 {
@@ -44,11 +46,11 @@ QString BlocksPane::markdownContent() const
     return QString();
 }
 
-void BlocksPane::setSettings(const Settings &s)
+void BlocksPane::init()
 {
-    m_settings = &s;
+    setPlugins(m_parser, settings().m_pluginsCfg, true);
 
-    setPlugins(m_parser, m_settings->m_pluginsCfg, true);
+    BlocksCollection::init();
 }
 
 void BlocksPane::load(const QString &fileName,
@@ -69,7 +71,9 @@ void BlocksPane::load(const QString &fileName,
     m_doc = m_parser.parse(stream, wd, fileName);
 
     BlocksCollector c;
-    c.collect(*m_settings, m_doc, this);
+    c.collect(settings(), m_doc, this);
+
+    init();
 
     if (layout()) {
         layout()->setEnabled(true);

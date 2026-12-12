@@ -28,7 +28,8 @@ class InlineCode : public BlockBase
     Q_OBJECT
 
 public:
-    InlineCode(MD::Code *c,
+    InlineCode(const Settings &s,
+               MD::Code *c,
                QWidget *parent);
     ~InlineCode() override;
 

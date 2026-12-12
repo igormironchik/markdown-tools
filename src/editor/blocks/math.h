@@ -28,7 +28,8 @@ class Math : public BlockBase
     Q_OBJECT
 
 public:
-    Math(MD::Math *m,
+    Math(const Settings &s,
+         MD::Math *m,
          QWidget *parent);
     ~Math() override;
 

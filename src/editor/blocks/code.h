@@ -28,7 +28,8 @@ class Code : public BlockBase
     Q_OBJECT
 
 public:
-    Code(MD::Code *c,
+    Code(const Settings &s,
+         MD::Code *c,
          QWidget *parent);
     ~Code() override;
 

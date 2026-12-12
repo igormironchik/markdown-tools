@@ -21,10 +21,12 @@ namespace MdEditor
 // Text
 //
 
-Text::Text(const QString &word,
+Text::Text(const Settings &s,
+           const QString &word,
            MD::Text *t,
            QWidget *parent)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_t(t)
     , m_word(word)
 {
@@ -68,8 +70,6 @@ void Text::updateFont(const QFont &font)
     setFont(font);
 
     calcGeometry();
-
-    updateGeometry();
 }
 
 } /* namespace MdEditor */

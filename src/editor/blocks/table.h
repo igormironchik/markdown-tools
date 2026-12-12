@@ -34,13 +34,17 @@ class Table : public BlocksCollection
     Q_OBJECT
 
 public:
-    Table(MD::Table *t,
+    Table(const Settings &s,
+          MD::Table *t,
           QWidget *parent);
     ~Table() override;
 
     void insertCell(TableCell *c,
                     int row,
                     int column);
+
+    //! \return Children layout.
+    QLayout *childrenLayout() const override;
 
 private:
     Q_DISABLE_COPY(Table)

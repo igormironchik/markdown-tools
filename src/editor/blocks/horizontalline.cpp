@@ -13,9 +13,11 @@ namespace MdEditor
 // HorizontalLine
 //
 
-HorizontalLine::HorizontalLine(MD::HorizontalLine *hl,
+HorizontalLine::HorizontalLine(const Settings &s,
+                               MD::HorizontalLine *hl,
                                QWidget *parent)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_hl(hl)
 {
 }

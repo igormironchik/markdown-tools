@@ -28,7 +28,8 @@ class Text : public BlockBase
     Q_OBJECT
 
 public:
-    Text(const QString &word,
+    Text(const Settings &s,
+         const QString &word,
          MD::Text *t,
          QWidget *parent);
     ~Text() override;

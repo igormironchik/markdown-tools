@@ -28,7 +28,8 @@ class FootnoteRef : public BlockBase
     Q_OBJECT
 
 public:
-    FootnoteRef(MD::FootnoteRef *t,
+    FootnoteRef(const Settings &s,
+                MD::FootnoteRef *t,
                 QWidget *parent);
     ~FootnoteRef() override;
 

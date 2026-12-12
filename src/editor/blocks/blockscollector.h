@@ -66,6 +66,7 @@ private:
     Q_DISABLE_COPY(BlocksCollector)
 
     BlocksPane *m_pane;
+    const Settings *m_settings = nullptr;
     QStack<BlocksCollection *> m_stack;
     qsizetype m_lastLine = -1;
 }; // class BlocksCollector

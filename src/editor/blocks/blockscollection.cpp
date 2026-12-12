@@ -104,10 +104,12 @@ private:
 // BlocksCollection
 //
 
-BlocksCollection::BlocksCollection(QWidget *parent,
+BlocksCollection::BlocksCollection(const Settings &s,
+                                   QWidget *parent,
                                    QLayout *l,
                                    bool useHandle)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_childrenLayout(l)
     , m_layout(useHandle ? new QHBoxLayout(this) : nullptr)
     , m_handle(useHandle ? new Handle(this) : nullptr)
@@ -150,10 +152,15 @@ void BlocksCollection::setChildrenLayout(QLayout *l,
     m_childrenLayout = forAppending;
 }
 
-void BlocksCollection::updateFont(const QFont &font)
+QLayout *BlocksCollection::childrenLayout() const
+{
+    return m_childrenLayout;
+}
+
+void BlocksCollection::init()
 {
     for (auto i = 0; i < m_children.size(); ++i) {
-        m_children[i]->updateFont(font);
+        m_children[i]->init();
     }
 }
 

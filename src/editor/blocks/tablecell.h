@@ -28,14 +28,24 @@ class TableCell : public BlocksCollection
     Q_OBJECT
 
 public:
-    TableCell(MD::TableCell *tc,
+    TableCell(const Settings &s,
+              MD::TableCell *tc,
+              int row,
+              int column,
               QWidget *parent);
     ~TableCell() override;
+
+    QSize minimumSizeHint() const override;
+
+protected:
+    void paintEvent(QPaintEvent *) override;
 
 private:
     Q_DISABLE_COPY(TableCell)
 
     MD::TableCell *m_tc = nullptr;
+    int m_row;
+    int m_column;
 }; // class TableCell
 
 } /* namespace MdEditor */

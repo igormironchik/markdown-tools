@@ -28,7 +28,8 @@ class List : public BlocksCollection
     Q_OBJECT
 
 public:
-    List(MD::List *l,
+    List(const Settings &s,
+         MD::List *l,
          QWidget *parent);
     ~List() override;
 

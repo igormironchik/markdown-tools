@@ -22,9 +22,11 @@ static const int s_margin = 3;
 // InlineCode
 //
 
-InlineCode::InlineCode(MD::Code *c,
+InlineCode::InlineCode(const Settings &s,
+                       MD::Code *c,
                        QWidget *parent)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_c(c)
 {
 }
@@ -56,8 +58,6 @@ void InlineCode::updateFont(const QFont &font)
     setFont(font);
 
     calcGeometry();
-
-    updateGeometry();
 }
 
 void InlineCode::paintEvent(QPaintEvent *)

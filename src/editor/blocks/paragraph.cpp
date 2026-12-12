@@ -14,9 +14,11 @@ namespace MdEditor
 // Paragraph
 //
 
-Paragraph::Paragraph(MD::Paragraph *p,
+Paragraph::Paragraph(const Settings &s,
+                     MD::Paragraph *p,
                      QWidget *parent)
-    : BlocksCollection(parent,
+    : BlocksCollection(s,
+                       parent,
                        new ParagraphLayout,
                        true)
     , m_p(p)

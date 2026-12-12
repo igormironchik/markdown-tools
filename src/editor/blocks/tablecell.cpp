@@ -5,24 +5,98 @@
 
 // md-editor include.
 #include "tablecell.h"
+#include "../settings.h"
 #include "paragraphlayout.h"
+#include "table.h"
+
+// Qt include.
+#include <QGridLayout>
+#include <QPainter>
+#include <QPalette>
 
 namespace MdEditor
 {
+
+static const int s_margin = 3;
 
 //
 // TableCell
 //
 
-TableCell::TableCell(MD::TableCell *tc,
+TableCell::TableCell(const Settings &s,
+                     MD::TableCell *tc,
+                     int row,
+                     int column,
                      QWidget *parent)
-    : BlocksCollection(parent,
-                       new ParagraphLayout,
+    : BlocksCollection(s,
+                       parent,
+                       nullptr,
                        false)
     , m_tc(tc)
+    , m_row(row)
+    , m_column(column)
 {
+    auto l = new ParagraphLayout;
+
+    setChildrenLayout(l, l);
+
+    l->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
+    l->setSpacing(0);
+
+    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    sp.setHeightForWidth(true);
+    setSizePolicy(sp);
 }
 
 TableCell::~TableCell() = default;
+
+QSize TableCell::minimumSizeHint() const
+{
+    const auto fm = fontMetrics();
+
+    return QSize(s_margin * 2 + fm.averageCharWidth(), s_margin * 2 + fm.lineSpacing());
+}
+
+void TableCell::paintEvent(QPaintEvent *e)
+{
+    QPainter p(this);
+
+    Table *parent = qobject_cast<Table *>(parentWidget());
+
+    bool adjustRight = false;
+    bool adjustBottom = false;
+
+    if (parent) {
+        QGridLayout *gridLayout = qobject_cast<QGridLayout *>(parent->childrenLayout());
+        if (gridLayout) {
+            const auto idx = gridLayout->indexOf(this);
+
+            if (idx != -1) {
+                int row, column, rowSpan, columnSpan;
+                gridLayout->getItemPosition(idx, &row, &column, &rowSpan, &columnSpan);
+
+                adjustRight = column == gridLayout->columnCount() - 1;
+                adjustBottom = row == gridLayout->rowCount() - 1;
+            }
+        }
+    }
+
+    if (settings().m_colors.m_enabled) {
+        p.setPen(settings().m_colors.m_tableColor);
+
+        if (m_row == 0) {
+            p.setBrush(palette().color(QPalette::Highlight));
+        } else {
+            p.setBrush(palette().color(QPalette::Base));
+        }
+    } else {
+        p.setPen(palette().color(QPalette::Text));
+        p.setBrush(palette().color(QPalette::Base));
+    }
+
+    p.drawRect(rect().adjusted(0, 0, adjustRight ? -1 : 0, adjustBottom ? -1 : 0));
+
+    BlocksCollection::paintEvent(e);
+}
 
 } /* namespace MdEditor */

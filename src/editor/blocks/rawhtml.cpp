@@ -13,9 +13,11 @@ namespace MdEditor
 // RawHtml
 //
 
-RawHtml::RawHtml(MD::RawHtml *h,
+RawHtml::RawHtml(const Settings &s,
+                 MD::RawHtml *h,
                  QWidget *parent)
-    : BlockBase(parent)
+    : BlockBase(s,
+                parent)
     , m_h(h)
 {
 }

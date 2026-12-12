@@ -5,26 +5,34 @@
 
 // md-editor include.
 #include "table.h"
+#include "../settings.h"
 #include "tablecell.h"
 
 // Qt include.
 #include <QGridLayout>
+#include <QPainter>
 
 namespace MdEditor
 {
+
+static const int s_margin = 3;
 
 //
 // Table
 //
 
-Table::Table(MD::Table *t,
+Table::Table(const Settings &s,
+             MD::Table *t,
              QWidget *parent)
-    : BlocksCollection(parent,
+    : BlocksCollection(s,
+                       parent,
                        nullptr,
                        true)
     , m_t(t)
     , m_layout(new QGridLayout)
 {
+    m_layout->setSpacing(0);
+
     setChildrenLayout(m_layout, nullptr);
 }
 
@@ -37,6 +45,11 @@ void Table::insertCell(TableCell *c,
     m_layout->addWidget(c, row, column);
 
     BlocksCollection::appendBlock(c);
+}
+
+QLayout *Table::childrenLayout() const
+{
+    return m_layout;
 }
 
 } /* namespace MdEditor */

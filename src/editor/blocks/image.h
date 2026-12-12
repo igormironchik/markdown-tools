@@ -28,7 +28,8 @@ class Image : public BlockBase
     Q_OBJECT
 
 public:
-    Image(MD::Image *i,
+    Image(const Settings &s,
+          MD::Image *i,
           QWidget *parent);
     ~Image() override;
 

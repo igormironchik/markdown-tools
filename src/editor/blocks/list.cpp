@@ -22,9 +22,11 @@ namespace MdEditor
 // List
 //
 
-List::List(MD::List *l,
+List::List(const Settings &s,
+           MD::List *l,
            QWidget *parent)
-    : BlocksCollection(parent,
+    : BlocksCollection(s,
+                       parent,
                        new QVBoxLayout,
                        true)
     , m_l(l)
