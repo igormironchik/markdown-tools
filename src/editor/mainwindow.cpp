@@ -503,6 +503,7 @@ void MainWindow::updateStyle(bool updateHtml,
     if (switchToDefaultColors) {
         if (m_d->m_editor->settings().m_colors == Colors(true) || m_d->m_editor->settings().m_colors == Colors(false)) {
             m_d->m_editor->applyColors(Colors(isDark));
+            m_d->m_pane->init();
 
             m_d->m_editor->doUpdate();
         }
@@ -2414,6 +2415,7 @@ void MainWindow::onChangeColors()
     if (dlg.exec() == QDialog::Accepted) {
         if (m_d->m_editor->settings().m_colors != dlg.colors()) {
             m_d->m_editor->applyColors(dlg.colors());
+            m_d->m_pane->init();
 
             m_d->m_editor->doUpdate();
 

@@ -15,6 +15,7 @@
 #include <QPainter>
 #include <QPalette>
 #include <QResizeEvent>
+#include <QStyleHints>
 
 namespace MdEditor
 {
@@ -89,7 +90,8 @@ private:
         p->save();
         p->setRenderHint(QPainter::Antialiasing);
         p->setPen(Qt::NoPen);
-        p->setBrush(palette().color(QPalette::Mid));
+        const auto isDark = (qApp->styleHints()->colorScheme() == Qt::ColorScheme::Dark);
+        p->setBrush(palette().color(isDark ? QPalette::Light : QPalette::Dark));
         p->drawRoundedRect(rect(), s_margin, s_margin);
         p->setPen(palette().color(QPalette::WindowText));
         p->drawText(rect(), Qt::AlignCenter, s_text);
