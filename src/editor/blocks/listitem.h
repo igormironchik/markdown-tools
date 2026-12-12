@@ -37,6 +37,8 @@ public:
     void setMarkerWidth(int w);
     void setMarkerText(const QString &t);
 
+    QSize minimumSizeHint() const override;
+
 private:
     Q_DISABLE_COPY(ListItem)
 

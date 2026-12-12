@@ -94,6 +94,13 @@ ListItem::ListItem(MD::ListItem *li,
 
 ListItem::~ListItem() = default;
 
+QSize ListItem::minimumSizeHint() const
+{
+    const auto fm = fontMetrics();
+
+    return QSize(fm.averageCharWidth(), fm.lineSpacing());
+}
+
 void ListItem::setMarkerWidth(int w)
 {
     m_marker->setMarkerWidth(w);
