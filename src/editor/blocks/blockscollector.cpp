@@ -174,7 +174,7 @@ void BlocksCollector::onCode(MD::Code *c)
 
 void BlocksCollector::onInlineCode(MD::Code *c)
 {
-    InlineAppender<Code, MD::Code> a(m_pane, m_stack, c);
+    InlineAppender<InlineCode, MD::Code> a(m_pane, m_stack, c);
 
     m_lastLine = c->endLine();
 }
