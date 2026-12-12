@@ -41,6 +41,8 @@ private:
                  bool test) const;
 
     QVector<QLayoutItem *> m_items;
+    int m_cachedWidth = -1;
+    int m_cachedHeight = -1;
 }; // class ParagraphLayout
 
 } /* namespace MdEditor */

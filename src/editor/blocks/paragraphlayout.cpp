@@ -71,16 +71,27 @@ bool ParagraphLayout::hasHeightForWidth() const
 
 int ParagraphLayout::heightForWidth(int width) const
 {
-    return doLayout(QRect(0, 0, width, 0), true);
+    if (m_cachedWidth != width) {
+        ParagraphLayout *that = const_cast<ParagraphLayout *>(this);
+
+        int h = doLayout(QRect(0, 0, width, 0), true);
+
+        that->m_cachedHeight = h;
+        that->m_cachedWidth = width;
+
+        return h;
+    }
+
+    return m_cachedHeight;
 }
 
 void ParagraphLayout::setGeometry(const QRect &rect)
 {
     const bool widthChanged = (geometry().width() != rect.width());
     QLayout::setGeometry(rect);
-    doLayout(rect, false);
 
     if (widthChanged) {
+        doLayout(rect, false);
         invalidate();
         if (QWidget *pw = parentWidget()) {
             pw->updateGeometry();
