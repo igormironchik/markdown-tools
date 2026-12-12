@@ -19,32 +19,40 @@ namespace MdEditor
 {
 
 //
-// RawHtml
+// InlineRawHtml
 //
 
-RawHtml::RawHtml(const Settings &s,
-                 MD::RawHtml *h,
-                 QWidget *parent)
-    : BlockBase(s,
-                parent)
+InlineRawHtml::InlineRawHtml(const Settings &s,
+              MD::RawHtml *h,
+              bool alone,
+              QWidget *parent)
+    : BlockBase(s, parent)
     , m_h(h)
+    , m_alone(alone)
 {
-
+    setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 }
 
-RawHtml::~RawHtml() = default;
+InlineRawHtml::~InlineRawHtml() = default;
 
-QSize RawHtml::sizeHint() const
+void InlineRawHtml::updateFont(const QFont &f)
+{
+    setFont(f);
+
+    calcGeometry();
+}
+
+QSize InlineRawHtml::sizeHint() const
 {
     return minimumSizeHint();
 }
 
-QSize RawHtml::minimumSizeHint() const
+QSize InlineRawHtml::minimumSizeHint() const
 {
     return QSize(m_width, m_height);
 }
 
-void RawHtml::paintEvent(QPaintEvent *)
+void InlineRawHtml::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
     p.setBrush(Qt::NoBrush);
@@ -57,22 +65,14 @@ void RawHtml::paintEvent(QPaintEvent *)
 
     QTextOption option;
     option.setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
-    option.setWrapMode(QTextOption::WordWrap);
-
+    option.setWrapMode(m_alone ? QTextOption::NoWrap : QTextOption::WordWrap);
     static const int tabSpaces = 4;
     option.setTabStopDistance(tabSpaces * p.fontMetrics().horizontalAdvance(' '));
 
     p.drawText(QRectF(rect()), m_h->text(), option);
 }
 
-void RawHtml::updateFont(const QFont &f)
-{
-    setFont(f);
-
-    calcGeometry();
-}
-
-void RawHtml::calcGeometry()
+void InlineRawHtml::calcGeometry()
 {
     const auto fm = fontMetrics();
     const auto lines = m_h->text().split(MD::s_newLineChar, Qt::KeepEmptyParts);
@@ -87,5 +87,25 @@ void RawHtml::calcGeometry()
 
     updateGeometry();
 }
+
+//
+// RawHtml
+//
+
+RawHtml::RawHtml(const Settings &s,
+                 MD::RawHtml *h,
+                 QWidget *parent)
+    : BlocksCollection(s,
+                       parent,
+                       new QHBoxLayout,
+                       true)
+    , m_widget(new InlineRawHtml(s, h, false, this))
+{
+    m_widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+
+    appendBlock(m_widget);
+}
+
+RawHtml::~RawHtml() = default;
 
 } /* namespace MdEditor */

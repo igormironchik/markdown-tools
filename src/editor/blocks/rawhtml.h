@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "blockscollection.h"
 
 namespace MD
 {
@@ -19,19 +19,18 @@ namespace MdEditor
 {
 
 //
-// RawHtml
+// InlineRawHtml
 //
 
-//! RawHtml.
-class RawHtml : public BlockBase
+//! Inline raw HTML.
+class InlineRawHtml : public BlockBase
 {
-    Q_OBJECT
-
 public:
-    RawHtml(const Settings &s,
-            MD::RawHtml *h,
-            QWidget *parent);
-    ~RawHtml() override;
+    InlineRawHtml(const Settings &s,
+                  MD::RawHtml *h,
+                  bool alone,
+                  QWidget *parent);
+    ~InlineRawHtml() override;
 
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
@@ -44,12 +43,33 @@ private:
     void calcGeometry();
 
 private:
-    Q_DISABLE_COPY(RawHtml)
+    Q_DISABLE_COPY(InlineRawHtml)
 
     MD::RawHtml *m_h = nullptr;
-    QStringList m_lines;
     int m_width = -1;
     int m_height = -1;
+    bool m_alone = true;
+}; // class InlineRawHtml
+
+//
+// RawHtml
+//
+
+//! Raw HTML.
+class RawHtml : public BlocksCollection
+{
+    Q_OBJECT
+
+public:
+    RawHtml(const Settings &s,
+            MD::RawHtml *h,
+            QWidget *parent);
+    ~RawHtml() override;
+
+private:
+    Q_DISABLE_COPY(RawHtml)
+
+    InlineRawHtml *m_widget = nullptr;
 }; // class RawHtml
 
 } /* namespace MdEditor */

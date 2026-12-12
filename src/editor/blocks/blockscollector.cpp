@@ -33,6 +33,7 @@
 
 // Qt include.
 #include <QApplication>
+#include <QScopedValueRollback>
 
 namespace MdEditor
 {
@@ -149,6 +150,8 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
                                   bool wrap,
                                   bool skipOpeningWrap)
 {
+    QScopedValueRollback v(m_inParagraph, true);
+
     QApplication::processEvents();
 
     Appender<Paragraph, MD::Paragraph> a(*m_settings, m_pane, m_stack, p);
@@ -165,6 +168,8 @@ void BlocksCollector::onHeading(MD::Heading *h)
     Appender<Heading, MD::Heading> a(*m_settings, m_pane, m_stack, h);
 
     m_lastLine = h->startLine();
+
+    QScopedValueRollback v(m_inParagraph, true);
 
     MD::Visitor::onParagraph(h->text().get(), false, true);
 }
@@ -270,7 +275,13 @@ void BlocksCollector::onAnchor(MD::Anchor *)
 
 void BlocksCollector::onRawHtml(MD::RawHtml *h)
 {
-    InlineAppender<RawHtml, MD::RawHtml> a(*m_settings, m_pane, m_stack, h);
+    auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
+
+    if (m_inParagraph) {
+        parent->appendBlock(new InlineRawHtml(*m_settings, h, true, parent));
+    } else {
+        parent->appendBlock(new RawHtml(*m_settings, h, parent));
+    }
 
     m_lastLine = h->endLine();
 }

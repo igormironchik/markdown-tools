@@ -69,6 +69,7 @@ private:
     const Settings *m_settings = nullptr;
     QStack<BlocksCollection *> m_stack;
     qsizetype m_lastLine = -1;
+    bool m_inParagraph = false;
 }; // class BlocksCollector
 
 } /* namespace MdEditor */
