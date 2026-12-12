@@ -134,7 +134,7 @@ int ParagraphLayout::doLayout(const QRect &rect,
         lineHeight = qMax(lineHeight, item->sizeHint().height());
     }
 
-    return y + lineHeight;
+    return y + lineHeight + bottom;
 }
 
 } /* namespace MdEditor */
