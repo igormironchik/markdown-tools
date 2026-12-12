@@ -123,7 +123,9 @@ set(LIB_SRC
     blocks/paragraphlayout.h
     blocks/busyindicator.cpp
     blocks/busyindicator.h
-    blocks/const.h)
+    blocks/const.h
+    blocks/utils.cpp
+    blocks/utils.h)
 
 set(SRC main.cpp)
 

@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "text.h"
+#include "utils.h"
 
 // md4qt include.
 #include <md4qt/src/constants.h>
@@ -67,7 +68,7 @@ void Text::paintEvent(QPaintEvent *)
 
 void Text::updateFont(const QFont &font)
 {
-    setFont(font);
+    setFont(applyStyles(font, m_t->opts()));
 
     calcGeometry();
 }

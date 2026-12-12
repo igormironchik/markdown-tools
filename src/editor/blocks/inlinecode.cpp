@@ -6,6 +6,7 @@
 // md-editor include.
 #include "inlinecode.h"
 #include "const.h"
+#include "utils.h"
 
 // md4qt include.
 #include <md4qt/src/doc.h>
@@ -54,7 +55,7 @@ void InlineCode::calcGeometry()
 
 void InlineCode::updateFont(const QFont &font)
 {
-    setFont(font);
+    setFont(applyStyles(font, m_c->opts()));
 
     calcGeometry();
 }
