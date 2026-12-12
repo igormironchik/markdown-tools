@@ -8,6 +8,7 @@
 #include "../settings.h"
 #include "paragraphlayout.h"
 #include "table.h"
+#include "const.h"
 
 // Qt include.
 #include <QGridLayout>
@@ -16,8 +17,6 @@
 
 namespace MdEditor
 {
-
-static const int s_margin = 3;
 
 //
 // TableCell

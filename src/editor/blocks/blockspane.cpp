@@ -7,6 +7,7 @@
 #include "blockspane.h"
 #include "blockbase.h"
 #include "blockscollector.h"
+#include "const.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/utils.h>
@@ -32,6 +33,7 @@ BlocksPane::BlocksPane(const Settings &s,
                        new QVBoxLayout,
                        false)
 {
+    childrenLayout()->setSpacing(s_spacingBetweenBlocks);
 }
 
 BlocksPane::~BlocksPane() = default;

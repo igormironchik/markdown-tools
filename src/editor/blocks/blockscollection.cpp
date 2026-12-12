@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "blockscollection.h"
+#include "const.h"
 
 // Qt include.
 #include <QApplication>
@@ -24,7 +25,6 @@ namespace MdEditor
 
 static const int s_handleWidth = 12;
 static const int s_handleHeight = 5;
-static const int s_margin = 3;
 
 class Handle : public QWidget
 {

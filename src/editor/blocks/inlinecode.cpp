@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "inlinecode.h"
+#include "const.h"
 
 // md4qt include.
 #include <md4qt/src/doc.h>
@@ -15,8 +16,6 @@
 
 namespace MdEditor
 {
-
-static const int s_margin = 3;
 
 //
 // InlineCode
