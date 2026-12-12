@@ -12,8 +12,10 @@
 #include <md4qt/src/doc.h>
 
 // Qt include.
+#include <QApplication>
 #include <QPainter>
 #include <QPalette>
+#include <QStyleHints>
 
 namespace MdEditor
 {
@@ -64,7 +66,8 @@ void InlineCode::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
     p.setPen(Qt::NoPen);
-    p.setBrush(palette().color(QPalette::Mid));
+    const auto isDark = (qApp->styleHints()->colorScheme() == Qt::ColorScheme::Dark);
+    p.setBrush(palette().color(isDark ? QPalette::Midlight : QPalette::Mid));
     p.drawRoundedRect(rect(), s_margin, s_margin);
     p.setPen(palette().color(QPalette::Text));
     p.drawText(rect(), Qt::AlignCenter, m_c->text());
