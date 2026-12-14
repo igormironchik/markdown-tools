@@ -78,7 +78,7 @@ void Text::paintEvent(QPaintEvent *)
 
 void Text::updateFont(const QFont &font)
 {
-    setFont(applyStyles(font, m_t->opts()));
+    setFont(applyStyles(font, (m_t ? m_t->opts() : 0)));
 
     calcGeometry();
 }

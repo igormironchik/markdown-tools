@@ -217,6 +217,16 @@ void BlocksCollector::onCode(MD::Code *c)
 
 void BlocksCollector::onInlineCode(MD::Code *c)
 {
+    if (m_lastLine != c->startLine()) {
+        auto &children = m_stack.top()->childrenBlocks();
+        if (Text *tmp = children.isEmpty() ? nullptr : dynamic_cast<Text *>(children.back()); tmp != nullptr) {
+            tmp->appendSpace();
+        } else {
+            m_stack.top()->appendBlock(
+                new Text(*m_settings, QString(1, MD::s_spaceChar), nullptr, m_stack.top(), m_currentLink));
+        }
+    }
+
     InlineAppender<InlineCode, MD::Code> a(*m_settings, m_pane, m_stack, c, m_currentLink);
 
     m_lastLine = c->endLine();
