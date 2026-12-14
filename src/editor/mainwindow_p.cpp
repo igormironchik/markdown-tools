@@ -269,9 +269,9 @@ void MainWindowPrivate::initUi()
     m_stack->addWidget(m_scroll);
     m_scroll->viewport()->setBackgroundRole(QPalette::Base);
     m_scroll->viewport()->setAutoFillBackground(true);
-    m_scroll->setWidgetResizable(true);
     m_pane = new BlocksPane(m_editor->settings(), m_scroll);
     m_scroll->setWidget(m_pane);
+    m_scroll->setWidgetResizable(true);
 
     auto busyPage = new QWidget(m_stack);
     m_busy = new BusyIndicator(busyPage);

@@ -67,6 +67,8 @@ void BlocksPane::load(const QString &fileName,
         layout()->setEnabled(false);
     }
 
+    m_docName = fileName;
+
     QString tmpString = markdown;
     QTextStream stream(&tmpString);
 
@@ -82,7 +84,7 @@ void BlocksPane::load(const QString &fileName,
         layout()->activate();
     }
 
-    adjustSize();
+    updateGeometry();
     setUpdatesEnabled(true);
 }
 
@@ -110,7 +112,7 @@ void BlocksPane::stop()
         layout()->activate();
     }
 
-    adjustSize();
+    updateGeometry();
     setUpdatesEnabled(true);
 }
 

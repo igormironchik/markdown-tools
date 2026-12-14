@@ -36,7 +36,7 @@ void BlockBase::init()
 
 bool BlockBase::hasHeightForWidth() const
 {
-    return layout() ? layout()->hasHeightForWidth() : QWidget::hasHeightForWidth();
+    return true;
 }
 
 int BlockBase::heightForWidth(int w) const

@@ -8,8 +8,8 @@
 #include "../settings.h"
 
 // md4qt include.
-#include <md4qt/src/doc.h>
 #include <md4qt/src/constants.h>
+#include <md4qt/src/doc.h>
 
 // Qt include.
 #include <QPainter>
@@ -18,73 +18,158 @@ namespace MdEditor
 {
 
 //
+// CodePane
+//
+
+class CodePane : public BlockBase
+{
+public:
+    CodePane(const Settings &s,
+             MD::Code *c,
+             QWidget *parent)
+        : BlockBase(s,
+                    parent)
+        , m_c(c)
+        , m_lines(m_c->text().split(MD::s_newLineChar,
+                                    Qt::KeepEmptyParts))
+        , m_codeSyntax(new MdPdf::Syntax)
+    {
+    }
+
+    ~CodePane() override = default;
+
+    void init() override
+    {
+        if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled) {
+            m_codeSyntax->setTheme(m_codeSyntax->themeForName(settings().m_colors.m_codeTheme));
+            m_codeSyntax->setDefinition(m_codeSyntax->definitionForName(m_c->syntax().toLower()));
+
+            m_colored = m_codeSyntax->prepare(m_lines);
+        }
+
+        BlockBase::init();
+
+        updateGeometry();
+    }
+
+    QSize sizeHint() const override
+    {
+        return minimumSizeHint();
+    }
+
+    QSize minimumSizeHint() const override
+    {
+        const auto fm = fontMetrics();
+
+        int width = 0;
+
+        for (const auto &l : std::as_const(m_lines)) {
+            width = std::max(width, fm.horizontalAdvance(l));
+        }
+
+        return QSize(width, heightForWidth(width));
+    }
+
+    int heightForWidth(int) const override
+    {
+        return fontMetrics().lineSpacing() * m_lines.size();
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        QPainter p(this);
+
+        if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled) {
+            if (settings().m_colors.m_drawCodeBackground) {
+                p.setPen(Qt::NoPen);
+                p.setBrush(m_codeSyntax->theme().editorColor(KSyntaxHighlighting::Theme::CodeFolding));
+                p.drawRect(rect());
+            }
+
+            const auto theme = m_codeSyntax->theme();
+            const auto lh = fontMetrics().lineSpacing();
+
+            qsizetype line = 0;
+            qsizetype pos = 0;
+            int y = fontMetrics().ascent();
+            int x = 0;
+
+            for (auto i = 0; i < m_colored.size(); ++i) {
+                auto f = font();
+                p.setFont(f);
+
+                for (auto j = line; j < m_colored[i].line; ++j) {
+                    if (pos < m_lines[j].length()) {
+                        p.drawText(x, y, m_lines[j].sliced(pos));
+                    }
+
+                    y += lh;
+                    pos = 0;
+                    x = 0;
+                }
+
+                line = m_colored[i].line;
+
+                const auto str = m_lines[line].sliced(pos, m_colored[i].startPos - pos);
+                p.drawText(x, y, str);
+                x += QFontMetrics(f).horizontalAdvance(str);
+
+                if (m_colored[i].endPos >= 0) {
+                    pos = m_colored[i].startPos;
+                    const auto str = m_lines[line].sliced(pos, m_colored[i].endPos - pos + 1);
+                    f.setBold(m_colored[i].format.isBold(theme));
+                    f.setItalic(m_colored[i].format.isItalic(theme));
+                    p.setFont(f);
+                    p.setPen(m_colored[i].format.textColor(theme));
+
+                    p.drawText(x, y, str);
+                    x += QFontMetrics(f).horizontalAdvance(str);
+                    pos = m_colored[i].endPos + 1;
+                } else {
+                    pos = 0;
+                }
+            }
+
+            for (; line < m_lines.size(); ++line) {
+                if (pos < m_lines[line].length()) {
+                    p.drawText(x, y, m_lines[line].sliced(pos));
+                }
+
+                pos = 0;
+                y += lh;
+            }
+        } else {
+            QTextOption o;
+            o.setWrapMode(QTextOption::NoWrap);
+            o.setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+
+            p.drawText(rect(), m_c->text(), o);
+        }
+    }
+
+private:
+    MD::Code *m_c = nullptr;
+    QStringList m_lines;
+    QSharedPointer<MdPdf::Syntax> m_codeSyntax;
+    MdPdf::Syntax::Colors m_colored;
+};
+
+//
 // Code
 //
 
 Code::Code(const Settings &s,
            MD::Code *c,
            QWidget *parent)
-    : BlockBase(s,
-                parent)
-    , m_c(c)
-    , m_lines(m_c->text().split(MD::s_newLineChar, Qt::KeepEmptyParts))
-    , m_codeSyntax(new MdPdf::Syntax)
+    : BlocksCollection(s,
+                       parent,
+                       new QHBoxLayout,
+                       true)
 {
+    appendBlock(new CodePane(s, c, this));
 }
 
 Code::~Code() = default;
-
-void Code::init()
-{
-    if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled) {
-        m_codeSyntax->setTheme(m_codeSyntax->themeForName(settings().m_colors.m_codeTheme));
-        m_codeSyntax->setDefinition(m_codeSyntax->definitionForName(m_c->syntax().toLower()));
-
-        m_colored = m_codeSyntax->prepare(m_lines);
-    }
-}
-
-QSize Code::sizeHint() const
-{
-    return minimumSizeHint();
-}
-
-QSize Code::minimumSizeHint() const
-{
-    const auto lh = fontMetrics().lineSpacing();
-
-    return QSize(10, lh * m_lines.size());
-}
-
-void Code::paintEvent(QPaintEvent *)
-{
-    QPainter p(this);
-
-    if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled) {
-        if (settings().m_colors.m_drawCodeBackground) {
-            p.setPen(Qt::NoPen);
-            p.setBrush(m_codeSyntax->theme().editorColor(KSyntaxHighlighting::Theme::CodeFolding));
-            p.drawRect(rect());
-        }
-
-        const auto theme = m_codeSyntax->theme();
-        const auto lh = fontMetrics().lineSpacing();
-
-        for (auto i = 0; i < m_colored.size(); ++i) {
-            const auto color = m_colored[i].format.textColor(theme);
-            const auto italic = m_colored[i].format.isItalic(theme);
-            const auto bold = m_colored[i].format.isBold(theme);
-
-
-        }
-    }
-    else {
-        QTextOption o;
-        o.setWrapMode(QTextOption::NoWrap);
-        o.setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-
-        p.drawText(rect(), m_c->text(), o);
-    }
-}
 
 } /* namespace MdEditor */
