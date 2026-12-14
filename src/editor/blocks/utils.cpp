@@ -12,7 +12,8 @@
 namespace MdEditor
 {
 
-QFont applyStyles(const QFont &f, int styles)
+QFont applyStyles(const QFont &f,
+                  int styles)
 {
     auto tmp = f;
 

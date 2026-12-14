@@ -15,8 +15,10 @@ namespace MdEditor
 
 Math::Math(const Settings &s,
            MD::Math *m,
-           QWidget *parent)
-    : BlockBase(s,
+           QWidget *parent,
+           MD::Link *inLink)
+    : CanBeLink(s,
+                inLink,
                 parent)
     , m_m(m)
 {

@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "inlinecode.h"
+#include "../settings.h"
 #include "const.h"
 #include "utils.h"
 
@@ -26,8 +27,10 @@ namespace MdEditor
 
 InlineCode::InlineCode(const Settings &s,
                        MD::Code *c,
-                       QWidget *parent)
-    : BlockBase(s,
+                       QWidget *parent,
+                       MD::Link *inLink)
+    : CanBeLink(s,
+                inLink,
                 parent)
     , m_c(c)
 {
@@ -62,14 +65,42 @@ void InlineCode::updateFont(const QFont &font)
     calcGeometry();
 }
 
+QColor blendColors(const QColor &c1,
+                   const QColor &c2,
+                   qreal ratio = 0.5)
+{
+    ratio = qBound(0.0, ratio, 1.0);
+    qreal invRatio = 1.0 - ratio;
+
+    int r = qRound(c1.red() * invRatio + c2.red() * ratio);
+    int g = qRound(c1.green() * invRatio + c2.green() * ratio);
+    int b = qRound(c1.blue() * invRatio + c2.blue() * ratio);
+    int a = qRound(c1.alpha() * invRatio + c2.alpha() * ratio);
+
+    return QColor(r, g, b, a);
+}
+
 void InlineCode::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
     p.setPen(Qt::NoPen);
     const auto isDark = (qApp->styleHints()->colorScheme() == Qt::ColorScheme::Dark);
-    p.setBrush(palette().color(isDark ? QPalette::Midlight : QPalette::Mid));
+
+    if (isLink() && settings().m_colors.m_enabled) {
+        p.setBrush(
+            blendColors(palette().color(isDark ? QPalette::Midlight : QPalette::Mid), settings().m_colors.m_linkColor));
+    } else {
+        p.setBrush(palette().color(isDark ? QPalette::Midlight : QPalette::Mid));
+    }
+
     p.drawRoundedRect(rect(), s_margin, s_margin);
-    p.setPen(palette().color(QPalette::Text));
+
+    if (isLink() && settings().m_colors.m_enabled) {
+        p.setPen(settings().m_colors.m_linkColor);
+    } else {
+        p.setPen(palette().color(QPalette::Text));
+    }
+
     p.drawText(rect(), Qt::AlignCenter, m_c->text());
 }
 

@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "link.h"
 
 namespace MD
 {
@@ -23,7 +23,7 @@ namespace MdEditor
 //
 
 //! Text.
-class Text : public BlockBase
+class Text : public CanBeLink
 {
     Q_OBJECT
 
@@ -31,7 +31,8 @@ public:
     Text(const Settings &s,
          const QString &word,
          MD::Text *t,
-         QWidget *parent);
+         QWidget *parent,
+         MD::Link *inLink);
     ~Text() override;
 
     QSize sizeHint() const override;

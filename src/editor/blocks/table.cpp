@@ -6,8 +6,8 @@
 // md-editor include.
 #include "table.h"
 #include "../settings.h"
-#include "tablecell.h"
 #include "const.h"
+#include "tablecell.h"
 
 // Qt include.
 #include <QGridLayout>

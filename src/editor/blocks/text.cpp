@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "text.h"
+#include "../settings.h"
 #include "utils.h"
 
 // md4qt include.
@@ -25,8 +26,10 @@ namespace MdEditor
 Text::Text(const Settings &s,
            const QString &word,
            MD::Text *t,
-           QWidget *parent)
-    : BlockBase(s,
+           QWidget *parent,
+           MD::Link *inLink)
+    : CanBeLink(s,
+                inLink,
                 parent)
     , m_t(t)
     , m_word(word)
@@ -63,6 +66,13 @@ void Text::appendSpace()
 void Text::paintEvent(QPaintEvent *)
 {
     QPainter p(this);
+
+    if (isLink()) {
+        if (settings().m_colors.m_enabled) {
+            p.setPen(settings().m_colors.m_linkColor);
+        }
+    }
+
     p.drawText(rect(), Qt::AlignCenter, m_word);
 }
 

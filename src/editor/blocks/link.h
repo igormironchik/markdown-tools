@@ -19,24 +19,27 @@ namespace MdEditor
 {
 
 //
-// Link
+// CanBeLink
 //
 
-//! Link.
-class Link : public BlockBase
+//! Base for that that can be a link.
+class CanBeLink : public BlockBase
 {
     Q_OBJECT
 
 public:
-    Link(const Settings &s,
-         MD::Link *l,
-         QWidget *parent);
-    ~Link() override;
+    CanBeLink(const Settings &s,
+              MD::Link *l,
+              QWidget *parent);
+    ~CanBeLink() override;
+
+    //! \return Whether this is a link?
+    bool isLink() const;
 
 private:
-    Q_DISABLE_COPY(Link)
+    Q_DISABLE_COPY(CanBeLink)
 
     MD::Link *m_l = nullptr;
-}; // class Link
+}; // class CanBeLink
 
 } /* namespace MdEditor */

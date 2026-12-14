@@ -6,9 +6,9 @@
 // md-editor include.
 #include "tablecell.h"
 #include "../settings.h"
+#include "const.h"
 #include "paragraphlayout.h"
 #include "table.h"
-#include "const.h"
 
 // Qt include.
 #include <QGridLayout>

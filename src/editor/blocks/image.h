@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "link.h"
 
 namespace MD
 {
@@ -23,14 +23,15 @@ namespace MdEditor
 //
 
 //! Image.
-class Image : public BlockBase
+class Image : public CanBeLink
 {
     Q_OBJECT
 
 public:
     Image(const Settings &s,
           MD::Image *i,
-          QWidget *parent);
+          QWidget *parent,
+          MD::Link *inLink);
     ~Image() override;
 
 private:

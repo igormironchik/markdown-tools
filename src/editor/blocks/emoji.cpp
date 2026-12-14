@@ -15,8 +15,10 @@ namespace MdEditor
 
 Emoji::Emoji(const Settings &s,
              MdPdf::EmojiItem *i,
-             QWidget *parent)
-    : BlockBase(s,
+             QWidget *parent,
+             MD::Link *inLink)
+    : CanBeLink(s,
+                inLink,
                 parent)
     , m_i(i)
 {

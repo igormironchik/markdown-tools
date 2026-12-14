@@ -8,8 +8,8 @@
 #include "../settings.h"
 
 // md4qt include.
-#include <md4qt/src/doc.h>
 #include <md4qt/src/constants.h>
+#include <md4qt/src/doc.h>
 
 // Qt include.
 #include <QPainter>
@@ -23,10 +23,13 @@ namespace MdEditor
 //
 
 InlineRawHtml::InlineRawHtml(const Settings &s,
-              MD::RawHtml *h,
-              bool alone,
-              QWidget *parent)
-    : BlockBase(s, parent)
+                             MD::RawHtml *h,
+                             bool alone,
+                             QWidget *parent,
+                             MD::Link *inLink)
+    : CanBeLink(s,
+                inLink,
+                parent)
     , m_h(h)
     , m_alone(alone)
 {
@@ -99,7 +102,11 @@ RawHtml::RawHtml(const Settings &s,
                        parent,
                        new QHBoxLayout,
                        true)
-    , m_widget(new InlineRawHtml(s, h, false, this))
+    , m_widget(new InlineRawHtml(s,
+                                 h,
+                                 false,
+                                 this,
+                                 nullptr))
 {
     m_widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 

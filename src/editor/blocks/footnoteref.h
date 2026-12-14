@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "link.h"
 
 namespace MD
 {
@@ -23,14 +23,15 @@ namespace MdEditor
 //
 
 //! FootnoteRef.
-class FootnoteRef : public BlockBase
+class FootnoteRef : public CanBeLink
 {
     Q_OBJECT
 
 public:
     FootnoteRef(const Settings &s,
                 MD::FootnoteRef *t,
-                QWidget *parent);
+                QWidget *parent,
+                MD::Link *inLink);
     ~FootnoteRef() override;
 
 private:

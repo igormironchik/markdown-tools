@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "link.h"
 
 namespace MD
 {
@@ -23,14 +23,15 @@ namespace MdEditor
 //
 
 //! Math.
-class Math : public BlockBase
+class Math : public CanBeLink
 {
     Q_OBJECT
 
 public:
     Math(const Settings &s,
          MD::Math *m,
-         QWidget *parent);
+         QWidget *parent,
+         MD::Link *inLink);
     ~Math() override;
 
 private:

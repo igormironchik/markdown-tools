@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "link.h"
 
 namespace MD
 {
@@ -23,14 +23,15 @@ namespace MdEditor
 //
 
 //! HorizontalLine.
-class HorizontalLine : public BlockBase
+class HorizontalLine : public CanBeLink
 {
     Q_OBJECT
 
 public:
     HorizontalLine(const Settings &s,
                    MD::HorizontalLine *hl,
-                   QWidget *parent);
+                   QWidget *parent,
+                   MD::Link *inLink);
     ~HorizontalLine() override;
 
 private:

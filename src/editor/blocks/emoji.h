@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "link.h"
 
 namespace MdPdf
 {
@@ -23,14 +23,15 @@ namespace MdEditor
 //
 
 //! Emoji.
-class Emoji : public BlockBase
+class Emoji : public CanBeLink
 {
     Q_OBJECT
 
 public:
     Emoji(const Settings &s,
           MdPdf::EmojiItem *i,
-          QWidget *parent);
+          QWidget *parent,
+          MD::Link *inLink);
     ~Emoji() override;
 
 private:

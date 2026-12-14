@@ -34,6 +34,11 @@ public:
                  QSharedPointer<MD::Document> doc,
                  BlocksPane *pane);
 
+    //! Collect blocks.
+    void collect(const Settings &settings,
+                 MD::Block *block,
+                 BlocksCollection *collection);
+
 protected:
     void onAddLineEnding() override;
     void onUserDefined(MD::Item *item) override;
@@ -70,6 +75,7 @@ private:
     QStack<BlocksCollection *> m_stack;
     qsizetype m_lastLine = -1;
     bool m_inParagraph = false;
+    MD::Link *m_currentLink = nullptr;
 }; // class BlocksCollector
 
 } /* namespace MdEditor */

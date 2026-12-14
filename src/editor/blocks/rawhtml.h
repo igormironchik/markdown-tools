@@ -7,6 +7,7 @@
 
 // md-editor include.
 #include "blockscollection.h"
+#include "link.h"
 
 namespace MD
 {
@@ -23,13 +24,14 @@ namespace MdEditor
 //
 
 //! Inline raw HTML.
-class InlineRawHtml : public BlockBase
+class InlineRawHtml : public CanBeLink
 {
 public:
     InlineRawHtml(const Settings &s,
                   MD::RawHtml *h,
                   bool alone,
-                  QWidget *parent);
+                  QWidget *parent,
+                  MD::Link *inLink);
     ~InlineRawHtml() override;
 
     QSize sizeHint() const override;

@@ -15,8 +15,10 @@ namespace MdEditor
 
 FootnoteRef::FootnoteRef(const Settings &s,
                          MD::FootnoteRef *t,
-                         QWidget *parent)
-    : BlockBase(s,
+                         QWidget *parent,
+                         MD::Link *inLink)
+    : CanBeLink(s,
+                inLink,
                 parent)
     , m_t(t)
 {

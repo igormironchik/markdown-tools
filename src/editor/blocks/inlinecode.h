@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "link.h"
 
 namespace MD
 {
@@ -23,14 +23,15 @@ namespace MdEditor
 //
 
 //! InlineCode.
-class InlineCode : public BlockBase
+class InlineCode : public CanBeLink
 {
     Q_OBJECT
 
 public:
     InlineCode(const Settings &s,
                MD::Code *c,
-               QWidget *parent);
+               QWidget *parent,
+               MD::Link *inLink);
     ~InlineCode() override;
 
     QSize sizeHint() const override;

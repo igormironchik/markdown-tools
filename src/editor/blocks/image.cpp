@@ -15,8 +15,10 @@ namespace MdEditor
 
 Image::Image(const Settings &s,
              MD::Image *i,
-             QWidget *parent)
-    : BlockBase(s,
+             QWidget *parent,
+             MD::Link *inLink)
+    : CanBeLink(s,
+                inLink,
                 parent)
     , m_i(i)
 {

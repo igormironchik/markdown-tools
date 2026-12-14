@@ -12,6 +12,7 @@ namespace MdEditor
 {
 
 //! Apply styles to font.
-QFont applyStyles(const QFont &f, int styles);
+QFont applyStyles(const QFont &f,
+                  int styles);
 
 } /* namespace MdEditor */
