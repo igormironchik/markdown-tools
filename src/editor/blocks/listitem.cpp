@@ -100,7 +100,9 @@ QSize ListItem::minimumSizeHint() const
 {
     const auto fm = fontMetrics();
 
-    return QSize(fm.averageCharWidth(), fm.lineSpacing());
+    const auto c = BlocksCollection::minimumSizeHint();
+
+    return QSize(std::max(fm.averageCharWidth(), c.width()), std::max(fm.lineSpacing(), c.height()));
 }
 
 void ListItem::setMarkerWidth(int w)

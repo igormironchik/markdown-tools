@@ -15,6 +15,13 @@ class Code;
 
 }
 
+namespace MdPdf
+{
+
+class Syntax;
+
+}
+
 namespace MdEditor
 {
 
@@ -33,10 +40,20 @@ public:
          QWidget *parent);
     ~Code() override;
 
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+
+    void init() override;
+
+protected:
+    void paintEvent(QPaintEvent *) override;
+
 private:
     Q_DISABLE_COPY(Code)
 
     MD::Code *m_c = nullptr;
+    QStringList m_lines;
+    QSharedPointer<MdPdf::Syntax> m_codeSyntax;
 }; // class Code
 
 } /* namespace MdEditor */
