@@ -34,6 +34,12 @@ public:
           MD::Link *inLink);
     ~Emoji() override;
 
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+
+protected:
+    void paintEvent(QPaintEvent *) override;
+
 private:
     Q_DISABLE_COPY(Emoji)
 

@@ -6,6 +6,13 @@
 // md-editor include.
 #include "emoji.h"
 
+// md-pdf-include.
+#include <md-pdf-lib/src/emoji.h>
+#include <md-pdf-lib/src/emoji_parser.h>
+
+// Qt include.
+#include <QPainter>
+
 namespace MdEditor
 {
 
@@ -22,8 +29,25 @@ Emoji::Emoji(const Settings &s,
                 parent)
     , m_i(i)
 {
+    setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 }
 
 Emoji::~Emoji() = default;
+
+QSize Emoji::sizeHint() const
+{
+    return minimumSizeHint();
+}
+
+QSize Emoji::minimumSizeHint() const
+{
+    return fontMetrics().boundingRect(s_emojiMap[m_i->emojiName()]).size();
+}
+
+void Emoji::paintEvent(QPaintEvent *)
+{
+    QPainter p(this);
+    p.drawText(rect(), Qt::AlignCenter, s_emojiMap[m_i->emojiName()]);
+}
 
 } /* namespace MdEditor */
