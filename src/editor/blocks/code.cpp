@@ -40,8 +40,9 @@ public:
 
     void init() override
     {
-        if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled) {
-            m_codeSyntax->setTheme(m_codeSyntax->themeForName(settings().m_colors.m_codeTheme));
+        m_codeSyntax->setTheme(m_codeSyntax->themeForName(settings().m_colors.m_codeTheme));
+
+        if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled && settings().m_colors.m_enabled) {
             m_codeSyntax->setDefinition(m_codeSyntax->definitionForName(m_c->syntax().toLower()));
 
             m_colored = m_codeSyntax->prepare(m_lines);
@@ -80,7 +81,7 @@ protected:
     {
         QPainter p(this);
 
-        if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled) {
+        if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled && settings().m_colors.m_enabled) {
             if (settings().m_colors.m_drawCodeBackground) {
                 p.setPen(Qt::NoPen);
                 p.setBrush(m_codeSyntax->theme().editorColor(KSyntaxHighlighting::Theme::CodeFolding));
@@ -130,6 +131,8 @@ protected:
                     pos = 0;
                 }
             }
+
+            p.setPen(m_codeSyntax->theme().textColor(KSyntaxHighlighting::Theme::TextStyle::Normal));
 
             for (; line < m_lines.size(); ++line) {
                 if (pos < m_lines[line].length()) {
