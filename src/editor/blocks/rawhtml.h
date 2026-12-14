@@ -37,8 +37,9 @@ public:
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
 
-protected:
     void updateFont(const QFont &f) override;
+
+protected:
     void paintEvent(QPaintEvent *) override;
 
 private:

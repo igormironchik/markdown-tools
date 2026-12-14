@@ -36,6 +36,7 @@ public:
 
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
+
     void updateFont(const QFont &font) override;
 
 protected:

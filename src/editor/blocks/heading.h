@@ -33,6 +33,11 @@ public:
             QWidget *parent);
     ~Heading() override;
 
+    void init() override;
+
+protected:
+    void updateFont(const QFont &f) override;
+
 private:
     Q_DISABLE_COPY(Heading)
 

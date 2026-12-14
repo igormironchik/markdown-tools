@@ -36,8 +36,6 @@ public:
     const Settings &settings() const;
 
     virtual void init();
-
-protected:
     virtual void updateFont(const QFont &font);
 
 private:
