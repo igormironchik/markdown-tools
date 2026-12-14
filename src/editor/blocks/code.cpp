@@ -7,9 +7,6 @@
 #include "code.h"
 #include "../settings.h"
 
-// md-pdf-lib include.
-#include <md-pdf-lib/src/syntax.h>
-
 // md4qt include.
 #include <md4qt/src/doc.h>
 #include <md4qt/src/constants.h>
@@ -39,7 +36,12 @@ Code::~Code() = default;
 
 void Code::init()
 {
-    m_codeSyntax->setTheme(m_codeSyntax->themeForName(settings().m_colors.m_codeTheme));
+    if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled) {
+        m_codeSyntax->setTheme(m_codeSyntax->themeForName(settings().m_colors.m_codeTheme));
+        m_codeSyntax->setDefinition(m_codeSyntax->definitionForName(m_c->syntax().toLower()));
+
+        m_colored = m_codeSyntax->prepare(m_lines);
+    }
 }
 
 QSize Code::sizeHint() const
@@ -56,27 +58,22 @@ QSize Code::minimumSizeHint() const
 
 void Code::paintEvent(QPaintEvent *)
 {
-    const auto lh = fontMetrics().lineSpacing();
-
     QPainter p(this);
 
     if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled) {
-        m_codeSyntax->setDefinition(m_codeSyntax->definitionForName(m_c->syntax().toLower()));
-
         if (settings().m_colors.m_drawCodeBackground) {
             p.setPen(Qt::NoPen);
             p.setBrush(m_codeSyntax->theme().editorColor(KSyntaxHighlighting::Theme::CodeFolding));
             p.drawRect(rect());
         }
 
-        const auto colored = m_codeSyntax->prepare(m_lines);
+        const auto theme = m_codeSyntax->theme();
+        const auto lh = fontMetrics().lineSpacing();
 
-        for (auto i = 0; i < colored.size(); ++i) {
-            const auto theme = m_codeSyntax->theme();
-
-            const auto color = colored[i].format.textColor(theme);
-            const auto italic = colored[i].format.isItalic(theme);
-            const auto bold = colored[i].format.isBold(theme);
+        for (auto i = 0; i < m_colored.size(); ++i) {
+            const auto color = m_colored[i].format.textColor(theme);
+            const auto italic = m_colored[i].format.isItalic(theme);
+            const auto bold = m_colored[i].format.isBold(theme);
 
 
         }

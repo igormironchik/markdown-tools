@@ -8,17 +8,13 @@
 // md-editor include.
 #include "blockbase.h"
 
+// md-pdf-lib include.
+#include <md-pdf-lib/src/syntax.h>
+
 namespace MD
 {
 
 class Code;
-
-}
-
-namespace MdPdf
-{
-
-class Syntax;
 
 }
 
@@ -54,6 +50,7 @@ private:
     MD::Code *m_c = nullptr;
     QStringList m_lines;
     QSharedPointer<MdPdf::Syntax> m_codeSyntax;
+    MdPdf::Syntax::Colors m_colored;
 }; // class Code
 
 } /* namespace MdEditor */
