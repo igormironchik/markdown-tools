@@ -36,12 +36,18 @@ public:
     //! Append child block.
     void appendBlock(BlockBase *child) override;
 
+    void init() override;
+
+private:
+    void calcMarkerWidth(int number);
+
 private:
     Q_DISABLE_COPY(List)
 
     MD::List *m_l = nullptr;
     int m_width = -1;
     int m_startNumber = -1;
+    int m_maxNumber = -1;
 }; // class List
 
 } /* namespace MdEditor */

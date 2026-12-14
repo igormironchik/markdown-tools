@@ -37,6 +37,7 @@ public:
 
     void setMarkerWidth(int w);
     void setMarkerText(const QString &t);
+    void setMarkerFont(const QFont &f);
 
     QSize minimumSizeHint() const override;
 

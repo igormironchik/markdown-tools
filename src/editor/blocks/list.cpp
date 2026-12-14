@@ -6,6 +6,7 @@
 // md-editor include.
 #include "list.h"
 #include "listitem.h"
+#include "../settings.h"
 
 // md4qt include.
 #include <md4qt/src/constants.h>
@@ -31,26 +32,51 @@ List::List(const Settings &s,
                        true)
     , m_l(l)
 {
-    int startNumber = -1;
+    auto f = font();
+    f.setBold(true);
 
     if (!m_l->items().isEmpty()) {
         auto li = static_cast<MD::ListItem *>(m_l->items().front().get());
 
         if (li->listType() == MD::ListItem::Ordered) {
             m_startNumber = li->startNumber();
-            startNumber = m_startNumber;
+            m_maxNumber = m_startNumber;
         }
     }
 
-    if (startNumber != -1) {
-        startNumber += m_l->items().size() - 1;
+    if (m_maxNumber != -1) {
+        m_maxNumber += m_l->items().size() - 1;
 
-        m_width = fontMetrics().horizontalAdvance(QString(QString::number(startNumber).length(), QLatin1Char('0'))
-                                                  + MD::s_dotChar);
+        calcMarkerWidth(m_maxNumber);
     }
 }
 
 List::~List() = default;
+
+void List::calcMarkerWidth(int number)
+{
+    m_width = fontMetrics().horizontalAdvance(QString(QString::number(number).length(), QLatin1Char('0'))
+                                              + MD::s_dotChar);
+}
+
+void List::init()
+{
+    BlocksCollection::init();
+
+    auto f = settings().m_font;
+    f.setBold(true);
+    setFont(f);
+
+    if (m_maxNumber != -1) {
+        calcMarkerWidth(m_maxNumber);
+
+        for (auto it = childrenBlocks().begin(), last = childrenBlocks().end(); it != last; ++it) {
+            auto li = static_cast<ListItem *>(*it);
+            li->setMarkerWidth(m_width);
+            li->setMarkerFont(f);
+        }
+    }
+}
 
 void List::appendBlock(BlockBase *child)
 {

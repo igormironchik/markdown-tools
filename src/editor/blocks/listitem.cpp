@@ -56,7 +56,7 @@ protected:
             const auto r = rect();
             p.drawEllipse(QRect(r.left(), r.bottom() - 4, r.width(), 5));
         } else {
-            p.drawText(rect(), Qt::AlignCenter, m_text);
+            p.drawText(rect(), Qt::AlignVCenter | Qt::AlignRight, m_text);
         }
     }
 
@@ -113,6 +113,11 @@ void ListItem::setMarkerWidth(int w)
 void ListItem::setMarkerText(const QString &t)
 {
     m_marker->setMarkerText(t);
+}
+
+void ListItem::setMarkerFont(const QFont &f)
+{
+    m_marker->setFont(f);
 }
 
 } /* namespace MdEditor */
