@@ -72,11 +72,12 @@ private:
 
 ListItem::ListItem(const Settings &s,
                    MD::ListItem *li,
-                   QWidget *parent)
+                   QWidget *parent,
+                   bool useHandle)
     : BlocksCollection(s,
                        parent,
                        nullptr,
-                       true)
+                       useHandle)
     , m_li(li)
     , m_marker(new Marker(this))
 {

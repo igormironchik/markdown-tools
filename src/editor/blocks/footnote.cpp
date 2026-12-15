@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "footnote.h"
+#include "../settings.h"
 
 // Qt include.
 #include <QVBoxLayout>
@@ -17,16 +18,40 @@ namespace MdEditor
 //
 
 Footnote::Footnote(const Settings &s,
+                   int number,
+                   int maxNumber,
                    MD::Footnote *f,
                    QWidget *parent)
-    : BlocksCollection(s,
-                       parent,
-                       new QVBoxLayout,
-                       true)
+    : ListItem(s,
+               nullptr,
+               parent,
+               false)
     , m_f(f)
+    , m_number(number)
+    , m_maxNumber(maxNumber)
 {
 }
 
 Footnote::~Footnote() = default;
+
+void Footnote::calcMarkerWidth()
+{
+    m_width = fontMetrics().horizontalAdvance(QString(QString::number(m_maxNumber).length(), QLatin1Char('0'))
+                                              + MD::s_dotChar);
+}
+
+void Footnote::init()
+{
+    BlocksCollection::init();
+
+    auto f = settings().m_font;
+    f.setBold(true);
+    setFont(f);
+
+    calcMarkerWidth();
+    setMarkerText(QStringLiteral("%1.").arg(QString::number(m_number)));
+    setMarkerWidth(m_width);
+    setMarkerFont(f);
+}
 
 } /* namespace MdEditor */

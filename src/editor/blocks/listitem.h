@@ -32,7 +32,8 @@ class ListItem : public BlocksCollection
 public:
     ListItem(const Settings &s,
              MD::ListItem *li,
-             QWidget *parent);
+             QWidget *parent,
+             bool useHandle = true);
     ~ListItem() override;
 
     void setMarkerWidth(int w);

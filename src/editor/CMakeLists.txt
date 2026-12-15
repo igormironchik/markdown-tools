@@ -125,7 +125,9 @@ set(LIB_SRC
     blocks/busyindicator.h
     blocks/const.h
     blocks/utils.cpp
-    blocks/utils.h)
+    blocks/utils.h
+    blocks/footnotesline.cpp
+    blocks/footnotesline.h)
 
 set(SRC main.cpp)
 

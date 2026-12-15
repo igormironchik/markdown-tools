@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
+#include "listitem.h"
 
 namespace MD
 {
@@ -23,20 +23,30 @@ namespace MdEditor
 //
 
 //! Footnote.
-class Footnote : public BlocksCollection
+class Footnote : public ListItem
 {
     Q_OBJECT
 
 public:
     Footnote(const Settings &s,
+             int number,
+             int maxNumber,
              MD::Footnote *f,
              QWidget *parent);
     ~Footnote() override;
+
+    void init() override;
+
+private:
+    void calcMarkerWidth();
 
 private:
     Q_DISABLE_COPY(Footnote)
 
     MD::Footnote *m_f;
+    int m_number = -1;
+    int m_width = -1;
+    int m_maxNumber = -1;
 }; // class Footnote
 
 } /* namespace MdEditor */

@@ -64,7 +64,6 @@ protected:
                     bool first,
                     bool skipOpeningWrap = false,
                     MD::ListLooseness looseness = MD::ListLooseness::Unknown) override;
-    void onFootnote(MD::Footnote *f) override;
     void onYamlHeader(MD::YAMLHeader *h) override;
 
 private:
@@ -73,6 +72,7 @@ private:
     BlocksPane *m_pane;
     const Settings *m_settings = nullptr;
     QStack<BlocksCollection *> m_stack;
+    QVector<MD::Document::FootnoteSharedPointer> m_fns;
     qsizetype m_lastLine = -1;
     bool m_inParagraph = false;
     MD::Link *m_currentLink = nullptr;

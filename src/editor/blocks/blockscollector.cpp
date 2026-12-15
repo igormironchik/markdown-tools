@@ -13,6 +13,7 @@
 #include "emoji.h"
 #include "footnote.h"
 #include "footnoteref.h"
+#include "footnotesline.h"
 #include "heading.h"
 #include "horizontalline.h"
 #include "image.h"
@@ -87,6 +88,24 @@ void BlocksCollector::collect(const Settings &settings,
     m_settings = &settings;
 
     MD::Visitor::process(doc);
+
+    if (!m_fns.isEmpty()) {
+        m_pane->appendBlock(new FootnotesLine(*m_settings, m_pane));
+
+        int i = 1;
+
+        for (auto it = m_fns.cbegin(), last = m_fns.cend(); it != last; ++it) {
+            m_stack.push(new Footnote(*m_settings, i++, m_fns.size(), it->get(), m_pane));
+
+            m_pane->appendBlock(m_stack.top());
+
+            onFootnote(it->get());
+
+            m_stack.pop();
+        }
+
+        m_fns.clear();
+    }
 }
 
 void BlocksCollector::collect(const Settings &settings,
@@ -364,6 +383,10 @@ void BlocksCollector::onFootnoteRef(MD::FootnoteRef *ref)
     InlineAppender<FootnoteRef, MD::FootnoteRef> a(*m_settings, m_pane, m_stack, ref, m_currentLink);
 
     m_lastLine = ref->endLine();
+
+    if (doc()->footnotesMap().contains(ref->id())) {
+        m_fns.append(doc()->footnotesMap()[ref->id()].footnote());
+    }
 }
 
 void BlocksCollector::onListItem(MD::ListItem *i,
@@ -374,15 +397,6 @@ void BlocksCollector::onListItem(MD::ListItem *i,
     Appender<ListItem, MD::ListItem> a(*m_settings, m_pane, m_stack, i);
 
     MD::Visitor::onListItem(i, first, skipOpeningWrap, looseness);
-}
-
-void BlocksCollector::onFootnote(MD::Footnote *f)
-{
-    QApplication::processEvents();
-
-    Appender<Footnote, MD::Footnote> a(*m_settings, m_pane, m_stack, f);
-
-    MD::Visitor::onFootnote(f);
 }
 
 void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
