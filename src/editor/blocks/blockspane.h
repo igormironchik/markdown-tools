@@ -51,6 +51,7 @@ private:
     QString m_docName;
     QStackedWidget *m_stack = nullptr;
     QSharedPointer<MD::Document> m_doc;
+    QHash<MD::Item *, BlockBase *> m_hash;
     MD::Parser m_parser;
 }; // class BlocksPane
 

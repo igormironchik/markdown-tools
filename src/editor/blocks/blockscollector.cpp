@@ -44,7 +44,8 @@ struct Appender {
     Appender(const Settings &s,
              BlocksPane *pane,
              QStack<BlocksCollection *> &stack,
-             I *i)
+             I *i,
+             QHash<MD::Item *, BlockBase *> *hash)
         : m_stack(stack)
     {
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
@@ -52,6 +53,10 @@ struct Appender {
         m_stack.push(new T(s, i, parent));
 
         parent->appendBlock(m_stack.top());
+
+        if (hash) {
+            hash->insert(i, m_stack.top());
+        }
     }
 
     ~Appender()
@@ -79,13 +84,16 @@ struct InlineAppender {
 BlocksCollector::BlocksCollector() = default;
 BlocksCollector::~BlocksCollector() = default;
 
-void BlocksCollector::collect(const Settings &settings,
+void BlocksCollector::collect(QHash<MD::Item *, BlockBase *> &hash,
+                              const Settings &settings,
                               QSharedPointer<MD::Document> doc,
                               BlocksPane *pane)
 {
     m_pane = pane;
 
     m_settings = &settings;
+    m_hash = &hash;
+    m_hash->clear();
 
     MD::Visitor::process(doc);
 
@@ -108,13 +116,16 @@ void BlocksCollector::collect(const Settings &settings,
     }
 }
 
-void BlocksCollector::collect(const Settings &settings,
+void BlocksCollector::collect(QHash<MD::Item *, BlockBase *> &hash,
+                              const Settings &settings,
                               MD::Block *block,
                               BlocksCollection *collection)
 {
     m_settings = &settings;
     m_pane = nullptr;
     m_stack.push(collection);
+    m_hash = &hash;
+    m_hash->clear();
 
     if (static_cast<int>(block->type()) >= static_cast<int>(MD::ItemType::UserDefined)) {
         onUserDefined(block);
@@ -207,7 +218,7 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
 
     QApplication::processEvents();
 
-    Appender<Paragraph, MD::Paragraph> a(*m_settings, m_pane, m_stack, p);
+    Appender<Paragraph, MD::Paragraph> a(*m_settings, m_pane, m_stack, p, m_hash);
 
     m_lastLine = p->startLine();
 
@@ -218,7 +229,7 @@ void BlocksCollector::onHeading(MD::Heading *h)
 {
     QApplication::processEvents();
 
-    Appender<Heading, MD::Heading> a(*m_settings, m_pane, m_stack, h);
+    Appender<Heading, MD::Heading> a(*m_settings, m_pane, m_stack, h, m_hash);
 
     m_lastLine = h->startLine();
 
@@ -232,6 +243,10 @@ void BlocksCollector::onCode(MD::Code *c)
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
     parent->appendBlock(new Code(*m_settings, c, parent));
+
+    if (m_hash) {
+        m_hash->insert(c, parent->childrenBlocks().back());
+    }
 }
 
 void BlocksCollector::onInlineCode(MD::Code *c)
@@ -255,7 +270,7 @@ void BlocksCollector::onBlockquote(MD::Blockquote *b)
 {
     QApplication::processEvents();
 
-    Appender<Blockquote, MD::Blockquote> a(*m_settings, m_pane, m_stack, b);
+    Appender<Blockquote, MD::Blockquote> a(*m_settings, m_pane, m_stack, b, m_hash);
 
     MD::Visitor::onBlockquote(b);
 }
@@ -264,7 +279,7 @@ void BlocksCollector::onList(MD::List *l)
 {
     QApplication::processEvents();
 
-    Appender<List, MD::List> a(*m_settings, m_pane, m_stack, l);
+    Appender<List, MD::List> a(*m_settings, m_pane, m_stack, l, m_hash);
 
     bool first = true;
 
@@ -283,7 +298,7 @@ void BlocksCollector::onTable(MD::Table *t)
 {
     QApplication::processEvents();
 
-    Appender<Table, MD::Table> a(*m_settings, m_pane, m_stack, t);
+    Appender<Table, MD::Table> a(*m_settings, m_pane, m_stack, t, m_hash);
 
     auto table = static_cast<Table *>(m_stack.top());
 
@@ -348,6 +363,10 @@ void BlocksCollector::onRawHtml(MD::RawHtml *h)
         parent->appendBlock(new InlineRawHtml(*m_settings, h, true, parent, m_currentLink));
     } else {
         parent->appendBlock(new RawHtml(*m_settings, h, parent));
+
+        if (m_hash) {
+            m_hash->insert(h, parent->childrenBlocks().back());
+        }
     }
 
     m_lastLine = h->endLine();
@@ -394,7 +413,7 @@ void BlocksCollector::onListItem(MD::ListItem *i,
                                  bool skipOpeningWrap,
                                  MD::ListLooseness looseness)
 {
-    Appender<ListItem, MD::ListItem> a(*m_settings, m_pane, m_stack, i);
+    Appender<ListItem, MD::ListItem> a(*m_settings, m_pane, m_stack, i, m_hash);
 
     MD::Visitor::onListItem(i, first, skipOpeningWrap, looseness);
 }
@@ -404,6 +423,10 @@ void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
     parent->appendBlock(new Yaml(*m_settings, h, parent));
+
+    if (m_hash) {
+        m_hash->insert(h, parent->childrenBlocks().back());
+    }
 }
 
 } /* namespace MdEditor */

@@ -75,7 +75,7 @@ void BlocksPane::load(const QString &fileName,
     m_doc = m_parser.parse(stream, wd, fileName);
 
     BlocksCollector c;
-    c.collect(settings(), m_doc, this);
+    c.collect(m_hash, settings(), m_doc, this);
 
     init();
 

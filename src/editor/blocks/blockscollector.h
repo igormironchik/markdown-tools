@@ -14,6 +14,7 @@
 namespace MdEditor
 {
 
+class BlockBase;
 class BlocksPane;
 class BlocksCollection;
 class Settings;
@@ -30,12 +31,14 @@ public:
     ~BlocksCollector() override;
 
     //! Collect blocks.
-    void collect(const Settings &settings,
+    void collect(QHash<MD::Item *, BlockBase *> &hash,
+                 const Settings &settings,
                  QSharedPointer<MD::Document> doc,
                  BlocksPane *pane);
 
     //! Collect blocks.
-    void collect(const Settings &settings,
+    void collect(QHash<MD::Item *, BlockBase *> &hash,
+                 const Settings &settings,
                  MD::Block *block,
                  BlocksCollection *collection);
 
@@ -76,6 +79,7 @@ private:
     qsizetype m_lastLine = -1;
     bool m_inParagraph = false;
     MD::Link *m_currentLink = nullptr;
+    QHash<MD::Item *, BlockBase *> *m_hash = nullptr;
 }; // class BlocksCollector
 
 } /* namespace MdEditor */
