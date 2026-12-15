@@ -17,9 +17,9 @@ Image::Image(const Settings &s,
              MD::Image *i,
              QWidget *parent,
              MD::Link *inLink)
-    : CanBeLink(s,
-                inLink,
-                parent)
+    : InlineBlock(s,
+                  inLink,
+                  parent)
     , m_i(i)
 {
 }

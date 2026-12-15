@@ -8,11 +8,11 @@
 #include "const.h"
 
 // Qt include.
-#include <QVBoxLayout>
+#include <QFontMetrics>
 #include <QHBoxLayout>
 #include <QPainter>
-#include <QFontMetrics>
 #include <QPalette>
+#include <QVBoxLayout>
 
 namespace MdEditor
 {

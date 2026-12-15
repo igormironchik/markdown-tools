@@ -29,9 +29,9 @@ InlineCode::InlineCode(const Settings &s,
                        MD::Code *c,
                        QWidget *parent,
                        MD::Link *inLink)
-    : CanBeLink(s,
-                inLink,
-                parent)
+    : InlineBlock(s,
+                  inLink,
+                  parent)
     , m_c(c)
 {
 }
@@ -63,6 +63,11 @@ void InlineCode::updateFont(const QFont &font)
     setFont(applyStyles(font, m_c->opts()));
 
     calcGeometry();
+}
+
+int InlineCode::baseline() const
+{
+    return fontMetrics().ascent();
 }
 
 QColor blendColors(const QColor &c1,

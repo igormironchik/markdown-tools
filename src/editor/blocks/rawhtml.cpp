@@ -27,9 +27,9 @@ InlineRawHtml::InlineRawHtml(const Settings &s,
                              bool alone,
                              QWidget *parent,
                              MD::Link *inLink)
-    : CanBeLink(s,
-                inLink,
-                parent)
+    : InlineBlock(s,
+                  inLink,
+                  parent)
     , m_h(h)
     , m_alone(alone)
 {
@@ -37,6 +37,11 @@ InlineRawHtml::InlineRawHtml(const Settings &s,
 }
 
 InlineRawHtml::~InlineRawHtml() = default;
+
+int InlineRawHtml::baseline() const
+{
+    return fontMetrics().ascent();
+}
 
 void InlineRawHtml::updateFont(const QFont &f)
 {

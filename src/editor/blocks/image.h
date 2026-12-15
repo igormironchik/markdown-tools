@@ -23,7 +23,7 @@ namespace MdEditor
 //
 
 //! Image.
-class Image : public CanBeLink
+class Image : public InlineBlock
 {
     Q_OBJECT
 

@@ -17,9 +17,9 @@ FootnoteRef::FootnoteRef(const Settings &s,
                          MD::FootnoteRef *t,
                          QWidget *parent,
                          MD::Link *inLink)
-    : CanBeLink(s,
-                inLink,
-                parent)
+    : InlineBlock(s,
+                  inLink,
+                  parent)
     , m_t(t)
 {
 }

@@ -28,9 +28,9 @@ Text::Text(const Settings &s,
            MD::Text *t,
            QWidget *parent,
            MD::Link *inLink)
-    : CanBeLink(s,
-                inLink,
-                parent)
+    : InlineBlock(s,
+                  inLink,
+                  parent)
     , m_t(t)
     , m_word(word)
 {
@@ -81,6 +81,11 @@ void Text::updateFont(const QFont &font)
     setFont(applyStyles(font, (m_t ? m_t->opts() : 0)));
 
     calcGeometry();
+}
+
+int Text::baseline() const
+{
+    return fontMetrics().ascent();
 }
 
 } /* namespace MdEditor */

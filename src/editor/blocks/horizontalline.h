@@ -23,7 +23,7 @@ namespace MdEditor
 //
 
 //! HorizontalLine.
-class HorizontalLine : public CanBeLink
+class HorizontalLine : public InlineBlock
 {
     Q_OBJECT
 

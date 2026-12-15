@@ -24,15 +24,20 @@ Emoji::Emoji(const Settings &s,
              MdPdf::EmojiItem *i,
              QWidget *parent,
              MD::Link *inLink)
-    : CanBeLink(s,
-                inLink,
-                parent)
+    : InlineBlock(s,
+                  inLink,
+                  parent)
     , m_i(i)
 {
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 }
 
 Emoji::~Emoji() = default;
+
+int Emoji::baseline() const
+{
+    return fontMetrics().ascent();
+}
 
 QSize Emoji::sizeHint() const
 {

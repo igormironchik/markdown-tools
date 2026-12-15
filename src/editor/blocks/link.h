@@ -19,27 +19,29 @@ namespace MdEditor
 {
 
 //
-// CanBeLink
+// InlineBlock
 //
 
 //! Base for that that can be a link.
-class CanBeLink : public BlockBase
+class InlineBlock : public BlockBase
 {
     Q_OBJECT
 
 public:
-    CanBeLink(const Settings &s,
-              MD::Link *l,
-              QWidget *parent);
-    ~CanBeLink() override;
+    InlineBlock(const Settings &s,
+                MD::Link *l,
+                QWidget *parent);
+    ~InlineBlock() override;
 
     //! \return Whether this is a link?
     bool isLink() const;
+    //! \return Baseline offset from top (positive number).
+    virtual int baseline() const;
 
 private:
-    Q_DISABLE_COPY(CanBeLink)
+    Q_DISABLE_COPY(InlineBlock)
 
     MD::Link *m_l = nullptr;
-}; // class CanBeLink
+}; // class InlineBlock
 
 } /* namespace MdEditor */

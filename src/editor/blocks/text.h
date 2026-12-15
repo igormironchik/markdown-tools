@@ -23,7 +23,7 @@ namespace MdEditor
 //
 
 //! Text.
-class Text : public CanBeLink
+class Text : public InlineBlock
 {
     Q_OBJECT
 
@@ -39,6 +39,7 @@ public:
     QSize minimumSizeHint() const override;
 
     void updateFont(const QFont &font) override;
+    int baseline() const override;
 
 protected:
     friend class BlocksCollector;

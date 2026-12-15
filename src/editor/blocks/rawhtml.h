@@ -24,7 +24,7 @@ namespace MdEditor
 //
 
 //! Inline raw HTML.
-class InlineRawHtml : public CanBeLink
+class InlineRawHtml : public InlineBlock
 {
 public:
     InlineRawHtml(const Settings &s,
@@ -38,6 +38,7 @@ public:
     QSize minimumSizeHint() const override;
 
     void updateFont(const QFont &f) override;
+    int baseline() const override;
 
 protected:
     void paintEvent(QPaintEvent *) override;

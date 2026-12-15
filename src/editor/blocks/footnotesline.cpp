@@ -19,7 +19,8 @@ namespace MdEditor
 
 FootnotesLine::FootnotesLine(const Settings &s,
                              QWidget *parent)
-    : BlockBase(s, parent)
+    : BlockBase(s,
+                parent)
 {
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 }

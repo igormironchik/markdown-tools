@@ -23,7 +23,7 @@ namespace MdEditor
 //
 
 //! Math.
-class Math : public CanBeLink
+class Math : public InlineBlock
 {
     Q_OBJECT
 

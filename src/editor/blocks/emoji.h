@@ -23,7 +23,7 @@ namespace MdEditor
 //
 
 //! Emoji.
-class Emoji : public CanBeLink
+class Emoji : public InlineBlock
 {
     Q_OBJECT
 
@@ -36,6 +36,7 @@ public:
 
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
+    int baseline() const override;
 
 protected:
     void paintEvent(QPaintEvent *) override;

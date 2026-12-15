@@ -31,13 +31,15 @@ public:
     ~BlocksCollector() override;
 
     //! Collect blocks.
-    void collect(QHash<MD::Item *, BlockBase *> &hash,
+    void collect(QHash<MD::Item *,
+                       BlockBase *> &hash,
                  const Settings &settings,
                  QSharedPointer<MD::Document> doc,
                  BlocksPane *pane);
 
     //! Collect blocks.
-    void collect(QHash<MD::Item *, BlockBase *> &hash,
+    void collect(QHash<MD::Item *,
+                       BlockBase *> &hash,
                  const Settings &settings,
                  MD::Block *block,
                  BlocksCollection *collection);

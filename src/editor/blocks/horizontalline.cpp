@@ -17,9 +17,9 @@ HorizontalLine::HorizontalLine(const Settings &s,
                                MD::HorizontalLine *hl,
                                QWidget *parent,
                                MD::Link *inLink)
-    : CanBeLink(s,
-                inLink,
-                parent)
+    : InlineBlock(s,
+                  inLink,
+                  parent)
     , m_hl(hl)
 {
 }

@@ -5,8 +5,8 @@
 
 // md-editor include.
 #include "list.h"
-#include "listitem.h"
 #include "../settings.h"
+#include "listitem.h"
 
 // md4qt include.
 #include <md4qt/src/constants.h>
@@ -55,8 +55,8 @@ List::~List() = default;
 
 void List::calcMarkerWidth(int number)
 {
-    m_width = fontMetrics().horizontalAdvance(QString(QString::number(number).length(), QLatin1Char('0'))
-                                              + MD::s_dotChar);
+    m_width =
+        fontMetrics().horizontalAdvance(QString(QString::number(number).length(), QLatin1Char('0')) + MD::s_dotChar);
 }
 
 void List::init()

@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "paragraphlayout.h"
+#include "link.h"
 
 // Qt include.
 #include <QWidget>
@@ -135,6 +136,24 @@ int ParagraphLayout::doLayout(const QRect &rect,
     int y = effectiveRect.y();
     int lineHeight = 0;
 
+    struct Item {
+        QLayoutItem *m_item;
+        int m_baseline;
+    };
+
+    QVector<Item> row;
+    int baseline = 0;
+
+    auto layoutRow = [&]() {
+        for (const auto &item : std::as_const(row)) {
+            auto g = item.m_item->geometry();
+            g.setY(g.y() + baseline - item.m_baseline);
+            item.m_item->setGeometry(g);
+        }
+
+        row.clear();
+    };
+
     for (QLayoutItem *item : std::as_const(m_items)) {
         int nextX = x + item->sizeHint().width();
         if (nextX > effectiveRect.right() && lineHeight > 0) {
@@ -142,15 +161,24 @@ int ParagraphLayout::doLayout(const QRect &rect,
             y = y + lineHeight;
             nextX = x + item->sizeHint().width();
             lineHeight = 0;
+
+            layoutRow();
+
+            baseline = 0;
         }
 
         if (!test) {
+            const auto itemBaseline = static_cast<InlineBlock *>(item->widget())->baseline();
+            baseline = std::max(baseline, itemBaseline);
             item->setGeometry(QRect(QPoint(x, y), item->sizeHint()));
+            row.append({item, itemBaseline});
         }
 
         x = nextX;
         lineHeight = qMax(lineHeight, item->sizeHint().height());
     }
+
+    layoutRow();
 
     return y + lineHeight + bottom;
 }

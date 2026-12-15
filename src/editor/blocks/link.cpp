@@ -10,23 +10,28 @@ namespace MdEditor
 {
 
 //
-// CanBeLink
+// InlineBlock
 //
 
-CanBeLink::CanBeLink(const Settings &s,
-                     MD::Link *l,
-                     QWidget *parent)
+InlineBlock::InlineBlock(const Settings &s,
+                         MD::Link *l,
+                         QWidget *parent)
     : BlockBase(s,
                 parent)
     , m_l(l)
 {
 }
 
-CanBeLink::~CanBeLink() = default;
+InlineBlock::~InlineBlock() = default;
 
-bool CanBeLink::isLink() const
+bool InlineBlock::isLink() const
 {
     return m_l != nullptr;
+}
+
+int InlineBlock::baseline() const
+{
+    return 0;
 }
 
 } /* namespace MdEditor */

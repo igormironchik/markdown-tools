@@ -45,7 +45,8 @@ struct Appender {
              BlocksPane *pane,
              QStack<BlocksCollection *> &stack,
              I *i,
-             QHash<MD::Item *, BlockBase *> *hash)
+             QHash<MD::Item *,
+                   BlockBase *> *hash)
         : m_stack(stack)
     {
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
@@ -84,7 +85,8 @@ struct InlineAppender {
 BlocksCollector::BlocksCollector() = default;
 BlocksCollector::~BlocksCollector() = default;
 
-void BlocksCollector::collect(QHash<MD::Item *, BlockBase *> &hash,
+void BlocksCollector::collect(QHash<MD::Item *,
+                                    BlockBase *> &hash,
                               const Settings &settings,
                               QSharedPointer<MD::Document> doc,
                               BlocksPane *pane)
@@ -116,7 +118,8 @@ void BlocksCollector::collect(QHash<MD::Item *, BlockBase *> &hash,
     }
 }
 
-void BlocksCollector::collect(QHash<MD::Item *, BlockBase *> &hash,
+void BlocksCollector::collect(QHash<MD::Item *,
+                                    BlockBase *> &hash,
                               const Settings &settings,
                               MD::Block *block,
                               BlocksCollection *collection)

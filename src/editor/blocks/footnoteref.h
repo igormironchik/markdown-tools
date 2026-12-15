@@ -23,7 +23,7 @@ namespace MdEditor
 //
 
 //! FootnoteRef.
-class FootnoteRef : public CanBeLink
+class FootnoteRef : public InlineBlock
 {
     Q_OBJECT
 
