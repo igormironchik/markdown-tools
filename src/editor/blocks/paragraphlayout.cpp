@@ -153,7 +153,7 @@ int ParagraphLayout::doLayout(const QRect &rect,
     auto layoutRow = [&]() {
         for (const auto &item : std::as_const(row)) {
             auto g = item.m_item->geometry();
-            g.setY(g.y() + baseline - item.m_baseline);
+            g.moveTop(g.y() + baseline - item.m_baseline);
             item.m_item->setGeometry(g);
         }
 
