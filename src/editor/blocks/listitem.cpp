@@ -17,6 +17,8 @@ namespace MdEditor
 
 class Marker : public QWidget
 {
+    Q_OBJECT
+
 public:
     Marker(QWidget *parent)
         : QWidget(parent)
@@ -44,19 +46,30 @@ public:
         m_text = t;
     }
 
+public Q_SLOTS:
+    void setBaseline(int b)
+    {
+        if (m_text.isEmpty()) {
+            m_markerHeight = b / 2 - m_markerHeight / 2;
+        } else {
+            m_markerHeight = b;
+        }
+
+        updateGeometry();
+    }
+
 protected:
     void paintEvent(QPaintEvent *) override
     {
         QPainter p(this);
-        p.setRenderHint(QPainter::Antialiasing);
 
         if (m_text.isEmpty()) {
             p.setPen(Qt::NoPen);
             p.setBrush(palette().color(QPalette::Highlight));
             const auto r = rect();
-            p.drawEllipse(QRect(r.left(), r.bottom() - 4, r.width(), 5));
+            p.drawEllipse(QRect(r.left(), r.bottom() - 4, 5, 5));
         } else {
-            p.drawText(rect(), Qt::AlignVCenter | Qt::AlignRight, m_text);
+            p.drawText(rect().x() + rect().width() - fontMetrics().horizontalAdvance(m_text), height(), m_text);
         }
     }
 
@@ -93,6 +106,8 @@ ListItem::ListItem(const Settings &s,
     l->addLayout(c);
 
     setChildrenLayout(l, c);
+
+    connect(this, &ListItem::firstBaselineChanged, this, &ListItem::onFirstBaselineChanged);
 }
 
 ListItem::~ListItem() = default;
@@ -104,6 +119,11 @@ QSize ListItem::minimumSizeHint() const
     const auto c = BlocksCollection::minimumSizeHint();
 
     return QSize(std::max(fm.averageCharWidth(), c.width()), std::max(fm.lineSpacing(), c.height()));
+}
+
+void ListItem::onFirstBaselineChanged()
+{
+    m_marker->setBaseline(firstBaseline());
 }
 
 void ListItem::setMarkerWidth(int w)
@@ -122,3 +142,5 @@ void ListItem::setMarkerFont(const QFont &f)
 }
 
 } /* namespace MdEditor */
+
+#include "listitem.moc"

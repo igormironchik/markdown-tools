@@ -60,6 +60,11 @@ void BlockBase::updateFont(const QFont &font)
     updateGeometry();
 }
 
+int BlockBase::firstBaseline() const
+{
+    return -1;
+}
+
 const Settings &BlockBase::settings() const
 {
     return m_settings;

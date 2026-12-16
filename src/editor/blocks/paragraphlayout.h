@@ -20,6 +20,11 @@ namespace MdEditor
 
 class ParagraphLayout : public QLayout
 {
+    Q_OBJECT
+
+Q_SIGNALS:
+    void firstBaselineChanged() const;
+
 public:
     explicit ParagraphLayout(QWidget *parent = nullptr,
                              int margin = -1);
@@ -37,6 +42,8 @@ public:
     QLayoutItem *takeAt(int index) override;
     void invalidate() override;
 
+    int firstBaseline() const;
+
 private:
     int doLayout(const QRect &rect,
                  bool test) const;
@@ -44,6 +51,7 @@ private:
     QVector<QLayoutItem *> m_items;
     int m_cachedWidth = -1;
     int m_cachedHeight = -1;
+    int m_firstBaseline = -1;
 }; // class ParagraphLayout
 
 } /* namespace MdEditor */

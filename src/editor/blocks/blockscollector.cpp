@@ -55,9 +55,7 @@ struct Appender {
 
         parent->appendBlock(m_stack.top());
 
-        if (hash) {
-            hash->insert(i, m_stack.top());
-        }
+        hash->insert(i, m_stack.top());
     }
 
     ~Appender()
@@ -105,11 +103,13 @@ void BlocksCollector::collect(QHash<MD::Item *,
         int i = 1;
 
         for (auto it = m_fns.cbegin(), last = m_fns.cend(); it != last; ++it) {
-            m_stack.push(new Footnote(*m_settings, i++, m_fns.size(), it->get(), m_pane));
+            m_stack.push(new Footnote(*m_settings, i++, m_fns.size(), *it, m_pane));
+
+            m_hash->insert(*it, m_stack.top());
 
             m_pane->appendBlock(m_stack.top());
 
-            onFootnote(it->get());
+            onFootnote(*it);
 
             m_stack.pop();
         }
@@ -247,9 +247,7 @@ void BlocksCollector::onCode(MD::Code *c)
 
     parent->appendBlock(new Code(*m_settings, c, parent));
 
-    if (m_hash) {
-        m_hash->insert(c, parent->childrenBlocks().back());
-    }
+    m_hash->insert(c, parent->childrenBlocks().back());
 }
 
 void BlocksCollector::onInlineCode(MD::Code *c)
@@ -367,9 +365,7 @@ void BlocksCollector::onRawHtml(MD::RawHtml *h)
     } else {
         parent->appendBlock(new RawHtml(*m_settings, h, parent));
 
-        if (m_hash) {
-            m_hash->insert(h, parent->childrenBlocks().back());
-        }
+        m_hash->insert(h, parent->childrenBlocks().back());
     }
 
     m_lastLine = h->endLine();
@@ -402,12 +398,16 @@ void BlocksCollector::onImage(MD::Image *i)
 
 void BlocksCollector::onFootnoteRef(MD::FootnoteRef *ref)
 {
-    InlineAppender<FootnoteRef, MD::FootnoteRef> a(*m_settings, m_pane, m_stack, ref, m_currentLink);
+    auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
+
+    parent->appendBlock(new FootnoteRef(*m_settings, *m_hash, doc(), ref, parent, m_currentLink));
 
     m_lastLine = ref->endLine();
 
-    if (doc()->footnotesMap().contains(ref->id())) {
-        m_fns.append(doc()->footnotesMap()[ref->id()].footnote());
+    auto f = doc()->footnotesMap()[ref->id()].footnote().get();
+
+    if (f && !m_fns.contains(f)) {
+        m_fns.append(f);
     }
 }
 
@@ -427,9 +427,7 @@ void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
 
     parent->appendBlock(new Yaml(*m_settings, h, parent));
 
-    if (m_hash) {
-        m_hash->insert(h, parent->childrenBlocks().back());
-    }
+    m_hash->insert(h, parent->childrenBlocks().back());
 }
 
 } /* namespace MdEditor */

@@ -55,6 +55,7 @@ public:
                                    QLayout *forAppending);
 
     void init() override;
+    int firstBaseline() const override;
 
     //! \return Children layout.
     virtual QLayout *childrenLayout() const;

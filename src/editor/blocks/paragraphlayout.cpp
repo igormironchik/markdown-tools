@@ -107,6 +107,11 @@ void ParagraphLayout::invalidate()
     QLayout::invalidate();
 }
 
+int ParagraphLayout::firstBaseline() const
+{
+    return m_firstBaseline;
+}
+
 QSize ParagraphLayout::sizeHint() const
 {
     return minimumSize();
@@ -143,12 +148,19 @@ int ParagraphLayout::doLayout(const QRect &rect,
 
     QVector<Item> row;
     int baseline = 0;
+    bool first = true;
 
     auto layoutRow = [&]() {
         for (const auto &item : std::as_const(row)) {
             auto g = item.m_item->geometry();
             g.setY(g.y() + baseline - item.m_baseline);
             item.m_item->setGeometry(g);
+        }
+
+        if (first && !test) {
+            auto that = const_cast<ParagraphLayout *>(this);
+            that->m_firstBaseline = baseline;
+            first = false;
         }
 
         row.clear();
@@ -179,6 +191,10 @@ int ParagraphLayout::doLayout(const QRect &rect,
     }
 
     layoutRow();
+
+    if (!test) {
+        Q_EMIT firstBaselineChanged();
+    }
 
     return y + lineHeight + bottom;
 }

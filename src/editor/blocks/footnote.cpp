@@ -40,6 +40,11 @@ void Footnote::calcMarkerWidth()
                                               + MD::s_dotChar);
 }
 
+int Footnote::number() const
+{
+    return m_number;
+}
+
 void Footnote::init()
 {
     BlocksCollection::init();

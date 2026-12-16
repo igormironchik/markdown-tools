@@ -42,6 +42,9 @@ public:
 
     QSize minimumSizeHint() const override;
 
+private Q_SLOTS:
+    void onFirstBaselineChanged();
+
 private:
     Q_DISABLE_COPY(ListItem)
 

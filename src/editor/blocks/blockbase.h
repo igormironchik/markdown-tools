@@ -22,6 +22,9 @@ class BlockBase : public QWidget
 {
     Q_OBJECT
 
+Q_SIGNALS:
+    void firstBaselineChanged();
+
 protected:
     BlockBase(const Settings &s,
               QWidget *parent);
@@ -37,6 +40,7 @@ public:
 
     virtual void init();
     virtual void updateFont(const QFont &font);
+    virtual int firstBaseline() const;
 
 private:
     Q_DISABLE_COPY(BlockBase)

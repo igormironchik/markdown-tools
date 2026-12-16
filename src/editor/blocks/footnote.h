@@ -36,6 +36,7 @@ public:
     ~Footnote() override;
 
     void init() override;
+    int number() const;
 
 private:
     void calcMarkerWidth();

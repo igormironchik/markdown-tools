@@ -19,12 +19,21 @@ Paragraph::Paragraph(const Settings &s,
                      QWidget *parent)
     : BlocksCollection(s,
                        parent,
-                       new ParagraphLayout,
+                       nullptr,
                        true)
     , m_p(p)
+    , m_layout(new ParagraphLayout)
 {
+    setChildrenLayout(m_layout, m_layout);
+
+    connect(m_layout, &ParagraphLayout::firstBaselineChanged, this, &Paragraph::firstBaselineChanged);
 }
 
 Paragraph::~Paragraph() = default;
+
+int Paragraph::firstBaseline() const
+{
+    return m_layout->firstBaseline();
+}
 
 } /* namespace MdEditor */

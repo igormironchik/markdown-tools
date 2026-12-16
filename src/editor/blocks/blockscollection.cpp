@@ -166,10 +166,19 @@ void BlocksCollection::init()
     }
 }
 
+int BlocksCollection::firstBaseline() const
+{
+    return (!childrenBlocks().isEmpty() ? childrenBlocks().front()->firstBaseline() : -1);
+}
+
 void BlocksCollection::appendBlock(BlockBase *child)
 {
     child->setParent(this);
     m_children.append(child);
+
+    if (m_children.size() == 1) {
+        connect(child, &BlockBase::firstBaselineChanged, this, &BlocksCollection::firstBaselineChanged);
+    }
 
     if (m_childrenLayout) {
         m_childrenLayout->addWidget(child);
@@ -184,6 +193,10 @@ void BlocksCollection::insertBlockAt(qsizetype idx,
 {
     child->setParent(this);
     m_children.insert(idx, child);
+
+    if (m_children.size() == 1) {
+        connect(child, &BlockBase::firstBaselineChanged, this, &BlocksCollection::firstBaselineChanged);
+    }
 
     if (m_childrenLayout) {
         QLayoutItem *tmp;
@@ -203,6 +216,7 @@ void BlocksCollection::insertBlockAt(qsizetype idx,
 BlockBase *BlocksCollection::takeBlockAt(qsizetype idx)
 {
     auto ret = m_children.takeAt(idx);
+    disconnect(ret, &BlockBase::firstBaselineChanged, this, 0);
 
     if (m_childrenLayout) {
         m_childrenLayout->removeWidget(ret);

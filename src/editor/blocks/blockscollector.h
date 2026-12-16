@@ -77,7 +77,7 @@ private:
     BlocksPane *m_pane;
     const Settings *m_settings = nullptr;
     QStack<BlocksCollection *> m_stack;
-    QVector<MD::Document::FootnoteSharedPointer> m_fns;
+    QVector<MD::Footnote *> m_fns;
     qsizetype m_lastLine = -1;
     bool m_inParagraph = false;
     MD::Link *m_currentLink = nullptr;

@@ -18,6 +18,8 @@ class Paragraph;
 namespace MdEditor
 {
 
+class ParagraphLayout;
+
 //
 // Paragraph
 //
@@ -33,10 +35,13 @@ public:
               QWidget *parent);
     ~Paragraph() override;
 
+    int firstBaseline() const override;
+
 private:
     Q_DISABLE_COPY(Paragraph)
 
     MD::Paragraph *m_p = nullptr;
+    ParagraphLayout *m_layout = nullptr;
 }; // class Paragraph
 
 } /* namespace MdEditor */
