@@ -19,13 +19,15 @@ class Marker : public QWidget
 {
     Q_OBJECT
 
+    static const int s_radius = 3;
+
 public:
     Marker(QWidget *parent)
         : QWidget(parent)
     {
         setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 
-        m_markerHeight += fontMetrics().lineSpacing() / 2 - m_markerHeight / 2;
+        m_markerHeight = fontMetrics().lineSpacing() / 2 + s_radius;
     }
 
     ~Marker() override = default;
@@ -50,7 +52,7 @@ public Q_SLOTS:
     void setBaseline(int b)
     {
         if (m_text.isEmpty()) {
-            m_markerHeight = b / 2 - m_markerHeight / 2;
+            m_markerHeight = b / 2 + s_radius * 2;
         } else {
             m_markerHeight = b;
         }
@@ -62,20 +64,21 @@ protected:
     void paintEvent(QPaintEvent *) override
     {
         QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
 
         if (m_text.isEmpty()) {
             p.setPen(Qt::NoPen);
             p.setBrush(palette().color(QPalette::Highlight));
             const auto r = rect();
-            p.drawEllipse(QRect(r.left(), r.bottom() - 4, 5, 5));
+            p.drawEllipse(QRect(r.left(), r.bottom() - s_radius * 2, s_radius * 2, s_radius * 2));
         } else {
             p.drawText(rect().x() + rect().width() - fontMetrics().horizontalAdvance(m_text), height(), m_text);
         }
     }
 
 private:
-    int m_markerWidth = 5;
-    int m_markerHeight = 5;
+    int m_markerWidth = s_radius * 2;
+    int m_markerHeight = s_radius * 2;
     QString m_text;
 };
 
