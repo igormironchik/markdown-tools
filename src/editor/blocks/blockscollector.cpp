@@ -373,7 +373,7 @@ void BlocksCollector::onRawHtml(MD::RawHtml *h)
 
 void BlocksCollector::onHorizontalLine(MD::HorizontalLine *l)
 {
-    InlineAppender<HorizontalLine, MD::HorizontalLine> a(*m_settings, m_pane, m_stack, l, m_currentLink);
+    Appender<HorizontalLine, MD::HorizontalLine> a(*m_settings, m_pane, m_stack, l, m_hash);
 }
 
 void BlocksCollector::onLink(MD::Link *l)

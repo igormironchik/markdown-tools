@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "blockscollection.h"
 
 namespace MdEditor
 {
@@ -16,20 +16,15 @@ namespace MdEditor
 //
 
 //! Footnotes line
-class FootnotesLine : public BlockBase
+class FootnotesLine : public BlocksCollection
 {
     Q_OBJECT
 
 public:
     FootnotesLine(const Settings &s,
-                  QWidget *parent);
+                  QWidget *parent,
+                  bool useHandle = false);
     ~FootnotesLine() override;
-
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
-
-protected:
-    void paintEvent(QPaintEvent *) override;
 
 private:
     Q_DISABLE_COPY(FootnotesLine)

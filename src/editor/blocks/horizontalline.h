@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "link.h"
+#include "footnotesline.h"
 
 namespace MD
 {
@@ -23,15 +23,14 @@ namespace MdEditor
 //
 
 //! HorizontalLine.
-class HorizontalLine : public InlineBlock
+class HorizontalLine : public FootnotesLine
 {
     Q_OBJECT
 
 public:
     HorizontalLine(const Settings &s,
                    MD::HorizontalLine *hl,
-                   QWidget *parent,
-                   MD::Link *inLink);
+                   QWidget *parent);
     ~HorizontalLine() override;
 
 private:

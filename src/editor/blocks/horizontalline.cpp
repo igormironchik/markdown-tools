@@ -15,11 +15,10 @@ namespace MdEditor
 
 HorizontalLine::HorizontalLine(const Settings &s,
                                MD::HorizontalLine *hl,
-                               QWidget *parent,
-                               MD::Link *inLink)
-    : InlineBlock(s,
-                  inLink,
-                  parent)
+                               QWidget *parent)
+    : FootnotesLine(s,
+                    parent,
+                    true)
     , m_hl(hl)
 {
 }
