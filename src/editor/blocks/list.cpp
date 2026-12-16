@@ -65,7 +65,6 @@ void List::init()
 
     auto f = settings().m_font;
     f.setBold(true);
-    setFont(f);
 
     if (m_maxNumber != -1) {
         calcMarkerWidth(m_maxNumber);
