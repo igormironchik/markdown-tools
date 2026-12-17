@@ -53,7 +53,7 @@ void InlineCode::calcGeometry()
     QFontMetrics fm = fontMetrics();
 
     m_width = fm.horizontalAdvance(m_c->text());
-    m_height = fm.lineSpacing();
+    m_height = fm.lineSpacing() + s_margin;
 
     updateGeometry();
 }
@@ -98,7 +98,7 @@ void InlineCode::paintEvent(QPaintEvent *)
         p.setBrush(palette().color(isDark ? QPalette::Midlight : QPalette::Mid));
     }
 
-    p.drawRoundedRect(rect(), s_margin, s_margin);
+    p.drawRoundedRect(rect().adjusted(0, 0, 0, -s_margin), s_margin, s_margin);
 
     if (isLink() && settings().m_colors.m_enabled) {
         p.setPen(settings().m_colors.m_linkColor);
@@ -106,7 +106,7 @@ void InlineCode::paintEvent(QPaintEvent *)
         p.setPen(palette().color(QPalette::Text));
     }
 
-    p.drawText(rect(), Qt::AlignCenter, m_c->text());
+    p.drawText(rect(), Qt::AlignHCenter | Qt::AlignTop, m_c->text());
 }
 
 } /* namespace MdEditor */

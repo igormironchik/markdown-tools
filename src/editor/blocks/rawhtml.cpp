@@ -6,6 +6,7 @@
 // md-editor include.
 #include "rawhtml.h"
 #include "../settings.h"
+#include "const.h"
 
 // md4qt include.
 #include <md4qt/src/constants.h>
@@ -72,7 +73,7 @@ void InlineRawHtml::paintEvent(QPaintEvent *)
     }
 
     QTextOption option;
-    option.setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
+    option.setAlignment(Qt::AlignTop | Qt::AlignLeft);
     option.setWrapMode(m_alone ? QTextOption::NoWrap : QTextOption::WordWrap);
     static const int tabSpaces = 4;
     option.setTabStopDistance(tabSpaces * p.fontMetrics().horizontalAdvance(' '));
@@ -91,7 +92,7 @@ void InlineRawHtml::calcGeometry()
         m_width = std::max(m_width, fm.horizontalAdvance(l));
     }
 
-    m_height = lines.size() * lineHeight;
+    m_height = lines.size() * lineHeight + s_margin;
 
     updateGeometry();
 }

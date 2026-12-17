@@ -7,6 +7,7 @@
 #include "text.h"
 #include "../settings.h"
 #include "utils.h"
+#include "const.h"
 
 // md4qt include.
 #include <md4qt/src/constants.h>
@@ -53,7 +54,7 @@ void Text::calcGeometry()
     QFontMetrics fm = fontMetrics();
 
     m_width = fm.horizontalAdvance(m_word);
-    m_height = fm.lineSpacing();
+    m_height = fm.lineSpacing() + s_margin;
 
     updateGeometry();
 }
@@ -73,7 +74,7 @@ void Text::paintEvent(QPaintEvent *)
         }
     }
 
-    p.drawText(rect(), Qt::AlignCenter, m_word);
+    p.drawText(rect(), Qt::AlignHCenter | Qt::AlignTop, m_word);
 }
 
 void Text::updateFont(const QFont &font)
