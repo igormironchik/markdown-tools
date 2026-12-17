@@ -19,19 +19,19 @@ QFont applyStyles(const QFont &f,
 
     if (styles & MD::TextOption::BoldText) {
         tmp.setBold(true);
-    } else {
+    } else if (!tmp.bold()) {
         tmp.setBold(false);
     }
 
     if (styles & MD::TextOption::ItalicText) {
         tmp.setItalic(true);
-    } else {
+    } else if (!tmp.italic()) {
         tmp.setItalic(false);
     }
 
     if (styles & MD::TextOption::StrikethroughText) {
         tmp.setStrikeOut(true);
-    } else {
+    } else if (!tmp.strikeOut()) {
         tmp.setStrikeOut(false);
     }
 
