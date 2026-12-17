@@ -361,7 +361,7 @@ void BlocksCollector::onRawHtml(MD::RawHtml *h)
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
     if (m_inParagraph) {
-        parent->appendBlock(new InlineRawHtml(*m_settings, h, true, parent, m_currentLink));
+        parent->appendBlock(new InlineRawHtml(*m_settings, h, parent, m_currentLink));
     } else {
         parent->appendBlock(new RawHtml(*m_settings, h, parent));
 

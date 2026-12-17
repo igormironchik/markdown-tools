@@ -29,7 +29,6 @@ class InlineRawHtml : public InlineBlock
 public:
     InlineRawHtml(const Settings &s,
                   MD::RawHtml *h,
-                  bool alone,
                   QWidget *parent,
                   MD::Link *inLink);
     ~InlineRawHtml() override;
@@ -52,7 +51,7 @@ private:
     MD::RawHtml *m_h = nullptr;
     int m_width = -1;
     int m_height = -1;
-    bool m_alone = true;
+    QStringList m_lines;
 }; // class InlineRawHtml
 
 //

@@ -25,14 +25,13 @@ namespace MdEditor
 
 InlineRawHtml::InlineRawHtml(const Settings &s,
                              MD::RawHtml *h,
-                             bool alone,
                              QWidget *parent,
                              MD::Link *inLink)
     : InlineBlock(s,
                   inLink,
                   parent)
     , m_h(h)
-    , m_alone(alone)
+    , m_lines(m_h->text().split(MD::s_newLineChar, Qt::KeepEmptyParts))
 {
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 }
@@ -44,9 +43,9 @@ int InlineRawHtml::baseline() const
     return fontMetrics().ascent();
 }
 
-void InlineRawHtml::updateFont(const QFont &f)
+void InlineRawHtml::updateFont(const QFont &)
 {
-    setFont(f);
+    setFont(settings().m_font);
 
     calcGeometry();
 }
@@ -72,27 +71,26 @@ void InlineRawHtml::paintEvent(QPaintEvent *)
         p.setPen(palette().color(QPalette::Text));
     }
 
-    QTextOption option;
-    option.setAlignment(Qt::AlignTop | Qt::AlignLeft);
-    option.setWrapMode(m_alone ? QTextOption::NoWrap : QTextOption::WordWrap);
-    static const int tabSpaces = 4;
-    option.setTabStopDistance(tabSpaces * p.fontMetrics().horizontalAdvance(' '));
+    auto y = fontMetrics().ascent();
+    auto lh = fontMetrics().lineSpacing();
 
-    p.drawText(QRectF(rect()), m_h->text(), option);
+    for (auto i = 0; i < m_lines.size(); ++i) {
+        p.drawText(0, y, m_lines[i]);
+        y += lh;
+    }
 }
 
 void InlineRawHtml::calcGeometry()
 {
     const auto fm = fontMetrics();
-    const auto lines = m_h->text().split(MD::s_newLineChar, Qt::KeepEmptyParts);
     const auto lineHeight = fm.lineSpacing();
     m_width = -1;
 
-    for (const auto &l : lines) {
+    for (const auto &l : std::as_const(m_lines)) {
         m_width = std::max(m_width, fm.horizontalAdvance(l));
     }
 
-    m_height = lines.size() * lineHeight + s_margin;
+    m_height = m_lines.size() * lineHeight;
 
     updateGeometry();
 }
@@ -110,7 +108,6 @@ RawHtml::RawHtml(const Settings &s,
                        true)
     , m_widget(new InlineRawHtml(s,
                                  h,
-                                 false,
                                  this,
                                  nullptr))
 {

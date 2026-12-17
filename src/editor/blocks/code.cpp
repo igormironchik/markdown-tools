@@ -94,9 +94,10 @@ protected:
             p.drawRect(rect());
         }
 
+        const auto lh = fontMetrics().lineSpacing();
+
         if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled && settings().m_colors.m_enabled) {
             const auto theme = m_codeSyntax->theme();
-            const auto lh = fontMetrics().lineSpacing();
 
             qsizetype line = 0;
             qsizetype pos = 0;
@@ -154,11 +155,12 @@ protected:
                 p.setPen(m_codeSyntax->theme().textColor(KSyntaxHighlighting::Theme::TextStyle::Normal));
             }
 
-            QTextOption o;
-            o.setWrapMode(QTextOption::NoWrap);
-            o.setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+            auto y = fontMetrics().ascent();
 
-            p.drawText(rect(), m_c->text(), o);
+            for (auto i = 0; i < m_lines.size(); ++i) {
+                p.drawText(0, y, m_lines[i]);
+                y += lh;
+            }
         }
     }
 
