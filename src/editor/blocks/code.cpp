@@ -81,13 +81,13 @@ protected:
     {
         QPainter p(this);
 
-        if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled && settings().m_colors.m_enabled) {
-            if (settings().m_colors.m_drawCodeBackground) {
-                p.setPen(Qt::NoPen);
-                p.setBrush(m_codeSyntax->theme().editorColor(KSyntaxHighlighting::Theme::CodeFolding));
-                p.drawRect(rect());
-            }
+        if (settings().m_colors.m_drawCodeBackground && settings().m_colors.m_enabled) {
+            p.setPen(Qt::NoPen);
+            p.setBrush(m_codeSyntax->theme().editorColor(KSyntaxHighlighting::Theme::CodeFolding));
+            p.drawRect(rect());
+        }
 
+        if (!m_c->syntax().isEmpty() && settings().m_colors.m_codeThemeEnabled && settings().m_colors.m_enabled) {
             const auto theme = m_codeSyntax->theme();
             const auto lh = fontMetrics().lineSpacing();
 
@@ -143,6 +143,10 @@ protected:
                 y += lh;
             }
         } else {
+            if (settings().m_colors.m_codeThemeEnabled && settings().m_colors.m_enabled) {
+                p.setPen(m_codeSyntax->theme().textColor(KSyntaxHighlighting::Theme::TextStyle::Normal));
+            }
+
             QTextOption o;
             o.setWrapMode(QTextOption::NoWrap);
             o.setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
