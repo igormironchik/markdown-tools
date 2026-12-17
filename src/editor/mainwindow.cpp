@@ -243,7 +243,6 @@ void MainWindow::openFile(const QString &path)
         m_d->m_editor->setText(f->readAll());
         m_d->m_editor->enableAutoSave(true);
         f->close();
-        updateWindowTitle();
         m_d->m_editor->setFocus();
         m_d->m_editor->document()->clearUndoRedoStacks();
         m_d->m_editor->document()->setModified(autosavedLoaded);
@@ -268,6 +267,8 @@ void MainWindow::openFile(const QString &path)
         m_d->m_busy->setRunning(false);
         m_d->m_stack->setCurrentIndex(1);
     }
+
+    updateWindowTitle();
 
     m_d->initMarkdownMenu();
 
@@ -2175,7 +2176,9 @@ void MainWindow::onOpenFileInEditor(const QString &anchor,
 void MainWindow::updateWindowTitle()
 {
     setWindowTitle(tr("%1[*] - Markdown Editor%2")
-                       .arg(m_d->m_isDefaultFile ? s_defaultFileName : QFileInfo(m_d->m_editor->docName()).fileName(),
+                       .arg(m_d->m_isDefaultFile ? s_defaultFileName
+                                                 : (isTextEditingMode() ? QFileInfo(m_d->m_editor->docName()).fileName()
+                                                                        : QFileInfo(m_d->m_pane->docName()).fileName()),
                             m_d->m_previewMode ? tr(" [Preview Mode]") : QString()));
 }
 

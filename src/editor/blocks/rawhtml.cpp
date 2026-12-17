@@ -31,7 +31,8 @@ InlineRawHtml::InlineRawHtml(const Settings &s,
                   inLink,
                   parent)
     , m_h(h)
-    , m_lines(m_h->text().split(MD::s_newLineChar, Qt::KeepEmptyParts))
+    , m_lines(m_h->text().split(MD::s_newLineChar,
+                                Qt::KeepEmptyParts))
 {
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
 }

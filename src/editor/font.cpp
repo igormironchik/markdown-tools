@@ -43,7 +43,8 @@ QFont FontPage::blockFont() const
     return f;
 }
 
-void FontPage::initWithFonts(const QFont &editorFont, const QFont &blockFont)
+void FontPage::initWithFonts(const QFont &editorFont,
+                             const QFont &blockFont)
 {
     m_ui.fontComboBox->setCurrentFont(editorFont);
     m_ui.fontSize->setValue(editorFont.pointSize());

@@ -6,8 +6,8 @@
 // md-editor include.
 #include "text.h"
 #include "../settings.h"
-#include "utils.h"
 #include "const.h"
+#include "utils.h"
 
 // md4qt include.
 #include <md4qt/src/constants.h>

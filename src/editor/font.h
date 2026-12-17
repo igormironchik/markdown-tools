@@ -34,7 +34,8 @@ public:
     //! \return Current block font.
     QFont blockFont() const;
     //! Init UI with fonts.
-    void initWithFonts(const QFont &editorFont, const QFont &blockFont);
+    void initWithFonts(const QFont &editorFont,
+                       const QFont &blockFont);
 
 private:
     Q_DISABLE_COPY(FontPage)

@@ -4,8 +4,8 @@
 */
 
 // md-editor include.
-#include "const.h"
 #include "listitem.h"
+#include "const.h"
 #include "utils.h"
 
 // Qt include.
