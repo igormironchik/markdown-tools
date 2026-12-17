@@ -29,13 +29,12 @@ public:
 
     //! \return UI component.
     Ui::FontPage &ui();
-    //! \return Current font.
-    QFont currentFont() const;
-    //! Init UI with font.
-    void initWithFont(const QFont &f);
-
-private Q_SLOTS:
-    void onShowOnlyMonospaced(Qt::CheckState state);
+    //! \return Current editor font.
+    QFont editorFont() const;
+    //! \return Current block font.
+    QFont blockFont() const;
+    //! Init UI with fonts.
+    void initWithFonts(const QFont &editorFont, const QFont &blockFont);
 
 private:
     Q_DISABLE_COPY(FontPage)

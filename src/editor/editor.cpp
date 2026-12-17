@@ -960,6 +960,11 @@ void Editor::applyFont(const QFont &f)
     m_d->m_syntax.setFont(f);
 }
 
+void Editor::setBlockFont(const QFont &f)
+{
+    m_d->m_settings.m_blockFont = f;
+}
+
 void Editor::setDocName(const QString &name)
 {
     m_d->m_docName = name;

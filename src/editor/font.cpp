@@ -20,8 +20,6 @@ FontPage::FontPage(QWidget *parent)
     : QWidget(parent)
 {
     m_ui.setupUi(this);
-
-    QObject::connect(m_ui.monospacedCheckBox, &QCheckBox::checkStateChanged, this, &FontPage::onShowOnlyMonospaced);
 }
 
 Ui::FontPage &FontPage::ui()
@@ -29,7 +27,7 @@ Ui::FontPage &FontPage::ui()
     return m_ui;
 }
 
-QFont FontPage::currentFont() const
+QFont FontPage::editorFont() const
 {
     QFont f = m_ui.fontComboBox->currentFont();
     f.setPointSize(m_ui.fontSize->value());
@@ -37,19 +35,20 @@ QFont FontPage::currentFont() const
     return f;
 }
 
-void FontPage::initWithFont(const QFont &f)
+QFont FontPage::blockFont() const
 {
-    m_ui.fontComboBox->setCurrentFont(f);
-    m_ui.fontSize->setValue(f.pointSize());
+    QFont f = m_ui.viewFontComboBox->currentFont();
+    f.setPointSize(m_ui.viewFontSize->value());
+
+    return f;
 }
 
-void FontPage::onShowOnlyMonospaced(Qt::CheckState state)
+void FontPage::initWithFonts(const QFont &editorFont, const QFont &blockFont)
 {
-    if (state == Qt::Checked) {
-        m_ui.fontComboBox->setFontFilters(QFontComboBox::MonospacedFonts);
-    } else {
-        m_ui.fontComboBox->setFontFilters(QFontComboBox::AllFonts);
-    }
+    m_ui.fontComboBox->setCurrentFont(editorFont);
+    m_ui.fontSize->setValue(editorFont.pointSize());
+    m_ui.viewFontComboBox->setCurrentFont(blockFont);
+    m_ui.viewFontSize->setValue(blockFont.pointSize());
 }
 
 } /* namespace MdEditor */

@@ -164,6 +164,8 @@ void BlocksCollection::init()
     for (auto i = 0; i < m_children.size(); ++i) {
         m_children[i]->init();
     }
+
+    BlockBase::init();
 }
 
 int BlocksCollection::firstBaseline() const

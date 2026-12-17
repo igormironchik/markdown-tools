@@ -27,12 +27,15 @@ class FontDlg : public MdUtils::DlgWheelFilter
     Q_OBJECT
 
 public:
-    FontDlg(const QFont &f,
+    FontDlg(const QFont &editorFont,
+            const QFont &blockFont,
             QWidget *parent);
     ~FontDlg() override = default;
 
-    //! \return Current font.
-    QFont currentFont() const;
+    //! \return Current editor font.
+    QFont editorFont() const;
+    //! \return Current block font.
+    QFont blockFont() const;
 
 private:
     Q_DISABLE_COPY(FontDlg)

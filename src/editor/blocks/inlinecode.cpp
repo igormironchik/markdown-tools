@@ -58,9 +58,9 @@ void InlineCode::calcGeometry()
     updateGeometry();
 }
 
-void InlineCode::updateFont(const QFont &font)
+void InlineCode::updateFont(const QFont &)
 {
-    setFont(applyStyles(font, m_c->opts()));
+    setFont(applyStyles(settings().m_font, m_c->opts()));
 
     calcGeometry();
 }

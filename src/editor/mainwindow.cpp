@@ -1192,10 +1192,11 @@ void MainWindow::onMisspelledFount(bool found)
 
 void MainWindow::onChooseFont()
 {
-    FontDlg dlg(m_d->m_editor->font(), this);
+    FontDlg dlg(m_d->m_editor->font(), m_d->m_pane->font(), this);
 
     if (dlg.exec() == QDialog::Accepted) {
-        m_d->m_editor->applyFont(dlg.currentFont());
+        m_d->m_editor->applyFont(dlg.editorFont());
+        m_d->m_editor->setBlockFont(dlg.blockFont());
         m_d->m_pane->init();
 
         m_d->m_editor->doUpdate();
@@ -1205,7 +1206,8 @@ void MainWindow::onChooseFont()
 }
 
 static const QString s_ui = QStringLiteral("ui");
-static const QString s_font = QStringLiteral("font");
+static const QString s_font = QStringLiteral("editorFont");
+static const QString s_blockFont = QStringLiteral("blockFont");
 static const QString s_family = QStringLiteral("family");
 static const QString s_size = QStringLiteral("size");
 static const QString s_linkColor = QStringLiteral("linkColor");
@@ -1262,18 +1264,27 @@ static const QString s_viewMode = QStringLiteral("viewMode");
 
 void MainWindow::saveCfg() const
 {
-    const auto f = m_d->m_editor->font();
-
     QSettings s(QStringLiteral("Igor Mironchik"), QStringLiteral("Markdown Editor"));
 
     s.beginGroup(s_ui);
 
     s.setValue(s_viewMode, isTextEditingMode() ? s_editingMode : s_blocksMode);
 
-    s.beginGroup(s_font);
-    s.setValue(s_family, f.family());
-    s.setValue(s_size, f.pointSize());
-    s.endGroup();
+    {
+        s.beginGroup(s_font);
+        const auto f = m_d->m_editor->font();
+        s.setValue(s_family, f.family());
+        s.setValue(s_size, f.pointSize());
+        s.endGroup();
+    }
+
+    {
+        s.beginGroup(s_blockFont);
+        const auto f = m_d->m_pane->font();
+        s.setValue(s_family, f.family());
+        s.setValue(s_size, f.pointSize());
+        s.endGroup();
+    }
 
     s.setValue(s_horizontalOrient, m_d->m_horizontalOrient);
     s.setValue(s_linkColor, m_d->m_editor->settings().m_colors.m_linkColor);
@@ -1385,6 +1396,22 @@ void MainWindow::readCfg()
             const QFont f(fontName, fs);
 
             m_d->m_editor->applyFont(f);
+        }
+    }
+
+    s.endGroup();
+
+    s.beginGroup(s_blockFont);
+
+    {
+        const auto fontName = s.value(s_family).toString();
+
+        if (!fontName.isEmpty()) {
+            auto fs = s.value(s_size).toInt();
+
+            const QFont f(fontName, fs);
+
+            m_d->m_editor->setBlockFont(f);
         }
     }
 
@@ -2506,6 +2533,7 @@ void MainWindow::onSettings()
 
             m_d->m_editor->applyColors(settings.m_colors);
             m_d->m_editor->applyFont(settings.m_font);
+            m_d->m_editor->setBlockFont(settings.m_blockFont);
             m_d->m_editor->applyMargins(settings.m_margins);
 
             if (m_d->m_editor->settings().m_enableSpelling != settings.m_enableSpelling || spellingSettingsChanged) {

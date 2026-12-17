@@ -48,6 +48,8 @@ struct Settings {
     Colors m_colors;
     //! Editor's font.
     QFont m_font;
+    //! Block's font.
+    QFont m_blockFont;
     //! Grayed area in editor settings.
     Margins m_margins;
     //! Is pelling enabled?

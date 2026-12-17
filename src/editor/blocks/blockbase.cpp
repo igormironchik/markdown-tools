@@ -31,7 +31,7 @@ BlockBase::~BlockBase() = default;
 
 void BlockBase::init()
 {
-    updateFont(settings().m_font);
+    updateFont(settings().m_blockFont);
 }
 
 bool BlockBase::hasHeightForWidth() const

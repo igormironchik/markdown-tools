@@ -17,7 +17,8 @@ namespace MdEditor
 // FontDlg
 //
 
-FontDlg::FontDlg(const QFont &f,
+FontDlg::FontDlg(const QFont &editorFont,
+                 const QFont &blockFont,
                  QWidget *parent)
     : MdUtils::DlgWheelFilter(parent)
 {
@@ -25,7 +26,7 @@ FontDlg::FontDlg(const QFont &f,
 
     m_page = new FontPage(this);
     addPage(m_page, {});
-    m_page->initWithFont(f);
+    m_page->initWithFonts(editorFont, blockFont);
 
     setFaceType(KPageDialog::Plain);
 
@@ -50,9 +51,14 @@ FontDlg::FontDlg(const QFont &f,
     adjustSize();
 }
 
-QFont FontDlg::currentFont() const
+QFont FontDlg::editorFont() const
 {
-    return m_page->currentFont();
+    return m_page->editorFont();
+}
+
+QFont FontDlg::blockFont() const
+{
+    return m_page->blockFont();
 }
 
 } /* namespace MdEditor */

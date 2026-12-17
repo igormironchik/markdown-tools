@@ -76,6 +76,13 @@ public:
         return fontMetrics().lineSpacing() * m_lines.size();
     }
 
+    void updateFont(const QFont &) override
+    {
+        setFont(settings().m_font);
+
+        updateGeometry();
+    }
+
 protected:
     void paintEvent(QPaintEvent *) override
     {

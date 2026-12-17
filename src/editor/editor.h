@@ -138,6 +138,8 @@ public:
     QSharedPointer<MD::Document> currentDoc() const;
     //! Apply font for editor.
     void applyFont(const QFont &f);
+    //! Set block font.
+    void setBlockFont(const QFont &f);
     //! \return Syntax highlighter.
     SyntaxVisitor &syntaxHighlighter() const;
     //! Set "find" widget for editor.

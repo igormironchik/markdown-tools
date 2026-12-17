@@ -28,6 +28,7 @@ bool operator!=(const Settings &s1,
 {
     return (s1.m_colors != s2.m_colors
             || s1.m_font != s2.m_font
+            || s1.m_blockFont != s2.m_blockFont
             || s1.m_margins != s2.m_margins
             || s1.m_enableSpelling != s2.m_enableSpelling
             || s1.m_pluginsCfg != s2.m_pluginsCfg
@@ -59,7 +60,7 @@ SettingsDlg::SettingsDlg(const Settings &s,
     m_colorsPage->initCodeThemes(syntax);
     m_colorsPage->colors() = s.m_colors;
     m_colorsPage->applyColors();
-    m_fontPage->initWithFont(s.m_font);
+    m_fontPage->initWithFonts(s.m_font, s.m_blockFont);
 
     m_editorPage->ui().m_rightMarginValue->setValue(s.m_margins.m_length);
     m_editorPage->ui().m_rightMarginValue->setEnabled(s.m_margins.m_enable);
@@ -110,7 +111,8 @@ Settings SettingsDlg::settings() const
     Settings s;
 
     s.m_colors = m_colorsPage->colors();
-    s.m_font = m_fontPage->currentFont();
+    s.m_font = m_fontPage->editorFont();
+    s.m_blockFont = m_fontPage->blockFont();
     s.m_margins.m_enable = m_editorPage->ui().m_rightMargin->isChecked();
     s.m_margins.m_length = m_editorPage->ui().m_rightMarginValue->value();
     s.m_enableSpelling = m_editorPage->ui().m_spellingGroup->isChecked();
