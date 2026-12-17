@@ -7,7 +7,7 @@
 #include "list.h"
 #include "../settings.h"
 #include "listitem.h"
-#include "const.h"
+#include "utils.h"
 
 // md4qt include.
 #include <md4qt/src/constants.h>
@@ -51,7 +51,7 @@ List::List(const Settings &s,
         calcMarkerWidth(m_maxNumber);
     }
 
-    childrenLayout()->setSpacing(s_spacingBetweenBlocks);
+    childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
 }
 
 List::~List() = default;
@@ -66,7 +66,7 @@ void List::init()
 {
     BlocksCollection::init();
 
-    auto f = settings().m_font;
+    auto f = settings().m_blockFont;
     f.setBold(true);
 
     if (m_maxNumber != -1) {
@@ -78,6 +78,13 @@ void List::init()
             li->setMarkerFont(f);
         }
     }
+}
+
+void List::updateFont(const QFont &f)
+{
+    BlocksCollection::updateFont(f);
+
+    childrenLayout()->setSpacing(spacingBetweenBlocks(f));
 }
 
 void List::appendBlock(BlockBase *child)

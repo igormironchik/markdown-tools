@@ -5,9 +5,13 @@
 
 // md-editor include.
 #include "utils.h"
+#include "const.h"
 
 // md4qt include.
 #include <md4qt/src/doc.h>
+
+// Qt include.
+#include <QFontMetrics>
 
 namespace MdEditor
 {
@@ -48,6 +52,11 @@ QFont applyStyles(const QFont &f,
     }
 
     return tmp;
+}
+
+int spacingBetweenBlocks(const QFont &f)
+{
+    return qRound(QFontMetrics(f).lineSpacing() * s_spacingBetweenBlocks);
 }
 
 } /* namespace MdEditor */

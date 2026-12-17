@@ -15,4 +15,7 @@ namespace MdEditor
 QFont applyStyles(const QFont &f,
                   int styles);
 
+//! \return Spacing between blocks.
+int spacingBetweenBlocks(const QFont &f);
+
 } /* namespace MdEditor */

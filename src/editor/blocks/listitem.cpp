@@ -4,8 +4,9 @@
 */
 
 // md-editor include.
-#include "listitem.h"
 #include "const.h"
+#include "listitem.h"
+#include "utils.h"
 
 // Qt include.
 #include <QHBoxLayout>
@@ -111,7 +112,7 @@ ListItem::ListItem(const Settings &s,
 
     setChildrenLayout(l, c);
 
-    c->setSpacing(s_spacingBetweenBlocks);
+    c->setSpacing(spacingBetweenBlocks(font()));
 
     connect(this, &ListItem::firstBaselineChanged, this, &ListItem::onFirstBaselineChanged);
 }
@@ -125,6 +126,13 @@ QSize ListItem::minimumSizeHint() const
     const auto c = BlocksCollection::minimumSizeHint();
 
     return QSize(std::max(fm.averageCharWidth(), c.width()), std::max(fm.lineSpacing(), c.height()));
+}
+
+void ListItem::updateFont(const QFont &f)
+{
+    BlocksCollection::updateFont(f);
+
+    childrenLayout()->setSpacing(spacingBetweenBlocks(f));
 }
 
 void ListItem::onFirstBaselineChanged()

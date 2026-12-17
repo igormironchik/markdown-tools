@@ -49,7 +49,7 @@ void Footnote::init()
 {
     BlocksCollection::init();
 
-    auto f = settings().m_font;
+    auto f = settings().m_blockFont;
     f.setBold(true);
     setFont(f);
 

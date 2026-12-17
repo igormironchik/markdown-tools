@@ -5,10 +5,13 @@
 
 #pragma once
 
+// Qt include.
+#include <QtTypes>
+
 namespace MdEditor
 {
 
 static const int s_margin = 3;
-static const int s_spacingBetweenBlocks = 10;
+static const qreal s_spacingBetweenBlocks = 0.5;
 
 } /* namespace MdEditor */

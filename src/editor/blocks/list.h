@@ -37,6 +37,7 @@ public:
     void appendBlock(BlockBase *child) override;
 
     void init() override;
+    void updateFont(const QFont &f) override;
 
 private:
     void calcMarkerWidth(int number);

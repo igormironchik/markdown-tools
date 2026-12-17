@@ -36,6 +36,7 @@ public:
     QString markdownContent() const;
 
     void init() override;
+    void updateFont(const QFont &f) override;
 
 public Q_SLOTS:
     //! Load the document.

@@ -6,6 +6,7 @@
 // md-editor include.
 #include "blockquote.h"
 #include "const.h"
+#include "utils.h"
 
 // Qt include.
 #include <QFontMetrics>
@@ -68,12 +69,19 @@ Blockquote::Blockquote(const Settings &s,
     l->addWidget(m);
     auto v = new QVBoxLayout;
     v->setContentsMargins(0, 0, 0, 0);
-    v->setSpacing(s_spacingBetweenBlocks);
+    v->setSpacing(spacingBetweenBlocks(font()));
     l->addLayout(v);
 
     setChildrenLayout(l, v);
 }
 
 Blockquote::~Blockquote() = default;
+
+void Blockquote::updateFont(const QFont &f)
+{
+    BlocksCollection::updateFont(f);
+
+    childrenLayout()->setSpacing(spacingBetweenBlocks(f));
+}
 
 } /* namespace MdEditor */

@@ -42,6 +42,8 @@ public:
 
     QSize minimumSizeHint() const override;
 
+    void updateFont(const QFont &f) override;
+
 private Q_SLOTS:
     void onFirstBaselineChanged();
 

@@ -8,6 +8,7 @@
 #include "blockbase.h"
 #include "blockscollector.h"
 #include "const.h"
+#include "utils.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/utils.h>
@@ -33,7 +34,7 @@ BlocksPane::BlocksPane(const Settings &s,
                        new QVBoxLayout,
                        false)
 {
-    childrenLayout()->setSpacing(s_spacingBetweenBlocks);
+    childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
 }
 
 BlocksPane::~BlocksPane() = default;
@@ -53,6 +54,13 @@ void BlocksPane::init()
     setPlugins(m_parser, settings().m_pluginsCfg, true);
 
     BlocksCollection::init();
+}
+
+void BlocksPane::updateFont(const QFont &f)
+{
+    BlocksCollection::updateFont(f);
+
+    childrenLayout()->setSpacing(spacingBetweenBlocks(f));
 }
 
 void BlocksPane::load(const QString &fileName,

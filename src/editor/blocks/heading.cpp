@@ -35,7 +35,7 @@ void Heading::init()
 {
     BlocksCollection::init();
 
-    updateFont(settings().m_font);
+    updateFont(settings().m_blockFont);
 }
 
 void Heading::updateFont(const QFont &f)
@@ -45,7 +45,7 @@ void Heading::updateFont(const QFont &f)
 
     int size = f.pointSize() > 0 ? f.pointSize() : f.pixelSize();
 
-    size += (qreal)(7 - m_h->level()) * ((qreal)(size) * 0.1);
+    size += (qreal)(7 - m_h->level()) * ((qreal)(size) * 0.15);
 
     if (f.pointSize() > 0) {
         tmp.setPointSize(size);

@@ -33,6 +33,8 @@ public:
                QWidget *parent);
     ~Blockquote() override;
 
+    void updateFont(const QFont &f) override;
+
 private:
     Q_DISABLE_COPY(Blockquote)
 
