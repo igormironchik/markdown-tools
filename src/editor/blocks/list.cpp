@@ -7,6 +7,7 @@
 #include "list.h"
 #include "../settings.h"
 #include "listitem.h"
+#include "const.h"
 
 // md4qt include.
 #include <md4qt/src/constants.h>
@@ -49,6 +50,8 @@ List::List(const Settings &s,
 
         calcMarkerWidth(m_maxNumber);
     }
+
+    childrenLayout()->setSpacing(s_spacingBetweenBlocks);
 }
 
 List::~List() = default;

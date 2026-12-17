@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "listitem.h"
+#include "const.h"
 
 // Qt include.
 #include <QHBoxLayout>
@@ -98,7 +99,7 @@ ListItem::ListItem(const Settings &s,
     , m_marker(new Marker(this))
 {
     auto l = new QHBoxLayout;
-    l->setSpacing(3);
+    l->setSpacing(s_margin);
     auto v = new QVBoxLayout;
     v->setContentsMargins(0, 0, 0, 0);
     v->setSpacing(0);
@@ -109,6 +110,8 @@ ListItem::ListItem(const Settings &s,
     l->addLayout(c);
 
     setChildrenLayout(l, c);
+
+    c->setSpacing(s_spacingBetweenBlocks);
 
     connect(this, &ListItem::firstBaselineChanged, this, &ListItem::onFirstBaselineChanged);
 }
