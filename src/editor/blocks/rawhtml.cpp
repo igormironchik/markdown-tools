@@ -65,6 +65,11 @@ void InlineRawHtml::updateFont(const QFont &f)
     calcGeometry();
 }
 
+int InlineRawHtml::heightForWidth(int) const
+{
+    return m_height;
+}
+
 QSize InlineRawHtml::sizeHint() const
 {
     return minimumSizeHint();
@@ -129,8 +134,6 @@ RawHtml::RawHtml(const Settings &s,
                                  nullptr,
                                  thread))
 {
-    m_widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
-
     appendBlock(m_widget);
 }
 

@@ -43,21 +43,22 @@ bool BlockBase::hasHeightForWidth() const
 
 int BlockBase::heightForWidth(int w) const
 {
-    return layout() ? layout()->heightForWidth(w) : QWidget::heightForWidth(w);
-}
-
-QSize BlockBase::minimumSizeHint() const
-{
     if (layout()) {
-        const int w = width() > 0 ? width() : layout()->sizeHint().width();
-        return QSize(w, heightForWidth(w));
+        return layout()->hasHeightForWidth() ? layout()->heightForWidth(w) : layout()->sizeHint().height();
     }
-    return QWidget::minimumSizeHint();
+    return QWidget::heightForWidth(w);
 }
 
 QSize BlockBase::sizeHint() const
 {
-    return minimumSizeHint();
+    if (layout()) {
+        if (layout()->hasHeightForWidth()) {
+            const int w = width() > 0 ? width() : layout()->sizeHint().width();
+            return QSize(w, heightForWidth(w));
+        }
+        return layout()->sizeHint();
+    }
+    return QWidget::sizeHint();
 }
 
 void BlockBase::updateFont(const QFont &font)

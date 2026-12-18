@@ -101,6 +101,8 @@ int Image::heightForWidth(int w) const
 void Image::loadingFinished()
 {
     m_data = m_watcher->result();
+
+    applyImage();
 }
 
 QByteArray Image::missingImage(bool *isSvg) const
@@ -235,11 +237,9 @@ QByteArray Image::loadImage(MD::Image *item,
         auto load = new LoadImageFromNetwork(QUrl(item->url()), std::move(promise));
         load->moveToThread(workingThread());
         Q_EMIT load->start();
-
-        return {};
-    } else {
-        return missingImage(isSvg);
     }
+
+    return missingImage(isSvg);
 }
 
 } /* namespace MdEditor */
