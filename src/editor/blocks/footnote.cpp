@@ -21,10 +21,12 @@ Footnote::Footnote(const Settings &s,
                    int number,
                    int maxNumber,
                    MD::Footnote *f,
-                   QWidget *parent)
+                   QWidget *parent,
+                   QThread *thread)
     : ListItem(s,
                nullptr,
                parent,
+               thread,
                false)
     , m_f(f)
     , m_number(number)

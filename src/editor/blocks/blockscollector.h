@@ -11,6 +11,10 @@
 // Qt include.
 #include <QStack>
 
+QT_BEGIN_NAMESPACE
+class QThread;
+QT_END_NAMESPACE
+
 namespace MdEditor
 {
 
@@ -35,14 +39,16 @@ public:
                        BlockBase *> &hash,
                  const Settings &settings,
                  QSharedPointer<MD::Document> doc,
-                 BlocksPane *pane);
+                 BlocksPane *pane,
+                 QThread *workingThread);
 
     //! Collect blocks.
     void collect(QHash<MD::Item *,
                        BlockBase *> &hash,
                  const Settings &settings,
                  MD::Block *block,
-                 BlocksCollection *collection);
+                 BlocksCollection *collection,
+                 QThread *workingThread);
 
 protected:
     void onAddLineEnding() override;
@@ -76,6 +82,7 @@ private:
 
     BlocksPane *m_pane;
     const Settings *m_settings = nullptr;
+    QThread *m_workingThread = nullptr;
     QStack<BlocksCollection *> m_stack;
     QVector<MD::Footnote *> m_fns;
     qsizetype m_lastLine = -1;

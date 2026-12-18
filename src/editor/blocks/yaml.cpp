@@ -15,9 +15,11 @@ namespace MdEditor
 
 Yaml::Yaml(const Settings &s,
            MD::YAMLHeader *y,
-           QWidget *parent)
+           QWidget *parent,
+           QThread *thread)
     : BlockBase(s,
-                parent)
+                parent,
+                thread)
     , m_y(y)
 {
 }

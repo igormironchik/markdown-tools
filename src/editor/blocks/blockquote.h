@@ -30,7 +30,8 @@ class Blockquote : public BlocksCollection
 public:
     Blockquote(const Settings &s,
                MD::Blockquote *b,
-               QWidget *parent);
+               QWidget *parent,
+               QThread *thread);
     ~Blockquote() override;
 
     void updateFont(const QFont &f) override;

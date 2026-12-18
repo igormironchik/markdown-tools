@@ -31,7 +31,8 @@ public:
     InlineCode(const Settings &s,
                MD::Code *c,
                QWidget *parent,
-               MD::Link *inLink);
+               MD::Link *inLink,
+               QThread *thread);
     ~InlineCode() override;
 
     QSize sizeHint() const override;

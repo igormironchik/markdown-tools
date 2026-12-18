@@ -32,7 +32,8 @@ class Paragraph : public BlocksCollection
 public:
     Paragraph(const Settings &s,
               MD::Paragraph *p,
-              QWidget *parent);
+              QWidget *parent,
+              QThread *thread);
     ~Paragraph() override;
 
     int firstBaseline() const override;

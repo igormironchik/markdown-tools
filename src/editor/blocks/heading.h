@@ -30,7 +30,8 @@ class Heading : public BlocksCollection
 public:
     Heading(const Settings &s,
             MD::Heading *h,
-            QWidget *parent);
+            QWidget *parent,
+            QThread *thread);
     ~Heading() override;
 
     void init() override;

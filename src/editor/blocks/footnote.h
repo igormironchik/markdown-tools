@@ -32,7 +32,8 @@ public:
              int number,
              int maxNumber,
              MD::Footnote *f,
-             QWidget *parent);
+             QWidget *parent,
+             QThread *thread);
     ~Footnote() override;
 
     void init() override;

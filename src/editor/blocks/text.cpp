@@ -28,10 +28,12 @@ Text::Text(const Settings &s,
            const QString &word,
            MD::Text *t,
            QWidget *parent,
-           MD::Link *inLink)
+           MD::Link *inLink,
+           QThread *thread)
     : InlineBlock(s,
                   inLink,
-                  parent)
+                  parent,
+                  thread)
     , m_t(t)
     , m_word(word)
 {

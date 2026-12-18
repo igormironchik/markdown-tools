@@ -25,10 +25,12 @@ FootnoteRef::FootnoteRef(const Settings &s,
                          QSharedPointer<MD::Document> doc,
                          MD::FootnoteRef *t,
                          QWidget *parent,
-                         MD::Link *inLink)
+                         MD::Link *inLink,
+                         QThread *thread)
     : InlineBlock(s,
                   inLink,
-                  parent)
+                  parent,
+                  thread)
     , m_t(t)
     , m_hash(hash)
     , m_doc(doc)

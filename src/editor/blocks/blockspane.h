@@ -11,6 +11,7 @@
 
 QT_BEGIN_NAMESPACE
 class QStackedWidget;
+class QThread;
 QT_END_NAMESPACE
 
 namespace MdEditor
@@ -51,6 +52,7 @@ private:
 
     QString m_docName;
     QStackedWidget *m_stack = nullptr;
+    QThread *m_workingThread = nullptr;
     QSharedPointer<MD::Document> m_doc;
     QHash<MD::Item *, BlockBase *> m_hash;
     MD::Parser m_parser;

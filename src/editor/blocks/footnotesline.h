@@ -23,6 +23,7 @@ class FootnotesLine : public BlocksCollection
 public:
     FootnotesLine(const Settings &s,
                   QWidget *parent,
+                  QThread *thread,
                   bool useHandle = false);
     ~FootnotesLine() override;
 

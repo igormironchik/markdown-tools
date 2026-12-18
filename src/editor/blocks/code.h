@@ -33,7 +33,8 @@ class Code : public BlocksCollection
 public:
     Code(const Settings &s,
          MD::Code *c,
-         QWidget *parent);
+         QWidget *parent,
+         QThread *thread);
     ~Code() override;
 
 private:

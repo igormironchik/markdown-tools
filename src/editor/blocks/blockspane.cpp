@@ -19,6 +19,7 @@
 #include <QSpacerItem>
 #include <QStackedWidget>
 #include <QVBoxLayout>
+#include <QThread>
 
 namespace MdEditor
 {
@@ -32,12 +33,20 @@ BlocksPane::BlocksPane(const Settings &s,
     : BlocksCollection(s,
                        parent,
                        new QVBoxLayout,
-                       false)
+                       false,
+                       nullptr)
+    , m_workingThread(new QThread(this))
 {
     childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
+
+    m_workingThread->start();
 }
 
-BlocksPane::~BlocksPane() = default;
+BlocksPane::~BlocksPane()
+{
+    m_workingThread->quit();
+    m_workingThread->wait();
+}
 
 const QString &BlocksPane::docName() const
 {
@@ -83,7 +92,7 @@ void BlocksPane::load(const QString &fileName,
     m_doc = m_parser.parse(stream, wd, fileName);
 
     BlocksCollector c;
-    c.collect(m_hash, settings(), m_doc, this);
+    c.collect(m_hash, settings(), m_doc, this, m_workingThread);
 
     init();
 

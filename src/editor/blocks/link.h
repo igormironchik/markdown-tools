@@ -30,7 +30,8 @@ class InlineBlock : public BlockBase
 public:
     InlineBlock(const Settings &s,
                 MD::Link *l,
-                QWidget *parent);
+                QWidget *parent,
+                QThread *thread);
     ~InlineBlock() override;
 
     //! \return Whether this is a link?

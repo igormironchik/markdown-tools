@@ -30,7 +30,8 @@ class List : public BlocksCollection
 public:
     List(const Settings &s,
          MD::List *l,
-         QWidget *parent);
+         QWidget *parent,
+         QThread *thread);
     ~List() override;
 
     //! Append child block.

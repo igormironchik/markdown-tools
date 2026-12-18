@@ -31,7 +31,8 @@ public:
     Math(const Settings &s,
          MD::Math *m,
          QWidget *parent,
-         MD::Link *inLink);
+         MD::Link *inLink,
+         QThread *thread);
     ~Math() override;
 
 private:

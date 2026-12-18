@@ -26,11 +26,13 @@ TableCell::TableCell(const Settings &s,
                      MD::TableCell *tc,
                      int row,
                      int column,
-                     QWidget *parent)
+                     QWidget *parent,
+                     QThread *thread)
     : BlocksCollection(s,
                        parent,
                        nullptr,
-                       false)
+                       false,
+                       thread)
     , m_tc(tc)
     , m_row(row)
     , m_column(column)

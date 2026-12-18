@@ -29,7 +29,8 @@ class Yaml : public BlockBase
 public:
     Yaml(const Settings &s,
          MD::YAMLHeader *y,
-         QWidget *parent);
+         QWidget *parent,
+         QThread *thread);
     ~Yaml() override;
 
 private:

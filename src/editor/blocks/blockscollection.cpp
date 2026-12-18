@@ -109,9 +109,11 @@ private:
 BlocksCollection::BlocksCollection(const Settings &s,
                                    QWidget *parent,
                                    QLayout *l,
-                                   bool useHandle)
+                                   bool useHandle,
+                                   QThread *thread)
     : BlockBase(s,
-                parent)
+                parent,
+                thread)
     , m_childrenLayout(l)
     , m_layout(useHandle ? new QHBoxLayout(this) : nullptr)
     , m_handle(useHandle ? new Handle(this) : nullptr)

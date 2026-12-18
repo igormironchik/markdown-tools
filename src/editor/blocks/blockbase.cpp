@@ -18,9 +18,11 @@ namespace MdEditor
 //
 
 BlockBase::BlockBase(const Settings &s,
-                     QWidget *parent)
+                     QWidget *parent,
+                     QThread *thread)
     : QWidget(parent)
     , m_settings(s)
+    , m_workingThread(thread)
 {
     QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Fixed);
     sp.setHeightForWidth(true);
@@ -68,6 +70,11 @@ int BlockBase::firstBaseline() const
 const Settings &BlockBase::settings() const
 {
     return m_settings;
+}
+
+QThread *BlockBase::workingThread() const
+{
+    return m_workingThread;
 }
 
 } /* namespace MdEditor */

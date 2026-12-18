@@ -32,7 +32,8 @@ public:
          const QString &word,
          MD::Text *t,
          QWidget *parent,
-         MD::Link *inLink);
+         MD::Link *inLink,
+         QThread *thread);
     ~Text() override;
 
     QSize sizeHint() const override;

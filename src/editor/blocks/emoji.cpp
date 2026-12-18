@@ -23,10 +23,12 @@ namespace MdEditor
 Emoji::Emoji(const Settings &s,
              MdPdf::EmojiItem *i,
              QWidget *parent,
-             MD::Link *inLink)
+             MD::Link *inLink,
+             QThread *thread)
     : InlineBlock(s,
                   inLink,
-                  parent)
+                  parent,
+                  thread)
     , m_i(i)
 {
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);

@@ -20,11 +20,13 @@ namespace MdEditor
 
 Heading::Heading(const Settings &s,
                  MD::Heading *h,
-                 QWidget *parent)
+                 QWidget *parent,
+                 QThread *thread)
     : BlocksCollection(s,
                        parent,
                        new ParagraphLayout,
-                       true)
+                       true,
+                       thread)
     , m_h(h)
 {
 }

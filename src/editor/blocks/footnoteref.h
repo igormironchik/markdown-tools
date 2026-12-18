@@ -37,7 +37,8 @@ public:
                 QSharedPointer<MD::Document> doc,
                 MD::FootnoteRef *t,
                 QWidget *parent,
-                MD::Link *inLink);
+                MD::Link *inLink,
+                QThread *thread);
     ~FootnoteRef() override;
 
     QSize sizeHint() const override;

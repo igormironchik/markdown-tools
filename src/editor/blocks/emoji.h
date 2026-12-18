@@ -31,7 +31,8 @@ public:
     Emoji(const Settings &s,
           MdPdf::EmojiItem *i,
           QWidget *parent,
-          MD::Link *inLink);
+          MD::Link *inLink,
+          QThread *thread);
     ~Emoji() override;
 
     QSize sizeHint() const override;

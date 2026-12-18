@@ -30,7 +30,8 @@ public:
     InlineRawHtml(const Settings &s,
                   MD::RawHtml *h,
                   QWidget *parent,
-                  MD::Link *inLink);
+                  MD::Link *inLink,
+                  QThread *thread);
     ~InlineRawHtml() override;
 
     QSize sizeHint() const override;
@@ -66,7 +67,8 @@ class RawHtml : public BlocksCollection
 public:
     RawHtml(const Settings &s,
             MD::RawHtml *h,
-            QWidget *parent);
+            QWidget *parent,
+            QThread *thread);
     ~RawHtml() override;
 
 private:

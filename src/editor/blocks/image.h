@@ -31,8 +31,15 @@ public:
     Image(const Settings &s,
           MD::Image *i,
           QWidget *parent,
-          MD::Link *inLink);
+          MD::Link *inLink,
+          QThread *thread);
     ~Image() override;
+
+private:
+    QByteArray loadImage(MD::Image *item,
+                         bool *isSvg) const;
+    QByteArray missingImage() const;
+    QByteArray localImage(const QString &fileName, bool svg, bool zipped, bool *setIsSvg) const;
 
 private:
     Q_DISABLE_COPY(Image)

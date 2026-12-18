@@ -26,11 +26,13 @@ namespace MdEditor
 
 List::List(const Settings &s,
            MD::List *l,
-           QWidget *parent)
+           QWidget *parent,
+           QThread *thread)
     : BlocksCollection(s,
                        parent,
                        new QVBoxLayout,
-                       true)
+                       true,
+                       thread)
     , m_l(l)
 {
     auto f = font();

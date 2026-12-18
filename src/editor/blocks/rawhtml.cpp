@@ -26,10 +26,12 @@ namespace MdEditor
 InlineRawHtml::InlineRawHtml(const Settings &s,
                              MD::RawHtml *h,
                              QWidget *parent,
-                             MD::Link *inLink)
+                             MD::Link *inLink,
+                             QThread *thread)
     : InlineBlock(s,
                   inLink,
-                  parent)
+                  parent,
+                  thread)
     , m_h(h)
     , m_lines(m_h->text().split(MD::s_newLineChar,
                                 Qt::KeepEmptyParts))
@@ -114,15 +116,18 @@ void InlineRawHtml::calcGeometry()
 
 RawHtml::RawHtml(const Settings &s,
                  MD::RawHtml *h,
-                 QWidget *parent)
+                 QWidget *parent,
+                 QThread *thread)
     : BlocksCollection(s,
                        parent,
                        new QHBoxLayout,
-                       true)
+                       true,
+                       thread)
     , m_widget(new InlineRawHtml(s,
                                  h,
                                  this,
-                                 nullptr))
+                                 nullptr,
+                                 thread))
 {
     m_widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 

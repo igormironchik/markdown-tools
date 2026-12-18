@@ -36,7 +36,8 @@ class Table : public BlocksCollection
 public:
     Table(const Settings &s,
           MD::Table *t,
-          QWidget *parent);
+          QWidget *parent,
+          QThread *thread);
     ~Table() override;
 
     void insertCell(TableCell *c,

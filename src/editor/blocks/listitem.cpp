@@ -91,11 +91,13 @@ private:
 ListItem::ListItem(const Settings &s,
                    MD::ListItem *li,
                    QWidget *parent,
+                   QThread *thread,
                    bool useHandle)
     : BlocksCollection(s,
                        parent,
                        nullptr,
-                       useHandle)
+                       useHandle,
+                       thread)
     , m_li(li)
     , m_marker(new Marker(this))
 {

@@ -32,7 +32,8 @@ public:
               MD::TableCell *tc,
               int row,
               int column,
-              QWidget *parent);
+              QWidget *parent,
+              QThread *thread);
     ~TableCell() override;
 
     QSize minimumSizeHint() const override;

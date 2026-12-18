@@ -33,6 +33,7 @@ public:
     ListItem(const Settings &s,
              MD::ListItem *li,
              QWidget *parent,
+             QThread *thread,
              bool useHandle = true);
     ~ListItem() override;
 

@@ -18,9 +18,11 @@ class Line : public BlockBase
 {
 public:
     Line(const Settings &s,
-         QWidget *parent)
+         QWidget *parent,
+         QThread *thread)
         : BlockBase(s,
-                    parent)
+                    parent,
+                    thread)
     {
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     }
@@ -60,13 +62,15 @@ protected:
 
 FootnotesLine::FootnotesLine(const Settings &s,
                              QWidget *parent,
+                             QThread *thread,
                              bool useHandle)
     : BlocksCollection(s,
                        parent,
                        new QHBoxLayout,
-                       useHandle)
+                       useHandle,
+                       thread)
 {
-    appendBlock(new Line(s, this));
+    appendBlock(new Line(s, this, thread));
 }
 
 FootnotesLine::~FootnotesLine() = default;

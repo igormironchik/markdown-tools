@@ -28,10 +28,12 @@ namespace MdEditor
 InlineCode::InlineCode(const Settings &s,
                        MD::Code *c,
                        QWidget *parent,
-                       MD::Link *inLink)
+                       MD::Link *inLink,
+                       QThread *thread)
     : InlineBlock(s,
                   inLink,
-                  parent)
+                  parent,
+                  thread)
     , m_c(c)
 {
 }

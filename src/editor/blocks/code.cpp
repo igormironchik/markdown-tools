@@ -26,9 +26,11 @@ class CodePane : public BlockBase
 public:
     CodePane(const Settings &s,
              MD::Code *c,
-             QWidget *parent)
+             QWidget *parent,
+             QThread *thread)
         : BlockBase(s,
-                    parent)
+                    parent,
+                    thread)
         , m_c(c)
         , m_lines(m_c->text().split(MD::s_newLineChar,
                                     Qt::KeepEmptyParts))
@@ -177,13 +179,15 @@ private:
 
 Code::Code(const Settings &s,
            MD::Code *c,
-           QWidget *parent)
+           QWidget *parent,
+           QThread *thread)
     : BlocksCollection(s,
                        parent,
                        new QHBoxLayout,
-                       true)
+                       true,
+                       thread)
 {
-    appendBlock(new CodePane(s, c, this));
+    appendBlock(new CodePane(s, c, this, thread));
 }
 
 Code::~Code() = default;

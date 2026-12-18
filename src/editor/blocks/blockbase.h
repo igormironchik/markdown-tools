@@ -8,6 +8,10 @@
 // Qt include.
 #include <QWidget>
 
+QT_BEGIN_NAMESPACE
+class QThread;
+QT_END_NAMESPACE
+
 namespace MdEditor
 {
 
@@ -27,7 +31,8 @@ Q_SIGNALS:
 
 protected:
     BlockBase(const Settings &s,
-              QWidget *parent);
+              QWidget *parent,
+              QThread *thread);
 
 public:
     ~BlockBase() override;
@@ -37,6 +42,7 @@ public:
     QSize sizeHint() const override;
 
     const Settings &settings() const;
+    QThread *workingThread() const;
 
     virtual void init();
     virtual void updateFont(const QFont &font);
@@ -46,6 +52,7 @@ private:
     Q_DISABLE_COPY(BlockBase)
 
     const Settings &m_settings;
+    QThread *m_workingThread = nullptr;
 }; // class BlockBase
 
 } /* namespace MdEditor */

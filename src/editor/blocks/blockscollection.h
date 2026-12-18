@@ -30,7 +30,8 @@ protected:
     BlocksCollection(const Settings &s,
                      QWidget *parent,
                      QLayout *l,
-                     bool useHandle);
+                     bool useHandle,
+                     QThread *thread);
 
 public:
     ~BlocksCollection() override;
