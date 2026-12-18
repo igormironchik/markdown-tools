@@ -6,6 +6,7 @@
 // md-editor include.
 #include "paragraphlayout.h"
 #include "link.h"
+#include "image.h"
 
 // Qt include.
 #include <QWidget>
@@ -167,6 +168,27 @@ int ParagraphLayout::doLayout(const QRect &rect,
     };
 
     for (QLayoutItem *item : std::as_const(m_items)) {
+        if (item->widget() && dynamic_cast<Image *>(item->widget())) {
+            if (x != effectiveRect.x()) {
+                layoutRow();
+                baseline = 0;
+                x = effectiveRect.x();
+                y += lineHeight;
+            }
+
+            lineHeight = item->heightForWidth(effectiveRect.width());
+
+            if (!test) {
+                item->setGeometry(QRect(x, y, effectiveRect.width(), lineHeight));
+            }
+
+            y += lineHeight;
+
+            lineHeight = 0;
+
+            continue;
+        }
+
         int nextX = x + item->sizeHint().width();
         if (nextX > effectiveRect.right() && lineHeight > 0) {
             x = effectiveRect.x();

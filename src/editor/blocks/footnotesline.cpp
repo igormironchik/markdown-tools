@@ -24,7 +24,7 @@ public:
                     parent,
                     thread)
     {
-        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     }
 
     ~Line() override = default;

@@ -36,7 +36,7 @@ InlineRawHtml::InlineRawHtml(const Settings &s,
     , m_lines(m_h->text().split(MD::s_newLineChar,
                                 Qt::KeepEmptyParts))
 {
-    setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 }
 
 InlineRawHtml::~InlineRawHtml() = default;
@@ -129,7 +129,7 @@ RawHtml::RawHtml(const Settings &s,
                                  nullptr,
                                  thread))
 {
-    m_widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    m_widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
 
     appendBlock(m_widget);
 }

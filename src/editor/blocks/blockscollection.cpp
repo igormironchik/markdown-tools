@@ -38,6 +38,8 @@ public:
         setBackgroundRole(QPalette::Base);
         setAutoFillBackground(true);
         setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
+
+        setVisible(false);
     }
 
     ~Handle() override = default;
@@ -49,7 +51,7 @@ public:
 
     QSize minimumSizeHint() const override
     {
-        return (m_drawHandle ? QSize(s_handleWidth, s_handleHeight) : QSize(0, 0));
+        return QSize(s_handleWidth, s_handleHeight);
     }
 
 public Q_SLOTS:
@@ -57,7 +59,7 @@ public Q_SLOTS:
     {
         if (m_drawHandle != on) {
             m_drawHandle = on;
-            updateGeometry();
+            setVisible(on);
             update();
         }
     }
@@ -188,7 +190,7 @@ void BlocksCollection::appendBlock(BlockBase *child)
         m_childrenLayout->addWidget(child);
     }
 
-    adjustSize();
+    updateGeometry();
     update();
 }
 
@@ -213,7 +215,7 @@ void BlocksCollection::insertBlockAt(qsizetype idx,
         }
     }
 
-    adjustSize();
+    updateGeometry();
     update();
 }
 
@@ -228,7 +230,7 @@ BlockBase *BlocksCollection::takeBlockAt(qsizetype idx)
 
     ret->setParent(nullptr);
 
-    adjustSize();
+    updateGeometry();
     update();
 
     return ret;

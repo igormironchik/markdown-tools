@@ -8,6 +8,9 @@
 // md-editor include.
 #include "link.h"
 
+// Qt include.
+#include <QFutureWatcher>
+
 namespace MD
 {
 
@@ -17,6 +20,11 @@ class Image;
 
 namespace MdEditor
 {
+
+struct NetRes {
+    QByteArray m_data;
+    bool m_isSvg = false;
+};
 
 //
 // Image
@@ -35,16 +43,32 @@ public:
           QThread *thread);
     ~Image() override;
 
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+    int heightForWidth(int w) const override;
+
+protected:
+    void paintEvent(QPaintEvent *) override;
+
 private:
     QByteArray loadImage(MD::Image *item,
                          bool *isSvg) const;
-    QByteArray missingImage() const;
+    QByteArray missingImage(bool *isSVg) const;
     QByteArray localImage(const QString &fileName, bool svg, bool zipped, bool *setIsSvg) const;
+    void applyImage();
+
+private Q_SLOTS:
+    void loadingFinished();
 
 private:
     Q_DISABLE_COPY(Image)
 
+    NetRes m_data;
+    QImage m_img;
+    QImage m_scaled;
+    int m_width = -1;
     MD::Image *m_i = nullptr;
+    QFutureWatcher<NetRes> *m_watcher = nullptr;
 }; // class Image
 
 } /* namespace MdEditor */

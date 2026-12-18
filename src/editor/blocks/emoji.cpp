@@ -31,7 +31,7 @@ Emoji::Emoji(const Settings &s,
                   thread)
     , m_i(i)
 {
-    setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 }
 
 Emoji::~Emoji() = default;

@@ -24,7 +24,7 @@ BlockBase::BlockBase(const Settings &s,
     , m_settings(s)
     , m_workingThread(thread)
 {
-    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Preferred);
     sp.setHeightForWidth(true);
     setSizePolicy(sp);
 }

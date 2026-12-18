@@ -14,7 +14,7 @@
 #include <QNetworkAccessManager>
 #include <QPromise>
 #include <QFuture>
-#include <QFutureWatcher>
+#include <QPainter>
 
 namespace MdEditor
 {
@@ -33,13 +33,83 @@ Image::Image(const Settings &s,
                   parent,
                   thread)
     , m_i(i)
+    , m_watcher(new QFutureWatcher<NetRes>(this))
 {
+    connect(m_watcher, &QFutureWatcher<NetRes>::finished, this, &Image::loadingFinished);
+
+    m_data.m_data = loadImage(i, &m_data.m_isSvg);
+
+    applyImage();
 }
 
 Image::~Image() = default;
 
-QByteArray Image::missingImage() const
+void Image::paintEvent(QPaintEvent *)
 {
+    QPainter p(this);
+    p.drawImage(rect().x() + (width() - m_scaled.width()) / 2, rect().y(), m_scaled);
+}
+
+void Image::applyImage()
+{
+    if (!m_data.m_data.isEmpty()) {
+        if (m_data.m_isSvg) {
+
+        } else {
+            m_img = QImage::fromData(m_data.m_data);
+            m_scaled = m_img;
+        }
+
+        updateGeometry();
+    }
+}
+
+QSize Image::sizeHint() const
+{
+    return (m_img.isNull() ? minimumSizeHint() : m_img.size());
+}
+
+QSize Image::minimumSizeHint() const
+{
+    static const int s_min = 25;
+
+    return QSize(s_min, s_min);
+}
+
+int Image::heightForWidth(int w) const
+{
+    if (!m_img.isNull()) {
+        if (m_width != w) {
+            Image *that = const_cast<Image *>(this);
+
+            if (w < m_img.width()) {
+                that->m_scaled = m_img.scaledToWidth(w, Qt::SmoothTransformation);
+            } else {
+                that->m_scaled = m_img;
+            }
+
+            that->m_width = w;
+        }
+
+        return m_scaled.height();
+    } else {
+        static const int s_minHeight = 25;
+
+        return s_minHeight;
+    }
+}
+
+void Image::loadingFinished()
+{
+    m_data = m_watcher->result();
+}
+
+QByteArray Image::missingImage(bool *isSvg) const
+{
+    if (isSvg) {
+        *isSvg = false;
+    }
+
     QFile f(QStringLiteral(":/res/img/image-missing.png"));
 
     if (f.open(QIODevice::ReadOnly)) {
@@ -50,11 +120,6 @@ QByteArray Image::missingImage() const
 
     return {};
 }
-
-struct NetRes {
-    QByteArray m_data;
-    bool m_isSvg = false;
-};
 
 class LoadImageFromNetwork final : public QObject
 {
@@ -144,7 +209,7 @@ QByteArray Image::localImage(const QString &fileName, bool svg, bool zipped, boo
 
         return data;
     } else {
-        return missingImage();
+        return missingImage(setIsSvg);
     }
 }
 
@@ -162,7 +227,7 @@ QByteArray Image::loadImage(MD::Image *item,
         }
     } else if (!QUrl(item->url()).isRelative()) {
         QPromise<NetRes> promise;
-        auto future = promise.future();
+        m_watcher->setFuture(promise.future());
 
         auto load = new LoadImageFromNetwork(QUrl(item->url()), std::move(promise));
         load->moveToThread(workingThread());
@@ -170,7 +235,7 @@ QByteArray Image::loadImage(MD::Image *item,
 
         return {};
     } else {
-        return missingImage();
+        return missingImage(isSvg);
     }
 }
 

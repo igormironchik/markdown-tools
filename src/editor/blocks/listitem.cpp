@@ -27,7 +27,7 @@ public:
     Marker(QWidget *parent)
         : QWidget(parent)
     {
-        setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+        setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 
         m_markerHeight = fontMetrics().lineSpacing() / 2 + s_radius;
     }
@@ -36,6 +36,11 @@ public:
 
     QSize sizeHint() const override
     {
+        return minimumSizeHint();
+    }
+
+    QSize minimumSizeHint() const override
+    {
         return QSize(m_markerWidth, m_markerHeight);
     }
 
@@ -43,6 +48,8 @@ public:
     {
         m_markerWidth = w;
         m_markerHeight = fontMetrics().lineSpacing();
+
+        updateGeometry();
     }
 
     void setMarkerText(const QString &t)
