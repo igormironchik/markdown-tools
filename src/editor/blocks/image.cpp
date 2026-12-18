@@ -16,6 +16,17 @@
 #include <QPainter>
 #include <QPromise>
 
+// Skia includes.
+#include "include/core/SkCanvas.h"
+#include "include/core/SkData.h"
+#include "include/core/SkStream.h"
+#include "include/core/SkSurface.h"
+#include "modules/svg/include/SkSVGDOM.h"
+#include "modules/svg/include/SkSVGNode.h"
+
+// C++ include.
+#include <limits>
+
 namespace MdEditor
 {
 
@@ -50,10 +61,55 @@ void Image::paintEvent(QPaintEvent *)
     p.drawImage(rect().x() + (width() - m_scaled.width()) / 2, rect().y(), m_scaled);
 }
 
+QImage renderSvgWithSkia(const QByteArray &svgData,
+                         const QSize &targetSize = QSize())
+{
+    if (svgData.isEmpty()) {
+        return QImage();
+    }
+
+    auto skData = SkData::MakeWithoutCopy(svgData.constData(), svgData.size());
+    SkMemoryStream stream(skData);
+
+    sk_sp<SkSVGDOM> svgDom = SkSVGDOM::Builder().make(stream);
+    if (!svgDom) {
+        return QImage();
+    }
+
+    QSize finalSize = targetSize;
+    if (!finalSize.isValid() || finalSize.isEmpty()) {
+        SkSize containerSize = svgDom->containerSize();
+        if (!containerSize.isEmpty()) {
+            finalSize = QSize(static_cast<int>(containerSize.width()), static_cast<int>(containerSize.height()));
+        } else {
+            finalSize = QSize(256, 256);
+        }
+    }
+
+    QImage image(finalSize, QImage::Format_RGBA8888_Premultiplied);
+    image.fill(Qt::transparent);
+
+    SkImageInfo imageInfo =
+        SkImageInfo::Make(image.width(), image.height(), kRGBA_8888_SkColorType, kPremul_SkAlphaType);
+
+    sk_sp<SkSurface> surface = SkSurfaces::WrapPixels(imageInfo, image.bits(), image.bytesPerLine());
+
+    if (!surface) {
+        return QImage();
+    }
+
+    svgDom->setContainerSize(SkSize::Make(finalSize.width(), finalSize.height()));
+    svgDom->render(surface->getCanvas());
+
+    return image;
+}
+
 void Image::applyImage()
 {
     if (!m_data.m_data.isEmpty()) {
         if (m_data.m_isSvg) {
+            m_img = renderSvgWithSkia(m_data.m_data);
+            m_scaled = m_img;
         } else {
             m_img = QImage::fromData(m_data.m_data);
             m_scaled = m_img;
@@ -82,7 +138,13 @@ int Image::heightForWidth(int w) const
             Image *that = const_cast<Image *>(this);
 
             if (w < m_img.width()) {
-                that->m_scaled = m_img.scaledToWidth(w, Qt::SmoothTransformation);
+                if (!m_data.m_isSvg) {
+                    that->m_scaled = m_img.scaledToWidth(w, Qt::SmoothTransformation);
+                } else {
+                    that->m_scaled =
+                        renderSvgWithSkia(m_data.m_data,
+                                          m_img.size().scaled(w, std::numeric_limits<int>::max(), Qt::KeepAspectRatio));
+                }
             } else {
                 that->m_scaled = m_img;
             }
