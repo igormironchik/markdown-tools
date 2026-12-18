@@ -44,9 +44,21 @@ int InlineRawHtml::baseline() const
     return fontMetrics().ascent();
 }
 
-void InlineRawHtml::updateFont(const QFont &)
+void InlineRawHtml::updateFont(const QFont &f)
 {
-    setFont(settings().m_font);
+    auto tmp = settings().m_font;
+
+    if (f.bold()) {
+        tmp.setBold(true);
+    }
+
+    if (f.pointSize() > 0) {
+        tmp.setPointSize(f.pointSize());
+    } else {
+        tmp.setPixelSize(f.pixelSize());
+    }
+
+    setFont(tmp);
 
     calcGeometry();
 }

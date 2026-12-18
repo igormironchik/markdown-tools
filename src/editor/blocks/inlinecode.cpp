@@ -58,9 +58,21 @@ void InlineCode::calcGeometry()
     updateGeometry();
 }
 
-void InlineCode::updateFont(const QFont &)
+void InlineCode::updateFont(const QFont &f)
 {
-    setFont(applyStyles(settings().m_font, m_c->opts()));
+    auto tmp = applyStyles(settings().m_font, m_c->opts());
+
+    if (f.bold()) {
+        tmp.setBold(true);
+    }
+
+    if (f.pointSize() > 0) {
+        tmp.setPointSize(f.pointSize());
+    } else {
+        tmp.setPixelSize(f.pixelSize());
+    }
+
+    setFont(tmp);
 
     calcGeometry();
 }
