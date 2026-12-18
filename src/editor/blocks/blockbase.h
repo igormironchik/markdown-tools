@@ -39,6 +39,7 @@ public:
 
     bool hasHeightForWidth() const override;
     int heightForWidth(int w) const override;
+    QSize minimumSizeHint() const override;
     QSize sizeHint() const override;
 
     const Settings &settings() const;

@@ -46,13 +46,18 @@ int BlockBase::heightForWidth(int w) const
     return layout() ? layout()->heightForWidth(w) : QWidget::heightForWidth(w);
 }
 
-QSize BlockBase::sizeHint() const
+QSize BlockBase::minimumSizeHint() const
 {
     if (layout()) {
         const int w = width() > 0 ? width() : layout()->sizeHint().width();
         return QSize(w, heightForWidth(w));
     }
-    return QWidget::sizeHint();
+    return QWidget::minimumSizeHint();
+}
+
+QSize BlockBase::sizeHint() const
+{
+    return minimumSizeHint();
 }
 
 void BlockBase::updateFont(const QFont &font)

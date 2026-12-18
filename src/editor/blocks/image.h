@@ -54,7 +54,10 @@ private:
     QByteArray loadImage(MD::Image *item,
                          bool *isSvg) const;
     QByteArray missingImage(bool *isSVg) const;
-    QByteArray localImage(const QString &fileName, bool svg, bool zipped, bool *setIsSvg) const;
+    QByteArray localImage(const QString &fileName,
+                          bool svg,
+                          bool zipped,
+                          bool *setIsSvg) const;
     void applyImage();
 
 private Q_SLOTS:

@@ -18,8 +18,8 @@
 #include <QScopedValueRollback>
 #include <QSpacerItem>
 #include <QStackedWidget>
-#include <QVBoxLayout>
 #include <QThread>
+#include <QVBoxLayout>
 
 namespace MdEditor
 {
@@ -38,6 +38,7 @@ BlocksPane::BlocksPane(const Settings &s,
     , m_workingThread(new QThread(this))
 {
     childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
+    childrenLayout()->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
 
     m_workingThread->start();
 }

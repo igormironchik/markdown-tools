@@ -11,10 +11,10 @@
 
 // Qt include.
 #include <QFile>
-#include <QNetworkAccessManager>
-#include <QPromise>
 #include <QFuture>
+#include <QNetworkAccessManager>
 #include <QPainter>
+#include <QPromise>
 
 namespace MdEditor
 {
@@ -54,7 +54,6 @@ void Image::applyImage()
 {
     if (!m_data.m_data.isEmpty()) {
         if (m_data.m_isSvg) {
-
         } else {
             m_img = QImage::fromData(m_data.m_data);
             m_scaled = m_img;
@@ -129,7 +128,8 @@ Q_SIGNALS:
     void start();
 
 public:
-    LoadImageFromNetwork(const QUrl &url, QPromise<NetRes> promise)
+    LoadImageFromNetwork(const QUrl &url,
+                         QPromise<NetRes> promise)
         : m_url(url)
         , m_promise(std::move(promise))
     {
@@ -196,7 +196,10 @@ private:
     QPromise<NetRes> m_promise;
 };
 
-QByteArray Image::localImage(const QString &fileName, bool svg, bool zipped, bool *setIsSvg) const
+QByteArray Image::localImage(const QString &fileName,
+                             bool svg,
+                             bool zipped,
+                             bool *setIsSvg) const
 {
     QFile file(fileName);
     if (file.open(QIODevice::ReadOnly)) {

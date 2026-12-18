@@ -5,8 +5,8 @@
 
 // md-editor include.
 #include "paragraphlayout.h"
-#include "link.h"
 #include "image.h"
+#include "link.h"
 
 // Qt include.
 #include <QWidget>

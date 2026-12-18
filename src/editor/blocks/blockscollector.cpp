@@ -263,8 +263,12 @@ void BlocksCollector::onInlineCode(MD::Code *c)
         if (Text *tmp = children.isEmpty() ? nullptr : dynamic_cast<Text *>(children.back()); tmp != nullptr) {
             tmp->appendSpace();
         } else {
-            m_stack.top()->appendBlock(
-                new Text(*m_settings, QString(1, MD::s_spaceChar), nullptr, m_stack.top(), m_currentLink, m_workingThread));
+            m_stack.top()->appendBlock(new Text(*m_settings,
+                                                QString(1, MD::s_spaceChar),
+                                                nullptr,
+                                                m_stack.top(),
+                                                m_currentLink,
+                                                m_workingThread));
         }
     }
 
