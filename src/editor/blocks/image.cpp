@@ -15,6 +15,7 @@
 #include <QNetworkAccessManager>
 #include <QPainter>
 #include <QPromise>
+#include <QResizeEvent>
 
 // Skia includes.
 #include "include/core/SkCanvas.h"
@@ -23,43 +24,13 @@
 #include "include/core/SkSurface.h"
 #include "modules/svg/include/SkSVGDOM.h"
 #include "modules/svg/include/SkSVGNode.h"
+#include "modules/svg/include/SkSVGRenderContext.h"
 
 // C++ include.
 #include <limits>
 
 namespace MdEditor
 {
-
-//
-// Image
-//
-
-Image::Image(const Settings &s,
-             MD::Image *i,
-             QWidget *parent,
-             MD::Link *inLink,
-             QThread *thread)
-    : InlineBlock(s,
-                  inLink,
-                  parent,
-                  thread)
-    , m_i(i)
-    , m_watcher(new QFutureWatcher<NetRes>(this))
-{
-    connect(m_watcher, &QFutureWatcher<NetRes>::finished, this, &Image::loadingFinished);
-
-    m_data.m_data = loadImage(i, &m_data.m_isSvg);
-
-    applyImage();
-}
-
-Image::~Image() = default;
-
-void Image::paintEvent(QPaintEvent *)
-{
-    QPainter p(this);
-    p.drawImage(rect().x() + (width() - m_scaled.width()) / 2, rect().y(), m_scaled);
-}
 
 QImage renderSvgWithSkia(const QByteArray &svgData,
                          const QSize &targetSize = QSize())
@@ -98,10 +69,81 @@ QImage renderSvgWithSkia(const QByteArray &svgData,
         return QImage();
     }
 
+    SkSize svgSize = svgDom->containerSize();
+    if (svgSize.isEmpty() && svgDom->getRoot()) {
+        const auto &root = svgDom->getRoot();
+        if (root->getViewBox()) {
+            svgSize = SkSize::Make(root->getViewBox()->width(), root->getViewBox()->height());
+        } else {
+            SkSVGLengthContext lctx(SkSize::Make(finalSize.width(), finalSize.height()));
+            svgSize = root->intrinsicSize(lctx);
+        }
+    }
+
+    if (!svgSize.isEmpty()) {
+        float scaleX = static_cast<float>(finalSize.width()) / svgSize.width();
+        float scaleY = static_cast<float>(finalSize.height()) / svgSize.height();
+
+        surface->getCanvas()->scale(scaleX, scaleY);
+    }
+
     svgDom->setContainerSize(SkSize::Make(finalSize.width(), finalSize.height()));
     svgDom->render(surface->getCanvas());
 
     return image;
+}
+
+//
+// Image
+//
+
+Image::Image(const Settings &s,
+             MD::Image *i,
+             QWidget *parent,
+             MD::Link *inLink,
+             QThread *thread)
+    : InlineBlock(s,
+                  inLink,
+                  parent,
+                  thread)
+    , m_i(i)
+    , m_watcher(new QFutureWatcher<NetRes>(this))
+{
+    connect(m_watcher, &QFutureWatcher<NetRes>::finished, this, &Image::loadingFinished);
+
+    m_data.m_data = loadImage(i, &m_data.m_isSvg);
+
+    applyImage();
+}
+
+Image::~Image() = default;
+
+void Image::paintEvent(QPaintEvent *)
+{
+    QPainter p(this);
+    p.drawImage(rect().x() + (width() - m_scaled.width()) / 2, rect().y(), m_scaled);
+}
+
+void Image::resizeEvent(QResizeEvent *e)
+{
+    if (!m_img.isNull()) {
+        if (width() < m_img.width()) {
+            if (!m_data.m_isSvg) {
+                m_scaled = m_img.scaledToWidth(width(), Qt::SmoothTransformation);
+            } else {
+                m_scaled = renderSvgWithSkia(
+                    m_data.m_data,
+                    m_img.size().scaled(width(), std::numeric_limits<int>::max(), Qt::KeepAspectRatio));
+            }
+        } else {
+            m_scaled = m_img;
+        }
+
+        update();
+    }
+
+    e->accept();
+    ;
 }
 
 void Image::applyImage()
@@ -134,25 +176,12 @@ QSize Image::minimumSizeHint() const
 int Image::heightForWidth(int w) const
 {
     if (!m_img.isNull()) {
-        if (m_width != w) {
-            Image *that = const_cast<Image *>(this);
-
-            if (w < m_img.width()) {
-                if (!m_data.m_isSvg) {
-                    that->m_scaled = m_img.scaledToWidth(w, Qt::SmoothTransformation);
-                } else {
-                    that->m_scaled =
-                        renderSvgWithSkia(m_data.m_data,
-                                          m_img.size().scaled(w, std::numeric_limits<int>::max(), Qt::KeepAspectRatio));
-                }
-            } else {
-                that->m_scaled = m_img;
-            }
-
-            that->m_width = w;
+        if (w < m_img.width()) {
+            const qreal f = (qreal)w / (qreal)m_img.width();
+            return qRound((qreal)m_img.height() * f);
+        } else {
+            return m_img.height();
         }
-
-        return m_scaled.height();
     } else {
         static const int s_minHeight = 25;
 
