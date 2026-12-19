@@ -89,7 +89,8 @@ private:
     void drawHandle(QPainter *p)
     {
         static const QString s_text = QString(2, QChar(0x205D));
-        p->save();
+
+        p->setFont(QApplication::font());
         p->setRenderHint(QPainter::Antialiasing);
         p->setPen(Qt::NoPen);
         const auto isDark = (qApp->styleHints()->colorScheme() == Qt::ColorScheme::Dark);
@@ -97,7 +98,6 @@ private:
         p->drawRoundedRect(rect(), s_margin, s_margin);
         p->setPen(palette().color(QPalette::WindowText));
         p->drawText(rect(), Qt::AlignCenter, s_text);
-        p->restore();
     }
 
 private:
