@@ -63,9 +63,9 @@ int main(int argc,
     appIcon.addFile(QStringLiteral(":/pics/icon_16x16.png"));
     app.setWindowIcon(appIcon);
 
-    tex::LaTeX::init(":/res");
-
     initSharedResources();
+
+    tex::LaTeX::init("res");
 
     QTranslator appTranslator;
     const auto locale = QLocale::system();
@@ -83,5 +83,9 @@ int main(int argc,
         w.setMarkdownFile(fileName);
     }
 
-    return app.exec();
+    const auto ret = QApplication::exec();
+
+    tex::LaTeX::release();
+
+    return ret;
 }

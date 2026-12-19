@@ -35,10 +35,23 @@ public:
          QThread *thread);
     ~Math() override;
 
+    bool isInline() const;
+
+    QSize minimumSizeHint() const override;
+    QSize sizeHint() const override;
+    int heightForWidth(int) const override;
+
+    int baseline() const override;
+
+protected:
+    void paintEvent(QPaintEvent *) override;
+
 private:
     Q_DISABLE_COPY(Math)
 
+    QPixmap m_expr;
     MD::Math *m_m = nullptr;
+    int m_baseline = 0;
 }; // class Math
 
 } /* namespace MdEditor */

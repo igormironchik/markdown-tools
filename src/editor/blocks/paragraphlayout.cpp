@@ -7,6 +7,7 @@
 #include "paragraphlayout.h"
 #include "image.h"
 #include "link.h"
+#include "math.h"
 
 // Qt include.
 #include <QWidget>
@@ -168,7 +169,8 @@ int ParagraphLayout::doLayout(const QRect &rect,
     };
 
     for (QLayoutItem *item : std::as_const(m_items)) {
-        if (item->widget() && dynamic_cast<Image *>(item->widget())) {
+        auto m = dynamic_cast<Math *>(item->widget());
+        if (item->widget() && (dynamic_cast<Image *>(item->widget()) || (m && !m->isInline()))) {
             if (x != effectiveRect.x()) {
                 layoutRow();
                 baseline = 0;

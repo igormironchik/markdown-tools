@@ -20,6 +20,9 @@
 // md-pdf-lib include.
 #include <md-pdf-lib/src/utils.h>
 
+// MicroTeX include.
+#include <latex.h>
+
 #ifdef MD_BREEZE
 #include <KIconTheme>
 #endif
@@ -74,6 +77,8 @@ int main(int argc,
     initSharedResources();
     Q_INIT_RESOURCE(resources);
 
+    tex::LaTeX::init("res");
+
     QTranslator appTranslator;
     const auto locale = QLocale::system();
 
@@ -119,5 +124,9 @@ int main(int argc,
     w.show();
     w.readCfg();
 
-    return QApplication::exec();
+    const auto ret = QApplication::exec();
+
+    tex::LaTeX::release();
+
+    return ret;
 }
