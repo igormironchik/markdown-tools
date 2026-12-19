@@ -54,6 +54,8 @@ List::List(const Settings &s,
     }
 
     childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
+
+    setContentsMargins(spacingBetweenBlocks(font()), 0, 0, 0);
 }
 
 List::~List() = default;
@@ -87,6 +89,8 @@ void List::updateFont(const QFont &f)
     BlocksCollection::updateFont(f);
 
     childrenLayout()->setSpacing(spacingBetweenBlocks(f));
+
+    setContentsMargins(spacingBetweenBlocks(f), 0, 0, 0);
 }
 
 void List::appendBlock(BlockBase *child)
