@@ -42,9 +42,13 @@ public:
     int heightForWidth(int) const override;
 
     int baseline() const override;
+    void updateFont(const QFont &f) override;
 
 protected:
     void paintEvent(QPaintEvent *) override;
+
+private:
+    void initPixmap();
 
 private:
     Q_DISABLE_COPY(Math)
