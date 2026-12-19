@@ -151,11 +151,11 @@ void Image::applyImage()
     if (!m_data.m_data.isEmpty()) {
         if (m_data.m_isSvg) {
             m_img = renderSvgWithSkia(m_data.m_data);
-            m_scaled = m_img;
         } else {
             m_img = QImage::fromData(m_data.m_data);
-            m_scaled = m_img;
         }
+
+        m_scaled = m_img;
 
         updateGeometry();
     }
