@@ -66,10 +66,12 @@ void TableCell::paintEvent(QPaintEvent *e)
 
     bool adjustRight = false;
     bool adjustBottom = false;
+    int rowsCount = 1;
 
     if (parent) {
         QGridLayout *gridLayout = qobject_cast<QGridLayout *>(parent->childrenLayout());
         if (gridLayout) {
+            rowsCount = gridLayout->rowCount();
             const auto idx = gridLayout->indexOf(this);
 
             if (idx != -1) {
@@ -85,7 +87,7 @@ void TableCell::paintEvent(QPaintEvent *e)
     if (settings().m_colors.m_enabled) {
         p.setPen(settings().m_colors.m_tableColor);
 
-        if (m_row == 0) {
+        if (m_row == 0 && rowsCount > 1) {
             p.setBrush(palette().color(QPalette::Highlight));
         } else {
             p.setBrush(palette().color(QPalette::Base));
