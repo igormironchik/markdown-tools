@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "footnotesline.h"
+#include "utils.h"
 
 // Qt include.
 #include <QHBoxLayout>
@@ -36,7 +37,14 @@ public:
 
     QSize minimumSizeHint() const override
     {
-        return QSize(10, fontMetrics().lineSpacing());
+        static const int s_min = 10;
+
+        return QSize(s_min, heightForWidth(s_min));
+    }
+
+    int heightForWidth(int) const override
+    {
+        return spacingBetweenBlocks(font());
     }
 
 protected:
