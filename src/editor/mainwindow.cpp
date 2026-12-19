@@ -372,7 +372,8 @@ void MainWindow::onFileOpen()
 
     const auto folder = m_d->m_isDefaultFile
         ? QStandardPaths::standardLocations(QStandardPaths::HomeLocation).constFirst()
-        : QFileInfo(m_d->m_editor->docName()).absolutePath();
+        : (isTextEditingMode() ? QFileInfo(m_d->m_editor->docName()).absolutePath()
+                               : QFileInfo(m_d->m_pane->docName()).absolutePath());
 
     QFileDialog dialog(this, tr("Open Markdown File"), folder);
     dialog.setMimeTypeFilters({"text/markdown"});

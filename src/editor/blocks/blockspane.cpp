@@ -15,6 +15,7 @@
 
 // Qt include.
 #include <QApplication>
+#include <QDir>
 #include <QScopedValueRollback>
 #include <QSpacerItem>
 #include <QStackedWidget>
@@ -89,7 +90,7 @@ void BlocksPane::load(const QString &fileName,
         layout()->setEnabled(false);
     }
 
-    m_docName = fileName;
+    m_docName = wd + QDir::separator() + fileName;
 
     QString tmpString = markdown;
     QTextStream stream(&tmpString);
