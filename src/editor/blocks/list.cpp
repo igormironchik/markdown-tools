@@ -27,30 +27,33 @@ namespace MdEditor
 List::List(const Settings &s,
            MD::List *l,
            QWidget *parent,
-           QThread *thread)
+           QThread *thread,
+           bool useHandle)
     : BlocksCollection(s,
                        parent,
                        new QVBoxLayout,
-                       true,
+                       useHandle,
                        thread)
     , m_l(l)
 {
     auto f = font();
     f.setBold(true);
 
-    if (!m_l->items().isEmpty()) {
-        auto li = static_cast<MD::ListItem *>(m_l->items().front().get());
+    if (m_l) {
+        if (!m_l->items().isEmpty()) {
+            auto li = static_cast<MD::ListItem *>(m_l->items().front().get());
 
-        if (li->listType() == MD::ListItem::Ordered) {
-            m_startNumber = li->startNumber();
-            m_maxNumber = m_startNumber;
+            if (li->listType() == MD::ListItem::Ordered) {
+                m_startNumber = li->startNumber();
+                m_maxNumber = m_startNumber;
+            }
         }
-    }
 
-    if (m_maxNumber != -1) {
-        m_maxNumber += m_l->items().size() - 1;
+        if (m_maxNumber != -1) {
+            m_maxNumber += m_l->items().size() - 1;
 
-        calcMarkerWidth(m_maxNumber);
+            calcMarkerWidth(m_maxNumber);
+        }
     }
 
     childrenLayout()->setSpacing(spacingBetweenBlocks(font()));

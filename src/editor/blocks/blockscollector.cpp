@@ -59,6 +59,25 @@ struct Appender {
         hash->insert(i, m_stack.top());
     }
 
+    Appender(const Settings &s,
+             BlocksPane *pane,
+             QStack<BlocksCollection *> &stack,
+             I *i,
+             QHash<MD::Item *,
+                   BlockBase *> *hash,
+             QThread *thread,
+             bool useHandle)
+        : m_stack(stack)
+    {
+        auto parent = m_stack.isEmpty() ? pane : m_stack.top();
+
+        m_stack.push(new T(s, i, parent, thread, useHandle));
+
+        parent->appendBlock(m_stack.top());
+
+        hash->insert(i, m_stack.top());
+    }
+
     ~Appender()
     {
         m_stack.pop();
@@ -127,7 +146,9 @@ void BlocksCollector::collect(QHash<MD::Item *,
                               const Settings &settings,
                               MD::Block *block,
                               BlocksCollection *collection,
-                              QThread *workingThread)
+                              QThread *workingThread,
+                              bool skipTopLevel,
+                              bool useHandle)
 {
     m_settings = &settings;
     m_pane = nullptr;
@@ -135,6 +156,8 @@ void BlocksCollector::collect(QHash<MD::Item *,
     m_stack.push(collection);
     m_hash = &hash;
     m_hash->clear();
+    m_skipTopLevel = skipTopLevel;
+    m_useHandle = useHandle;
 
     if (static_cast<int>(block->type()) >= static_cast<int>(MD::ItemType::UserDefined)) {
         onUserDefined(block);
@@ -225,26 +248,46 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
 {
     QScopedValueRollback v(m_inParagraph, true);
 
+    auto process = [&]() {
+        QScopedValueRollback s(m_skipTopLevel, false);
+
+        m_lastLine = p->startLine();
+
+        MD::Visitor::onParagraph(p, wrap, skipOpeningWrap);
+    };
+
     QApplication::processEvents();
 
-    Appender<Paragraph, MD::Paragraph> a(*m_settings, m_pane, m_stack, p, m_hash, m_workingThread);
+    if (!m_skipTopLevel) {
+        Appender<Paragraph, MD::Paragraph> a(*m_settings, m_pane, m_stack, p, m_hash, m_workingThread, m_useHandle);
 
-    m_lastLine = p->startLine();
-
-    MD::Visitor::onParagraph(p, wrap, skipOpeningWrap);
+        process();
+    } else {
+        process();
+    }
 }
 
 void BlocksCollector::onHeading(MD::Heading *h)
 {
     QApplication::processEvents();
 
-    Appender<Heading, MD::Heading> a(*m_settings, m_pane, m_stack, h, m_hash, m_workingThread);
+    auto process = [&]() {
+        QScopedValueRollback s(m_skipTopLevel, false);
 
-    m_lastLine = h->startLine();
+        m_lastLine = h->startLine();
 
-    QScopedValueRollback v(m_inParagraph, true);
+        QScopedValueRollback v(m_inParagraph, true);
 
-    MD::Visitor::onParagraph(h->text().get(), false, true);
+        MD::Visitor::onParagraph(h->text().get(), false, true);
+    };
+
+    if (!m_skipTopLevel) {
+        Appender<Heading, MD::Heading> a(*m_settings, m_pane, m_stack, h, m_hash, m_workingThread);
+
+        process();
+    } else {
+        process();
+    }
 }
 
 void BlocksCollector::onCode(MD::Code *c)
@@ -290,18 +333,28 @@ void BlocksCollector::onList(MD::List *l)
 {
     QApplication::processEvents();
 
-    Appender<List, MD::List> a(*m_settings, m_pane, m_stack, l, m_hash, m_workingThread);
+    auto process = [&]() {
+        QScopedValueRollback s(m_skipTopLevel, false);
 
-    bool first = true;
+        bool first = true;
 
-    for (auto it = l->items().cbegin(), last = l->items().cend(); it != last; ++it) {
-        if ((*it)->type() == MD::ItemType::ListItem) {
-            auto *item = static_cast<MD::ListItem *>(it->get());
+        for (auto it = l->items().cbegin(), last = l->items().cend(); it != last; ++it) {
+            if ((*it)->type() == MD::ItemType::ListItem) {
+                auto *item = static_cast<MD::ListItem *>(it->get());
 
-            onListItem(item, first, false, l->looseness());
+                onListItem(item, first, false, l->looseness());
 
-            first = false;
+                first = false;
+            }
         }
+    };
+
+    if (!m_skipTopLevel) {
+        Appender<List, MD::List> a(*m_settings, m_pane, m_stack, l, m_hash, m_workingThread, m_useHandle);
+
+        process();
+    } else {
+        process();
     }
 }
 
@@ -309,7 +362,7 @@ void BlocksCollector::onTable(MD::Table *t)
 {
     QApplication::processEvents();
 
-    Appender<Table, MD::Table> a(*m_settings, m_pane, m_stack, t, m_hash, m_workingThread);
+    Appender<Table, MD::Table> a(*m_settings, m_pane, m_stack, t, m_hash, m_workingThread, true);
 
     auto table = static_cast<Table *>(m_stack.top());
 
@@ -435,7 +488,7 @@ void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
 {
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
-    parent->appendBlock(new Yaml(*m_settings, h, parent, m_workingThread));
+    createYaml(*m_settings, h, parent, m_workingThread);
 
     m_hash->insert(h, parent->childrenBlocks().back());
 }

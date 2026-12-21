@@ -31,7 +31,8 @@ public:
     List(const Settings &s,
          MD::List *l,
          QWidget *parent,
-         QThread *thread);
+         QThread *thread,
+         bool useHandle);
     ~List() override;
 
     //! Append child block.

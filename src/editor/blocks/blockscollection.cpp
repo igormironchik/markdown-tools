@@ -128,14 +128,9 @@ BlocksCollection::BlocksCollection(const Settings &s,
     }
 
     if (m_childrenLayout) {
-        m_childrenLayout->setContentsMargins(0, 0, 0, 0);
         m_childrenLayout->setSpacing(0);
 
-        if (m_layout) {
-            m_layout->addLayout(m_childrenLayout);
-        } else {
-            setLayout(m_childrenLayout);
-        }
+        setBaseLayout(m_childrenLayout);
     }
 
     setBackgroundRole(QPalette::Base);
@@ -144,16 +139,32 @@ BlocksCollection::BlocksCollection(const Settings &s,
 
 BlocksCollection::~BlocksCollection() = default;
 
-void BlocksCollection::setChildrenLayout(QLayout *l,
-                                         QLayout *forAppending)
+void BlocksCollection::setBaseLayout(QLayout *l)
 {
     l->setContentsMargins(0, 0, 0, 0);
 
     if (m_layout) {
+        if (m_baseLayout) {
+            m_layout->removeItem(m_baseLayout);
+            m_baseLayout->deleteLater();
+        }
+
         m_layout->addLayout(l);
     } else {
+        if (layout()) {
+            delete layout();
+        }
+
         setLayout(l);
     }
+
+    m_baseLayout = l;
+}
+
+void BlocksCollection::setChildrenLayout(QLayout *l,
+                                         QLayout *forAppending)
+{
+    setBaseLayout(l);
 
     m_childrenLayout = forAppending;
 }

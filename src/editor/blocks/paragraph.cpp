@@ -17,11 +17,12 @@ namespace MdEditor
 Paragraph::Paragraph(const Settings &s,
                      MD::Paragraph *p,
                      QWidget *parent,
-                     QThread *thread)
+                     QThread *thread,
+                     bool useHandle)
     : BlocksCollection(s,
                        parent,
                        nullptr,
-                       true,
+                       useHandle,
                        thread)
     , m_p(p)
     , m_layout(new ParagraphLayout)

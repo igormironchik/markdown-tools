@@ -33,7 +33,8 @@ public:
     Paragraph(const Settings &s,
               MD::Paragraph *p,
               QWidget *parent,
-              QThread *thread);
+              QThread *thread,
+              bool useHandle);
     ~Paragraph() override;
 
     int firstBaseline() const override;

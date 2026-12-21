@@ -23,11 +23,12 @@ namespace MdEditor
 Table::Table(const Settings &s,
              MD::Table *t,
              QWidget *parent,
-             QThread *thread)
+             QThread *thread,
+             bool useHandle)
     : BlocksCollection(s,
                        parent,
                        nullptr,
-                       true,
+                       useHandle,
                        thread)
     , m_t(t)
     , m_layout(new QGridLayout)

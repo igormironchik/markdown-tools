@@ -66,11 +66,15 @@ protected:
     void leaveEvent(QEvent *e) override;
 
 private:
+    void setBaseLayout(QLayout *l);
+
+private:
     Q_DISABLE_COPY(BlocksCollection)
 
     QVector<BlockBase *> m_children;
     QLayout *m_childrenLayout = nullptr;
     QHBoxLayout *m_layout = nullptr;
+    QLayout *m_baseLayout = nullptr;
     Handle *m_handle = nullptr;
     int m_cachedW = 0;
     int m_cachedH = 0;

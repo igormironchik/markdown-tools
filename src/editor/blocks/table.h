@@ -37,7 +37,8 @@ public:
     Table(const Settings &s,
           MD::Table *t,
           QWidget *parent,
-          QThread *thread);
+          QThread *thread,
+          bool useHandle);
     ~Table() override;
 
     void insertCell(TableCell *c,

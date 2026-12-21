@@ -6,7 +6,10 @@
 #pragma once
 
 // md-editor include.
-#include "blockbase.h"
+#include "table.h"
+
+// md4qt include.
+#include <md4qt/src/doc.h>
 
 namespace MD
 {
@@ -22,7 +25,7 @@ namespace MdEditor
 //
 
 //! Yaml.
-class Yaml : public BlockBase
+class Yaml : public Table
 {
     Q_OBJECT
 
@@ -33,10 +36,18 @@ public:
          QThread *thread);
     ~Yaml() override;
 
+    void appendDoc(QSharedPointer<MD::Document> doc);
+
 private:
     Q_DISABLE_COPY(Yaml)
 
+    QVector<QSharedPointer<MD::Document>> m_docs;
     MD::YAMLHeader *m_y = nullptr;
 }; // class Yaml
+
+void createYaml(const Settings &s,
+                MD::YAMLHeader *y,
+                BlocksCollection *parent,
+                QThread *thread);
 
 } /* namespace MdEditor */

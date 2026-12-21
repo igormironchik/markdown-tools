@@ -48,7 +48,9 @@ public:
                  const Settings &settings,
                  MD::Block *block,
                  BlocksCollection *collection,
-                 QThread *workingThread);
+                 QThread *workingThread,
+                 bool skipTopLevel,
+                 bool useHandle);
 
 protected:
     void onAddLineEnding() override;
@@ -87,6 +89,8 @@ private:
     QVector<MD::Footnote *> m_fns;
     qsizetype m_lastLine = -1;
     bool m_inParagraph = false;
+    bool m_skipTopLevel = false;
+    bool m_useHandle = true;
     MD::Link *m_currentLink = nullptr;
     QHash<MD::Item *, BlockBase *> *m_hash = nullptr;
 }; // class BlocksCollector
