@@ -41,8 +41,6 @@ public:
     void setMarkerText(const QString &t);
     void setMarkerFont(const QFont &f);
 
-    QSize minimumSizeHint() const override;
-
     void updateFont(const QFont &f) override;
 
 private Q_SLOTS:

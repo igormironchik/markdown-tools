@@ -36,8 +36,6 @@ public:
               QThread *thread);
     ~TableCell() override;
 
-    QSize minimumSizeHint() const override;
-
 protected:
     void paintEvent(QPaintEvent *) override;
 

@@ -46,6 +46,7 @@ int BlockBase::heightForWidth(int w) const
     if (layout()) {
         return layout()->hasHeightForWidth() ? layout()->heightForWidth(w) : layout()->sizeHint().height();
     }
+
     return QWidget::heightForWidth(w);
 }
 

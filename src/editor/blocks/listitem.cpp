@@ -128,15 +128,6 @@ ListItem::ListItem(const Settings &s,
 
 ListItem::~ListItem() = default;
 
-QSize ListItem::minimumSizeHint() const
-{
-    const auto fm = fontMetrics();
-
-    const auto c = BlocksCollection::minimumSizeHint();
-
-    return QSize(std::max(fm.averageCharWidth(), c.width()), std::max(fm.lineSpacing(), c.height()));
-}
-
 void ListItem::updateFont(const QFont &f)
 {
     BlocksCollection::updateFont(f);

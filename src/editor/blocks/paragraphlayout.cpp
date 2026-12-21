@@ -76,13 +76,8 @@ int ParagraphLayout::heightForWidth(int width) const
 {
     if (m_cachedWidth != width) {
         ParagraphLayout *that = const_cast<ParagraphLayout *>(this);
-
-        int h = doLayout(QRect(0, 0, width, 0), true);
-
-        that->m_cachedHeight = h;
+        that->m_cachedHeight = doLayout(QRect(0, 0, width, 0), true);
         that->m_cachedWidth = width;
-
-        return h;
     }
 
     return m_cachedHeight;
@@ -90,15 +85,15 @@ int ParagraphLayout::heightForWidth(int width) const
 
 void ParagraphLayout::setGeometry(const QRect &rect)
 {
-    const bool widthChanged = (geometry().width() != rect.width());
+    //const bool widthChanged = (geometry().width() != rect.width());
     QLayout::setGeometry(rect);
     doLayout(rect, false);
 
-    if (widthChanged) {
-        if (QWidget *pw = parentWidget()) {
-            pw->updateGeometry();
-        }
-    }
+    // if (widthChanged) {
+    //     if (QWidget *pw = parentWidget()) {
+    //         pw->updateGeometry();
+    //     }
+    // }
 }
 
 void ParagraphLayout::invalidate()
@@ -116,7 +111,23 @@ int ParagraphLayout::firstBaseline() const
 
 QSize ParagraphLayout::sizeHint() const
 {
-    return minimumSize();
+    static const int s_maxIdealWidth = 350;
+    int width = 0;
+
+    for (const QLayoutItem *item : std::as_const(m_items)) {
+        width += item->sizeHint().width();
+        if (width >= s_maxIdealWidth) {
+            width = s_maxIdealWidth;
+            break;
+        }
+    }
+
+    const QMargins margins = contentsMargins();
+    width += margins.left() + margins.right();
+
+    const int height = heightForWidth(width);
+
+    return QSize(width, height);
 }
 
 QSize ParagraphLayout::minimumSize() const
@@ -139,6 +150,7 @@ int ParagraphLayout::doLayout(const QRect &rect,
     int left, top, right, bottom;
     getContentsMargins(&left, &top, &right, &bottom);
     QRect effectiveRect = rect.adjusted(+left, +top, -right, -bottom);
+    const int maxRight = effectiveRect.x() + effectiveRect.width();
     int x = effectiveRect.x();
     int y = effectiveRect.y();
     int lineHeight = 0;
@@ -151,18 +163,20 @@ int ParagraphLayout::doLayout(const QRect &rect,
     QVector<Item> row;
     int baseline = 0;
     bool first = true;
+    int newFirstBaseline = m_firstBaseline;
 
     auto layoutRow = [&]() {
-        for (const auto &item : std::as_const(row)) {
-            auto g = item.m_item->geometry();
-            g.moveTop(g.y() + baseline - item.m_baseline);
-            item.m_item->setGeometry(g);
-        }
+        if (!test) {
+            for (const auto &item : std::as_const(row)) {
+                auto g = item.m_item->geometry();
+                g.moveTop(g.y() + baseline - item.m_baseline);
+                item.m_item->setGeometry(g);
+            }
 
-        if (first && !test) {
-            auto that = const_cast<ParagraphLayout *>(this);
-            that->m_firstBaseline = baseline;
-            first = false;
+            if (first && !test) {
+                newFirstBaseline = baseline;
+                first = false;
+            }
         }
 
         row.clear();
@@ -178,7 +192,8 @@ int ParagraphLayout::doLayout(const QRect &rect,
                 y += lineHeight;
             }
 
-            lineHeight = item->heightForWidth(effectiveRect.width());
+            lineHeight =
+                item->hasHeightForWidth() ? item->heightForWidth(effectiveRect.width()) : item->sizeHint().height();
 
             if (!test) {
                 item->setGeometry(QRect(x, y, effectiveRect.width(), lineHeight));
@@ -191,11 +206,13 @@ int ParagraphLayout::doLayout(const QRect &rect,
             continue;
         }
 
-        int nextX = x + item->sizeHint().width();
-        if (nextX > effectiveRect.right() && lineHeight > 0) {
+        const QSize itemSize = item->sizeHint();
+
+        int nextX = x + itemSize.width();
+        if (nextX > maxRight && lineHeight > 0) {
             x = effectiveRect.x();
-            y = y + lineHeight;
-            nextX = x + item->sizeHint().width();
+            y += lineHeight;
+            nextX = x + itemSize.width();
             lineHeight = 0;
 
             layoutRow();
@@ -206,18 +223,20 @@ int ParagraphLayout::doLayout(const QRect &rect,
         if (!test) {
             const auto itemBaseline = static_cast<InlineBlock *>(item->widget())->baseline();
             baseline = std::max(baseline, itemBaseline);
-            item->setGeometry(QRect(QPoint(x, y), item->sizeHint()));
+            item->setGeometry(QRect(QPoint(x, y), itemSize));
             row.append({item, itemBaseline});
         }
 
         x = nextX;
-        lineHeight = qMax(lineHeight, item->sizeHint().height());
+        lineHeight = qMax(lineHeight, itemSize.height());
     }
 
     layoutRow();
 
-    if (!test) {
-        Q_EMIT firstBaselineChanged();
+    if (!test && m_firstBaseline != newFirstBaseline) {
+        auto *that = const_cast<ParagraphLayout *>(this);
+        that->m_firstBaseline = newFirstBaseline;
+        Q_EMIT that->firstBaselineChanged();
     }
 
     return y + lineHeight + bottom;

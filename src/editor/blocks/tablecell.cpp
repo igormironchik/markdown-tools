@@ -44,19 +44,12 @@ TableCell::TableCell(const Settings &s,
     l->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
     l->setSpacing(0);
 
-    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    QSizePolicy sp(QSizePolicy::Preferred, QSizePolicy::Preferred);
     sp.setHeightForWidth(true);
     setSizePolicy(sp);
 }
 
 TableCell::~TableCell() = default;
-
-QSize TableCell::minimumSizeHint() const
-{
-    const auto fm = fontMetrics();
-
-    return QSize(s_margin * 2 + fm.averageCharWidth(), s_margin * 2 + fm.lineSpacing());
-}
 
 void TableCell::paintEvent(QPaintEvent *e)
 {
