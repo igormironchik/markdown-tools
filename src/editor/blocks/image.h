@@ -47,6 +47,8 @@ public:
     QSize minimumSizeHint() const override;
     int heightForWidth(int w) const override;
 
+    void updateWorkingDir(const QString &wd) override;
+
 protected:
     void paintEvent(QPaintEvent *) override;
     void resizeEvent(QResizeEvent *e) override;
@@ -70,6 +72,7 @@ private:
     NetRes m_data;
     QImage m_img;
     QImage m_scaled;
+    QString m_wd;
     MD::Image *m_i = nullptr;
     QFutureWatcher<NetRes> *m_watcher = nullptr;
 }; // class Image

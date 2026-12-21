@@ -138,6 +138,8 @@ void MainWindow::onWorkingDirectoryChange(const QString &)
         m_d->m_editor->onWorkingDirectoryChange(m_d->m_workingDirectoryWidget->workingDirectory(),
                                                 m_d->m_workingDirectoryWidget->useWorkingDir());
         m_d->runWhenEditorReady(std::bind(&MainWindow::onEditorReady, this));
+    } else {
+        m_d->m_pane->updateWorkingDir(m_d->m_workingDirectoryWidget->workingDirectory());
     }
 }
 

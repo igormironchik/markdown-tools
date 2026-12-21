@@ -188,6 +188,15 @@ int BlocksCollection::firstBaseline() const
     return (!childrenBlocks().isEmpty() ? childrenBlocks().front()->firstBaseline() : -1);
 }
 
+void BlocksCollection::updateWorkingDir(const QString &wd)
+{
+    for (auto i = 0; i < m_children.size(); ++i) {
+        m_children[i]->updateWorkingDir(wd);
+    }
+
+    BlockBase::updateWorkingDir(wd);
+}
+
 void BlocksCollection::appendBlock(BlockBase *child)
 {
     child->setParent(this);

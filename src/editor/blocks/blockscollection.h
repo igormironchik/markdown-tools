@@ -57,6 +57,7 @@ public:
 
     void init() override;
     int firstBaseline() const override;
+    void updateWorkingDir(const QString &wd) override;
 
     //! \return Children layout.
     virtual QLayout *childrenLayout() const;

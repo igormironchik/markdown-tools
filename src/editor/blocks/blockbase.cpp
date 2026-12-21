@@ -58,6 +58,10 @@ void BlockBase::updateFont(const QFont &font)
     updateGeometry();
 }
 
+void BlockBase::updateWorkingDir(const QString &)
+{
+}
+
 int BlockBase::firstBaseline() const
 {
     return -1;

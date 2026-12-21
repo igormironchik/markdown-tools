@@ -26,6 +26,10 @@
 #include "modules/svg/include/SkSVGNode.h"
 #include "modules/svg/include/SkSVGRenderContext.h"
 
+// Qt include.
+#include <QDir>
+#include <QFileInfo>
+
 // C++ include.
 #include <limits>
 
@@ -107,6 +111,7 @@ Image::Image(const Settings &s,
                   parent,
                   thread)
     , m_i(i)
+    , m_wd(m_i ? QFileInfo(m_i->url()).absoluteFilePath() : QString())
     , m_watcher(new QFutureWatcher<NetRes>(this))
 {
     connect(m_watcher, &QFutureWatcher<NetRes>::finished, this, &Image::loadingFinished);
@@ -187,6 +192,15 @@ int Image::heightForWidth(int w) const
 
         return s_minHeight;
     }
+}
+
+void Image::updateWorkingDir(const QString &wd)
+{
+    m_wd = wd;
+
+    m_data.m_data = loadImage(m_i, &m_data.m_isSvg);
+
+    applyImage();
 }
 
 void Image::loadingFinished()
@@ -312,22 +326,24 @@ QByteArray Image::localImage(const QString &fileName,
 QByteArray Image::loadImage(MD::Image *item,
                             bool *isSvg) const
 {
-    if (QFile::exists(item->url())) {
-        if (item->url().toLower().endsWith(QStringLiteral("svg"))) {
-            return localImage(item->url(), true, false, isSvg);
-        } else if (item->url().toLower().endsWith(QStringLiteral("svgz"))
-                   || item->url().toLower().endsWith(QStringLiteral("svg.gz"))) {
-            return localImage(item->url(), true, true, isSvg);
-        } else {
-            return localImage(item->url(), false, false, isSvg);
-        }
-    } else if (!QUrl(item->url()).isRelative()) {
-        QPromise<NetRes> promise;
-        m_watcher->setFuture(promise.future());
+    if (item) {
+        if (QFile::exists(m_wd + QDir::separator() + QFileInfo(item->url()).fileName())) {
+            if (item->url().toLower().endsWith(QStringLiteral("svg"))) {
+                return localImage(item->url(), true, false, isSvg);
+            } else if (item->url().toLower().endsWith(QStringLiteral("svgz"))
+                       || item->url().toLower().endsWith(QStringLiteral("svg.gz"))) {
+                return localImage(item->url(), true, true, isSvg);
+            } else {
+                return localImage(item->url(), false, false, isSvg);
+            }
+        } else if (!QUrl(item->url()).isRelative()) {
+            QPromise<NetRes> promise;
+            m_watcher->setFuture(promise.future());
 
-        auto load = new LoadImageFromNetwork(QUrl(item->url()), std::move(promise));
-        load->moveToThread(workingThread());
-        Q_EMIT load->start();
+            auto load = new LoadImageFromNetwork(QUrl(item->url()), std::move(promise));
+            load->moveToThread(workingThread());
+            Q_EMIT load->start();
+        }
     }
 
     return missingImage(isSvg);

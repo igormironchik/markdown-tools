@@ -45,6 +45,7 @@ public:
 
     virtual void init();
     virtual void updateFont(const QFont &font);
+    virtual void updateWorkingDir(const QString &wd);
     virtual int firstBaseline() const;
 
 private:
