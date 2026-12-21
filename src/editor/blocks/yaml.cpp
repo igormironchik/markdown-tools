@@ -201,9 +201,7 @@ Yaml::Yaml(const Settings &s,
             false)
     , m_y(y)
 {
-    QSizePolicy sp(QSizePolicy::Maximum, QSizePolicy::Preferred);
-    sp.setHeightForWidth(true);
-    setSizePolicy(sp);
+    setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
 }
 
 Yaml::~Yaml() = default;

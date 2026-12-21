@@ -24,9 +24,7 @@ BlockBase::BlockBase(const Settings &s,
     , m_settings(s)
     , m_workingThread(thread)
 {
-    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Preferred);
-    sp.setHeightForWidth(true);
-    setSizePolicy(sp);
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
 }
 
 BlockBase::~BlockBase() = default;
@@ -39,15 +37,6 @@ void BlockBase::init()
 bool BlockBase::hasHeightForWidth() const
 {
     return true;
-}
-
-int BlockBase::heightForWidth(int w) const
-{
-    if (layout()) {
-        return layout()->hasHeightForWidth() ? layout()->heightForWidth(w) : layout()->sizeHint().height();
-    }
-
-    return QWidget::heightForWidth(w);
 }
 
 QSize BlockBase::sizeHint() const

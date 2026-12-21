@@ -41,9 +41,7 @@ BlocksPane::BlocksPane(const Settings &s,
     childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
     childrenLayout()->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
 
-    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    sp.setHeightForWidth(true);
-    setSizePolicy(sp);
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 
     m_workingThread->start();
 }

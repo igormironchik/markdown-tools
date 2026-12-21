@@ -44,9 +44,7 @@ TableCell::TableCell(const Settings &s,
     l->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
     l->setSpacing(0);
 
-    QSizePolicy sp(QSizePolicy::Preferred, QSizePolicy::Preferred);
-    sp.setHeightForWidth(true);
-    setSizePolicy(sp);
+    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 }
 
 TableCell::~TableCell() = default;
