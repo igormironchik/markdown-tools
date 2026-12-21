@@ -222,6 +222,9 @@ void createYaml(const Settings &s,
         try {
             yamlToTable(YAML::Load(y->yaml().toStdString()), s, y, parent, thread, yaml, true, false, 0, 0);
         } catch (const YAML::Exception &) {
+            while (!yaml->childrenBlocks().isEmpty()) {
+                yaml->takeBlockAt(0)->deleteLater();
+            }
             auto text = new Text(s, QObject::tr("Syntax Error in YAML"), nullptr, yaml, nullptr, thread);
             yaml->appendBlock(text);
             parent->appendBlock(yaml);
