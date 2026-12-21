@@ -201,7 +201,6 @@ Yaml::Yaml(const Settings &s,
             false)
     , m_y(y)
 {
-    setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
 }
 
 Yaml::~Yaml() = default;
@@ -218,6 +217,7 @@ void createYaml(const Settings &s,
 {
     if (!y->yaml().isEmpty()) {
         auto yaml = new Yaml(s, y, parent, thread);
+        yaml->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
 
         try {
             yamlToTable(YAML::Load(y->yaml().toStdString()), s, y, parent, thread, yaml, true, false, 0, 0);
