@@ -7,12 +7,7 @@
 
 // md-editor include.
 #include "../settings.h"
-#include "blockscollection.h"
-
-QT_BEGIN_NAMESPACE
-class QStackedWidget;
-class QThread;
-QT_END_NAMESPACE
+#include "block.h"
 
 namespace MdEditor
 {
@@ -25,7 +20,7 @@ class Find;
 //
 
 //! Pane with blocks.
-class BlocksPane : public BlocksCollection
+class BlocksPane : public Block
 {
     Q_OBJECT
 
@@ -56,11 +51,10 @@ private:
     Q_DISABLE_COPY(BlocksPane)
 
     QString m_docName;
-    QStackedWidget *m_stack = nullptr;
     QThread *m_workingThread = nullptr;
     EditorStuff m_editor;
     QSharedPointer<MD::Document> m_doc;
-    QHash<MD::Item *, BlockBase *> m_hash;
+    QHash<MD::Item *, Block *> m_hash;
     MD::Parser m_parser;
 }; // class BlocksPane
 

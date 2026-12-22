@@ -26,10 +26,10 @@ Footnote::Footnote(const Settings &s,
                    const EditorStuff &editor)
     : ListItem(s,
                nullptr,
-               parent,
                thread,
                false,
-               editor)
+               editor,
+               parent)
     , m_f(f)
     , m_number(number)
     , m_maxNumber(maxNumber)
@@ -51,7 +51,7 @@ int Footnote::number() const
 
 void Footnote::init()
 {
-    BlocksCollection::init();
+    Block::init();
 
     auto f = settings().m_blockFont;
     f.setBold(true);
@@ -60,7 +60,6 @@ void Footnote::init()
     calcMarkerWidth();
     setMarkerText(QStringLiteral("%1.").arg(QString::number(m_number)));
     setMarkerWidth(m_width);
-    setMarkerFont(f);
 }
 
 } /* namespace MdEditor */

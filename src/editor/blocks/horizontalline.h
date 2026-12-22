@@ -30,9 +30,9 @@ class HorizontalLine : public FootnotesLine
 public:
     HorizontalLine(const Settings &s,
                    MD::HorizontalLine *hl,
-                   QWidget *parent,
                    QThread *thread,
-                   const EditorStuff &editor);
+                   const EditorStuff &editor,
+                   QWidget *parent);
     ~HorizontalLine() override;
 
 private:

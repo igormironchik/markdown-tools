@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
+#include "block.h"
 
 QT_BEGIN_NAMESPACE
 class QGridLayout;
@@ -29,25 +29,22 @@ class TableCell;
 //
 
 //! Table.
-class Table : public BlocksCollection
+class Table : public Block
 {
     Q_OBJECT
 
 public:
     Table(const Settings &s,
           MD::Table *t,
-          QWidget *parent,
           QThread *thread,
           bool useHandle,
-          const EditorStuff &editor);
+          const EditorStuff &editor,
+          QWidget *parent);
     ~Table() override;
 
     void insertCell(TableCell *c,
                     int row,
                     int column);
-
-    //! \return Children layout.
-    QLayout *childrenLayout() const override;
 
 private:
     Q_DISABLE_COPY(Table)

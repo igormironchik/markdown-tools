@@ -71,12 +71,10 @@ set(LIB_SRC
     preview_settings.h
     preview_settings.cpp
     preview_settings.ui
-    blocks/blockbase.cpp
-    blocks/blockbase.h
     blocks/blockspane.cpp
     blocks/blockspane.h
-    blocks/blockscollection.cpp
-    blocks/blockscollection.h
+    blocks/block.cpp
+    blocks/block.h
     blocks/blockscollector.cpp
     blocks/blockscollector.h
     blocks/blockquote.cpp

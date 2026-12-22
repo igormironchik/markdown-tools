@@ -8,6 +8,9 @@
 // md-editor include.
 #include "link.h"
 
+// Qt include.
+#include <QPixmap>
+
 namespace MD
 {
 
@@ -25,35 +28,26 @@ namespace MdEditor
 //! Math.
 class Math : public InlineBlock
 {
-    Q_OBJECT
-
 public:
     Math(const Settings &s,
          MD::Math *m,
-         QWidget *parent,
          MD::Link *inLink,
          QThread *thread,
-         const EditorStuff &editor);
+         QWidget *parent);
     ~Math() override;
 
     bool isInline() const;
 
-    QSize minimumSizeHint() const override;
-    QSize sizeHint() const override;
-    int heightForWidth(int) const override;
-
     int baseline() const override;
     void updateFont(const QFont &f) override;
-
-protected:
-    void paintEvent(QPaintEvent *) override;
+    void draw(QPainter &p) override;
+    QSize size() const override;
 
 private:
     void initPixmap();
 
 private:
-    Q_DISABLE_COPY(Math)
-
+    QSize m_size;
     QPixmap m_expr;
     MD::Math *m_m = nullptr;
     int m_baseline = 0;

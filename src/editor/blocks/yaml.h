@@ -15,6 +15,7 @@ namespace MD
 {
 
 class YAMLHeader;
+
 }
 
 namespace MdEditor
@@ -32,12 +33,14 @@ class Yaml : public Table
 public:
     Yaml(const Settings &s,
          MD::YAMLHeader *y,
-         QWidget *parent,
          QThread *thread,
-         const EditorStuff &editor);
+         const EditorStuff &editor,
+         QWidget *parent);
     ~Yaml() override;
 
     void appendDoc(QSharedPointer<MD::Document> doc);
+
+    void initDefaultLayout();
 
 private:
     Q_DISABLE_COPY(Yaml)
@@ -48,7 +51,7 @@ private:
 
 void createYaml(const Settings &s,
                 MD::YAMLHeader *y,
-                BlocksCollection *parent,
+                Block *parent,
                 QThread *thread,
                 const EditorStuff &editor);
 

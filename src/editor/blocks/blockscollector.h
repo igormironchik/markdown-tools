@@ -18,9 +18,8 @@ QT_END_NAMESPACE
 namespace MdEditor
 {
 
-class BlockBase;
 class BlocksPane;
-class BlocksCollection;
+class Block;
 class Settings;
 struct EditorStuff;
 
@@ -37,7 +36,7 @@ public:
 
     //! Collect blocks.
     void collect(QHash<MD::Item *,
-                       BlockBase *> &hash,
+                       Block *> &hash,
                  const Settings &settings,
                  QSharedPointer<MD::Document> doc,
                  BlocksPane *pane,
@@ -46,10 +45,10 @@ public:
 
     //! Collect blocks.
     void collect(QHash<MD::Item *,
-                       BlockBase *> &hash,
+                       Block *> &hash,
                  const Settings &settings,
                  MD::Block *block,
-                 BlocksCollection *collection,
+                 Block *collection,
                  QThread *workingThread,
                  bool skipTopLevel,
                  bool useHandle,
@@ -89,14 +88,14 @@ private:
     const Settings *m_settings = nullptr;
     const EditorStuff *m_editor = nullptr;
     QThread *m_workingThread = nullptr;
-    QStack<BlocksCollection *> m_stack;
+    QStack<Block *> m_stack;
     QVector<MD::Footnote *> m_fns;
     qsizetype m_lastLine = -1;
     bool m_inParagraph = false;
     bool m_skipTopLevel = false;
     bool m_useHandle = true;
     MD::Link *m_currentLink = nullptr;
-    QHash<MD::Item *, BlockBase *> *m_hash = nullptr;
+    QHash<MD::Item *, Block *> *m_hash = nullptr;
 }; // class BlocksCollector
 
 } /* namespace MdEditor */

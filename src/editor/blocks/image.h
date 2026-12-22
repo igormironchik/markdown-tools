@@ -10,6 +10,7 @@
 
 // Qt include.
 #include <QFutureWatcher>
+#include <QImage>
 
 namespace MD
 {
@@ -33,26 +34,18 @@ struct NetRes {
 //! Image.
 class Image : public InlineBlock
 {
-    Q_OBJECT
-
 public:
     Image(const Settings &s,
           MD::Image *i,
-          QWidget *parent,
           MD::Link *inLink,
           QThread *thread,
-          const EditorStuff &editor);
+          QWidget *parent);
     ~Image() override;
 
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
-    int heightForWidth(int w) const override;
-
     void updateWorkingDir(const QString &wd) override;
-
-protected:
-    void paintEvent(QPaintEvent *) override;
-    void resizeEvent(QResizeEvent *e) override;
+    void draw(QPainter &p) override;
+    QSize size() const override;
+    int heightForWidth(int w) const override;
 
 private:
     QByteArray loadImage(MD::Image *item,
@@ -63,15 +56,11 @@ private:
                           bool zipped,
                           bool *setIsSvg) const;
     void applyImage();
-
-private Q_SLOTS:
     void loadingFinished();
 
 private:
-    Q_DISABLE_COPY(Image)
-
     MD::Image *m_i = nullptr;
-    QFutureWatcher<NetRes> *m_watcher = nullptr;
+    QSharedPointer<QFutureWatcher<NetRes>> m_watcher;
     NetRes m_data;
     QImage m_img;
     QImage m_scaled;

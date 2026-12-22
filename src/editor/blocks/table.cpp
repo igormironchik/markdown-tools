@@ -22,22 +22,19 @@ namespace MdEditor
 
 Table::Table(const Settings &s,
              MD::Table *t,
-             QWidget *parent,
              QThread *thread,
              bool useHandle,
-             const EditorStuff &editor)
-    : BlocksCollection(s,
-                       parent,
-                       nullptr,
-                       useHandle,
-                       thread,
-                       editor)
+             const EditorStuff &editor,
+             QWidget *parent)
+    : Block(s,
+            useHandle,
+            thread,
+            editor,
+            parent)
     , m_t(t)
-    , m_layout(new QGridLayout)
+    , m_layout(new QGridLayout(this))
 {
     m_layout->setSpacing(0);
-
-    setChildrenLayout(m_layout, nullptr);
 }
 
 Table::~Table() = default;
@@ -48,12 +45,7 @@ void Table::insertCell(TableCell *c,
 {
     m_layout->addWidget(c, row, column);
 
-    BlocksCollection::appendBlock(c);
-}
-
-QLayout *Table::childrenLayout() const
-{
-    return m_layout;
+    Block::appendBlock(c);
 }
 
 } /* namespace MdEditor */

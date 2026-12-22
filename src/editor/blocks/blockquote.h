@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
+#include "block.h"
 
 namespace MD
 {
@@ -23,19 +23,17 @@ namespace MdEditor
 //
 
 //! Blockquote.
-class Blockquote : public BlocksCollection
+class Blockquote : public Block
 {
     Q_OBJECT
 
 public:
     Blockquote(const Settings &s,
                MD::Blockquote *b,
-               QWidget *parent,
                QThread *thread,
-               const EditorStuff &editor);
+               const EditorStuff &editor,
+               QWidget *parent);
     ~Blockquote() override;
-
-    void updateFont(const QFont &f) override;
 
 private:
     Q_DISABLE_COPY(Blockquote)

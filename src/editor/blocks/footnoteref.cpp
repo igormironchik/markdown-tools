@@ -21,18 +21,16 @@ namespace MdEditor
 
 FootnoteRef::FootnoteRef(const Settings &s,
                          const QHash<MD::Item *,
-                                     BlockBase *> &hash,
+                                     Block *> &hash,
                          QSharedPointer<MD::Document> doc,
                          MD::FootnoteRef *t,
-                         QWidget *parent,
                          MD::Link *inLink,
                          QThread *thread,
-                         const EditorStuff &editor)
+                         QWidget *parent)
     : InlineBlock(s,
                   inLink,
-                  parent,
                   thread,
-                  editor)
+                  parent)
     , m_t(t)
     , m_hash(hash)
     , m_doc(doc)
@@ -41,29 +39,22 @@ FootnoteRef::FootnoteRef(const Settings &s,
 
 FootnoteRef::~FootnoteRef() = default;
 
-QSize FootnoteRef::sizeHint() const
-{
-    return minimumSizeHint();
-}
-
-QSize FootnoteRef::minimumSizeHint() const
-{
-    return QSize(m_width, m_height);
-}
-
 int FootnoteRef::baseline() const
 {
     return m_baseline;
 }
 
-void FootnoteRef::paintEvent(QPaintEvent *)
+QSize FootnoteRef::size() const
 {
-    QPainter p(this);
+    return m_size;
+}
 
+void FootnoteRef::draw(QPainter &p)
+{
     if (settings().m_colors.m_enabled) {
         p.setPen(settings().m_colors.m_linkColor);
     } else {
-        p.setPen(palette().color(QPalette::Highlight));
+        p.setPen(parentWidget()->palette().color(QPalette::Highlight));
     }
 
     p.setFont(actualFont());
@@ -76,7 +67,7 @@ void FootnoteRef::paintEvent(QPaintEvent *)
 
 void FootnoteRef::updateFont(const QFont &f)
 {
-    setFont(applyStyles(f, (m_t ? m_t->opts() : 0)));
+    InlineBlock::updateFont(applyStyles(f, (m_t ? m_t->opts() : 0)));
 
     calcGeometry();
 }
@@ -96,15 +87,15 @@ QFont FootnoteRef::actualFont() const
 
 void FootnoteRef::calcGeometry()
 {
-    QFontMetrics fm = fontMetrics();
+    QFontMetrics fm(font());
     QFontMetrics afm(actualFont());
 
-    m_width = afm.horizontalAdvance(
+    auto width = afm.horizontalAdvance(
         QString::number(static_cast<Footnote *>(m_hash[m_doc->footnotesMap()[m_t->id()].footnote().get()])->number()));
     m_baseline = fm.ascent() + (afm.ascent() - fm.ascent() / 2);
-    m_height = m_baseline + fm.descent();
+    auto height = m_baseline + fm.descent();
 
-    updateGeometry();
+    m_size = QSize(width, height);
 }
 
 } /* namespace MdEditor */

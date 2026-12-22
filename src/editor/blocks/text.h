@@ -25,42 +25,32 @@ namespace MdEditor
 //! Text.
 class Text : public InlineBlock
 {
-    Q_OBJECT
-
 public:
     Text(const Settings &s,
          const QString &word,
          MD::Text *t,
-         QWidget *parent,
          MD::Link *inLink,
          QThread *thread,
-         const EditorStuff &editor);
+         QWidget *parent);
     ~Text() override;
 
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
-
+    QSize size() const override;
     void updateFont(const QFont &font) override;
     int baseline() const override;
+    void draw(QPainter &p) override;
 
 protected:
     friend class BlocksCollector;
 
     void appendSpace();
 
-protected:
-    void paintEvent(QPaintEvent *) override;
-
 private:
     void calcGeometry();
 
 private:
-    Q_DISABLE_COPY(Text)
-
     MD::Text *m_t = nullptr;
     QString m_word;
-    int m_width = -1;
-    int m_height;
+    QSize m_size;
 }; // class Text
 
 } /* namespace MdEditor */

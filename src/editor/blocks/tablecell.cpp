@@ -26,27 +26,19 @@ TableCell::TableCell(const Settings &s,
                      MD::TableCell *tc,
                      int row,
                      int column,
-                     QWidget *parent,
                      QThread *thread,
-                     const EditorStuff &editor)
-    : BlocksCollection(s,
-                       parent,
-                       nullptr,
-                       false,
-                       thread,
-                       editor)
+                     const EditorStuff &editor,
+                     QWidget *parent)
+    : Paragraph(s,
+                nullptr,
+                thread,
+                false,
+                editor,
+                parent)
     , m_tc(tc)
     , m_row(row)
     , m_column(column)
 {
-    auto l = new ParagraphLayout;
-
-    setChildrenLayout(l, l);
-
-    l->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
-    l->setSpacing(0);
-
-    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 }
 
 TableCell::~TableCell() = default;
@@ -55,14 +47,12 @@ void TableCell::paintEvent(QPaintEvent *e)
 {
     QPainter p(this);
 
-    Table *parent = qobject_cast<Table *>(parentWidget());
-
     bool adjustRight = false;
     bool adjustBottom = false;
     int rowsCount = 1;
 
-    if (parent) {
-        QGridLayout *gridLayout = qobject_cast<QGridLayout *>(parent->childrenLayout());
+    if (parentWidget()) {
+        QGridLayout *gridLayout = qobject_cast<QGridLayout *>(parentWidget()->layout());
         if (gridLayout) {
             rowsCount = gridLayout->rowCount();
             const auto idx = gridLayout->indexOf(this);
@@ -92,7 +82,7 @@ void TableCell::paintEvent(QPaintEvent *e)
 
     p.drawRect(rect().adjusted(0, 0, adjustRight ? -1 : 0, adjustBottom ? -1 : 0));
 
-    BlocksCollection::paintEvent(e);
+    Paragraph::paintEvent(e);
 }
 
 } /* namespace MdEditor */

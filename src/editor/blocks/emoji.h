@@ -25,28 +25,22 @@ namespace MdEditor
 //! Emoji.
 class Emoji : public InlineBlock
 {
-    Q_OBJECT
-
 public:
     Emoji(const Settings &s,
           MdPdf::EmojiItem *i,
-          QWidget *parent,
           MD::Link *inLink,
           QThread *thread,
-          const EditorStuff &editor);
+          QWidget *parent);
     ~Emoji() override;
 
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
     int baseline() const override;
-
-protected:
-    void paintEvent(QPaintEvent *) override;
+    QSize size() const override;
+    void updateFont(const QFont &font) override;
+    void draw(QPainter &p) override;
 
 private:
-    Q_DISABLE_COPY(Emoji)
-
     MdPdf::EmojiItem *m_i = nullptr;
+    QSize m_size = QSize(0, 0);
 }; // class Emoji
 
 } /* namespace MdEditor */

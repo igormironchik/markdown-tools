@@ -11,6 +11,7 @@
 #include <md-pdf-lib/src/emoji_parser.h>
 
 // Qt include.
+#include <QFontMetrics>
 #include <QPainter>
 
 namespace MdEditor
@@ -22,40 +23,38 @@ namespace MdEditor
 
 Emoji::Emoji(const Settings &s,
              MdPdf::EmojiItem *i,
-             QWidget *parent,
              MD::Link *inLink,
              QThread *thread,
-             const EditorStuff &editor)
+             QWidget *parent)
     : InlineBlock(s,
                   inLink,
-                  parent,
                   thread,
-                  editor)
+                  parent)
     , m_i(i)
 {
-    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 }
 
 Emoji::~Emoji() = default;
 
 int Emoji::baseline() const
 {
-    return fontMetrics().ascent();
+    return QFontMetrics(font()).ascent();
 }
 
-QSize Emoji::sizeHint() const
+QSize Emoji::size() const
 {
-    return minimumSizeHint();
+    return m_size;
 }
 
-QSize Emoji::minimumSizeHint() const
+void Emoji::updateFont(const QFont &f)
 {
-    return fontMetrics().boundingRect(s_emojiMap[m_i->emojiName()]).size();
+    InlineBlock::updateFont(f);
+
+    m_size = QFontMetrics(font()).boundingRect(s_emojiMap[m_i->emojiName()]).size();
 }
 
-void Emoji::paintEvent(QPaintEvent *)
+void Emoji::draw(QPainter &p)
 {
-    QPainter p(this);
     p.drawText(rect(), Qt::AlignCenter, s_emojiMap[m_i->emojiName()]);
 }
 

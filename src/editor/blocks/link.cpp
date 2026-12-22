@@ -5,6 +5,7 @@
 
 // md-editor include.
 #include "link.h"
+#include "../settings.h"
 
 namespace MdEditor
 {
@@ -15,14 +16,12 @@ namespace MdEditor
 
 InlineBlock::InlineBlock(const Settings &s,
                          MD::Link *l,
-                         QWidget *parent,
                          QThread *thread,
-                         const EditorStuff &editor)
-    : BlockBase(s,
-                parent,
-                thread,
-                editor)
-    , m_l(l)
+                         QWidget *parent)
+    : m_l(l)
+    , m_settings(s)
+    , m_workingThread(thread)
+    , m_parent(parent)
 {
 }
 
@@ -36,6 +35,64 @@ bool InlineBlock::isLink() const
 int InlineBlock::baseline() const
 {
     return 0;
+}
+
+const Settings &InlineBlock::settings() const
+{
+    return m_settings;
+}
+
+void InlineBlock::init()
+{
+    updateFont(settings().m_blockFont);
+}
+
+void InlineBlock::updateFont(const QFont &f)
+{
+    m_font = f;
+}
+
+QSize InlineBlock::size() const
+{
+    return QSize(0, 0);
+}
+
+void InlineBlock::draw(QPainter &)
+{
+}
+
+const QFont &InlineBlock::font() const
+{
+    return m_font;
+}
+
+const QRect &InlineBlock::rect() const
+{
+    return m_rect;
+}
+
+void InlineBlock::setRect(const QRect &r)
+{
+    m_rect = r;
+}
+
+QWidget *InlineBlock::parentWidget() const
+{
+    return m_parent;
+}
+
+void InlineBlock::updateWorkingDir(const QString &)
+{
+}
+
+int InlineBlock::heightForWidth(int) const
+{
+    return size().width();
+}
+
+QThread *InlineBlock::workingThread() const
+{
+    return m_workingThread;
 }
 
 } /* namespace MdEditor */

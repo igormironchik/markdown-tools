@@ -27,39 +27,32 @@ namespace MdEditor
 
 InlineCode::InlineCode(const Settings &s,
                        MD::Code *c,
-                       QWidget *parent,
                        MD::Link *inLink,
                        QThread *thread,
-                       const EditorStuff &editor)
+                       QWidget *parent)
     : InlineBlock(s,
                   inLink,
-                  parent,
                   thread,
-                  editor)
+                  parent)
     , m_c(c)
 {
 }
 
 InlineCode::~InlineCode() = default;
 
-QSize InlineCode::sizeHint() const
+QSize InlineCode::size() const
 {
-    return minimumSizeHint();
-}
-
-QSize InlineCode::minimumSizeHint() const
-{
-    return QSize(m_width, m_height);
+    return m_size;
 }
 
 void InlineCode::calcGeometry()
 {
-    QFontMetrics fm = fontMetrics();
+    QFontMetrics fm(font());
 
-    m_width = fm.horizontalAdvance(m_c->text());
-    m_height = fm.lineSpacing() + 2;
+    auto width = fm.horizontalAdvance(m_c->text());
+    auto height = fm.lineSpacing() + 2;
 
-    updateGeometry();
+    m_size = QSize(width, height);
 }
 
 void InlineCode::updateFont(const QFont &f)
@@ -76,14 +69,14 @@ void InlineCode::updateFont(const QFont &f)
         tmp.setPixelSize(f.pixelSize());
     }
 
-    setFont(tmp);
+    InlineBlock::updateFont(tmp);
 
     calcGeometry();
 }
 
 int InlineCode::baseline() const
 {
-    return fontMetrics().ascent() + 1;
+    return QFontMetrics(font()).ascent() + 1;
 }
 
 QColor blendColors(const QColor &c1,
@@ -101,17 +94,16 @@ QColor blendColors(const QColor &c1,
     return QColor(r, g, b, a);
 }
 
-void InlineCode::paintEvent(QPaintEvent *)
+void InlineCode::draw(QPainter &p)
 {
-    QPainter p(this);
     p.setPen(Qt::NoPen);
     const auto isDark = (qApp->styleHints()->colorScheme() == Qt::ColorScheme::Dark);
 
     if (isLink() && settings().m_colors.m_enabled) {
-        p.setBrush(
-            blendColors(palette().color(isDark ? QPalette::Midlight : QPalette::Mid), settings().m_colors.m_linkColor));
+        p.setBrush(blendColors(parentWidget()->palette().color(isDark ? QPalette::Midlight : QPalette::Mid),
+                               settings().m_colors.m_linkColor));
     } else {
-        p.setBrush(palette().color(isDark ? QPalette::Midlight : QPalette::Mid));
+        p.setBrush(parentWidget()->palette().color(isDark ? QPalette::Midlight : QPalette::Mid));
     }
 
     p.drawRoundedRect(rect().adjusted(0, 1, 0, -1), s_margin, s_margin);
@@ -119,7 +111,7 @@ void InlineCode::paintEvent(QPaintEvent *)
     if (isLink() && settings().m_colors.m_enabled) {
         p.setPen(settings().m_colors.m_linkColor);
     } else {
-        p.setPen(palette().color(QPalette::Text));
+        p.setPen(parentWidget()->palette().color(QPalette::Text));
     }
 
     p.drawText(rect(), Qt::AlignCenter, m_c->text());

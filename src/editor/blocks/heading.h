@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
+#include "block.h"
 
 namespace MD
 {
@@ -23,16 +23,16 @@ namespace MdEditor
 //
 
 //! Heading.
-class Heading : public BlocksCollection
+class Heading : public Block
 {
     Q_OBJECT
 
 public:
     Heading(const Settings &s,
             MD::Heading *h,
-            QWidget *parent,
             QThread *thread,
-            const EditorStuff &editor);
+            const EditorStuff &editor,
+            QWidget *parent);
     ~Heading() override;
 
     void init() override;

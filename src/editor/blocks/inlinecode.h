@@ -22,38 +22,28 @@ namespace MdEditor
 // InlineCode
 //
 
-//! InlineCode.
+//! Inline code.
 class InlineCode : public InlineBlock
 {
-    Q_OBJECT
-
 public:
     InlineCode(const Settings &s,
                MD::Code *c,
-               QWidget *parent,
                MD::Link *inLink,
                QThread *thread,
-               const EditorStuff &editor);
+               QWidget *parent);
     ~InlineCode() override;
-
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
 
     void updateFont(const QFont &font) override;
     int baseline() const override;
-
-protected:
-    void paintEvent(QPaintEvent *) override;
+    void draw(QPainter &p) override;
+    QSize size() const override;
 
 private:
     void calcGeometry();
 
 private:
-    Q_DISABLE_COPY(InlineCode)
-
+    QSize m_size;
     MD::Code *m_c = nullptr;
-    int m_width = -1;
-    int m_height;
 }; // class InlineCode
 
 } /* namespace MdEditor */

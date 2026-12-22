@@ -19,24 +19,13 @@ namespace MdEditor
 // ParagraphLayout
 //
 
-ParagraphLayout::ParagraphLayout(QWidget *parent,
-                                 int margin)
-    : QLayout(parent)
-{
-    setContentsMargins(margin, margin, margin, margin);
-}
+ParagraphLayout::ParagraphLayout() = default;
 
-ParagraphLayout::~ParagraphLayout()
-{
-    QLayoutItem *item;
-    while ((item = takeAt(0))) {
-        delete item;
-    }
-}
+ParagraphLayout::~ParagraphLayout() = default;
 
-void ParagraphLayout::addItem(QLayoutItem *item)
+void ParagraphLayout::addBlock(QSharedPointer<InlineBlock> b)
 {
-    m_items.append(item);
+    m_items.append(b);
 }
 
 int ParagraphLayout::count() const
@@ -44,32 +33,13 @@ int ParagraphLayout::count() const
     return m_items.size();
 }
 
-QLayoutItem *ParagraphLayout::itemAt(int index) const
+InlineBlock *ParagraphLayout::blockAt(int index) const
 {
     if (index >= 0 && index < m_items.size()) {
-        return m_items.at(index);
+        return m_items.at(index).get();
     }
 
     return nullptr;
-}
-
-QLayoutItem *ParagraphLayout::takeAt(int index)
-{
-    if (index >= 0 && index < m_items.size()) {
-        return m_items.takeAt(index);
-    }
-
-    return nullptr;
-}
-
-Qt::Orientations ParagraphLayout::expandingDirections() const
-{
-    return {};
-}
-
-bool ParagraphLayout::hasHeightForWidth() const
-{
-    return true;
 }
 
 int ParagraphLayout::heightForWidth(int width) const
@@ -85,16 +55,8 @@ int ParagraphLayout::heightForWidth(int width) const
 
 void ParagraphLayout::setGeometry(const QRect &rect)
 {
-    QLayout::setGeometry(rect);
+    m_rect = rect;
     doLayout(rect, false);
-}
-
-void ParagraphLayout::invalidate()
-{
-    m_cachedWidth = -1;
-    m_cachedHeight = -1;
-
-    QLayout::invalidate();
 }
 
 int ParagraphLayout::firstBaseline() const
@@ -102,54 +64,16 @@ int ParagraphLayout::firstBaseline() const
     return m_firstBaseline;
 }
 
-QSize ParagraphLayout::sizeHint() const
-{
-    static const int s_maxIdealWidth = 350;
-    int width = 0;
-
-    for (const QLayoutItem *item : std::as_const(m_items)) {
-        width += item->sizeHint().width();
-        if (width >= s_maxIdealWidth) {
-            width = s_maxIdealWidth;
-            break;
-        }
-    }
-
-    const QMargins margins = contentsMargins();
-    width += margins.left() + margins.right();
-
-    const int height = heightForWidth(width);
-
-    return QSize(width, height);
-}
-
-QSize ParagraphLayout::minimumSize() const
-{
-    QSize size;
-
-    for (const QLayoutItem *item : std::as_const(m_items)) {
-        size = size.expandedTo(item->minimumSize());
-    }
-
-    const QMargins margins = contentsMargins();
-    size += QSize(margins.left() + margins.right(), margins.top() + margins.bottom());
-
-    return size;
-}
-
 int ParagraphLayout::doLayout(const QRect &rect,
                               bool test) const
 {
-    int left, top, right, bottom;
-    getContentsMargins(&left, &top, &right, &bottom);
-    QRect effectiveRect = rect.adjusted(+left, +top, -right, -bottom);
-    const int maxRight = effectiveRect.x() + effectiveRect.width();
-    int x = effectiveRect.x();
-    int y = effectiveRect.y();
+    const int maxRight = rect.x() + rect.width();
+    int x = rect.x();
+    int y = rect.y();
     int lineHeight = 0;
 
     struct Item {
-        QLayoutItem *m_item;
+        QSharedPointer<InlineBlock> m_item;
         int m_baseline;
     };
 
@@ -161,9 +85,9 @@ int ParagraphLayout::doLayout(const QRect &rect,
     auto layoutRow = [&]() {
         if (!test) {
             for (const auto &item : std::as_const(row)) {
-                auto g = item.m_item->geometry();
+                auto g = item.m_item->rect();
                 g.moveTop(g.y() + baseline - item.m_baseline);
-                item.m_item->setGeometry(g);
+                item.m_item->setRect(g);
             }
 
             if (first && !test) {
@@ -175,21 +99,20 @@ int ParagraphLayout::doLayout(const QRect &rect,
         row.clear();
     };
 
-    for (QLayoutItem *item : std::as_const(m_items)) {
-        auto m = dynamic_cast<Math *>(item->widget());
-        if (item->widget() && (dynamic_cast<Image *>(item->widget()) || (m && !m->isInline()))) {
-            if (x != effectiveRect.x()) {
+    for (const auto &item : std::as_const(m_items)) {
+        auto m = dynamic_cast<Math *>(item.get());
+        if (dynamic_cast<Image *>(item.get()) || (m && !m->isInline())) {
+            if (x != rect.x()) {
                 layoutRow();
                 baseline = 0;
-                x = effectiveRect.x();
+                x = rect.x();
                 y += lineHeight;
             }
 
-            lineHeight =
-                item->hasHeightForWidth() ? item->heightForWidth(effectiveRect.width()) : item->sizeHint().height();
+            lineHeight = item->size().height();
 
             if (!test) {
-                item->setGeometry(QRect(x, y, effectiveRect.width(), lineHeight));
+                item->setRect(QRect(x, y, rect.width(), lineHeight));
             }
 
             y += lineHeight;
@@ -199,11 +122,11 @@ int ParagraphLayout::doLayout(const QRect &rect,
             continue;
         }
 
-        const QSize itemSize = item->sizeHint();
+        const QSize itemSize = item->size();
 
         int nextX = x + itemSize.width();
         if (nextX > maxRight && lineHeight > 0) {
-            x = effectiveRect.x();
+            x = rect.x();
             y += lineHeight;
             nextX = x + itemSize.width();
             lineHeight = 0;
@@ -214,9 +137,9 @@ int ParagraphLayout::doLayout(const QRect &rect,
         }
 
         if (!test) {
-            const auto itemBaseline = static_cast<InlineBlock *>(item->widget())->baseline();
+            const auto itemBaseline = item->baseline();
             baseline = std::max(baseline, itemBaseline);
-            item->setGeometry(QRect(QPoint(x, y), itemSize));
+            item->setRect(QRect(QPoint(x, y), itemSize));
             row.append({item, itemBaseline});
         }
 
@@ -229,10 +152,9 @@ int ParagraphLayout::doLayout(const QRect &rect,
     if (!test && m_firstBaseline != newFirstBaseline) {
         auto *that = const_cast<ParagraphLayout *>(this);
         that->m_firstBaseline = newFirstBaseline;
-        Q_EMIT that->firstBaselineChanged();
     }
 
-    return y + lineHeight + bottom;
+    return y + lineHeight;
 }
 
 } /* namespace MdEditor */

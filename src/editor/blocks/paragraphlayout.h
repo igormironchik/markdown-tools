@@ -5,8 +5,10 @@
 
 #pragma once
 
+// md-editor include.
+#include "link.h"
+
 // Qt include.
-#include <QLayout>
 #include <QList>
 #include <QRect>
 #include <QStyle>
@@ -18,37 +20,28 @@ namespace MdEditor
 // ParagraphLayout
 //
 
-class ParagraphLayout : public QLayout
+class ParagraphLayout
 {
-    Q_OBJECT
-
-Q_SIGNALS:
     void firstBaselineChanged() const;
 
 public:
-    explicit ParagraphLayout(QWidget *parent = nullptr,
-                             int margin = -1);
-    ~ParagraphLayout() override;
+    ParagraphLayout();
+    ~ParagraphLayout();
 
-    void addItem(QLayoutItem *item) override;
-    Qt::Orientations expandingDirections() const override;
-    bool hasHeightForWidth() const override;
-    int heightForWidth(int width) const override;
-    int count() const override;
-    QLayoutItem *itemAt(int index) const override;
-    QSize minimumSize() const override;
-    void setGeometry(const QRect &rect) override;
-    QSize sizeHint() const override;
-    QLayoutItem *takeAt(int index) override;
-    void invalidate() override;
-
+    void addBlock(QSharedPointer<InlineBlock> b);
+    int heightForWidth(int width) const;
+    int count() const;
+    InlineBlock *blockAt(int index) const;
+    void setGeometry(const QRect &rect);
     int firstBaseline() const;
+    void draw(QPainter &p);
 
 private:
     int doLayout(const QRect &rect,
                  bool test) const;
 
-    QVector<QLayoutItem *> m_items;
+    QRect m_rect;
+    QVector<QSharedPointer<InlineBlock>> m_items;
     int m_cachedWidth = -1;
     int m_cachedHeight = -1;
     int m_firstBaseline = -1;

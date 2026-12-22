@@ -7,7 +7,6 @@
 #include "blockspane.h"
 #include "../editor.h"
 #include "../find.h"
-#include "blockbase.h"
 #include "blockscollector.h"
 #include "const.h"
 #include "utils.h"
@@ -35,19 +34,13 @@ BlocksPane::BlocksPane(const Settings &s,
                        MainWindow *mainWindow,
                        QStringListModel *tocModel,
                        QWidget *parent)
-    : BlocksCollection(s,
-                       parent,
-                       new QVBoxLayout,
-                       false,
-                       nullptr,
-                       m_editor)
+    : Block(s,
+            false,
+            nullptr,
+            m_editor,
+            parent)
     , m_workingThread(new QThread(this))
 {
-    childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
-    childrenLayout()->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
-
-    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-
     m_workingThread->start();
 
     m_editor.m_editorPane = new QWidget(this);
@@ -89,16 +82,20 @@ QString BlocksPane::markdownContent() const
 
 void BlocksPane::init()
 {
+    if (!childrenLayout()) {
+        initLayout();
+    }
+
     setPlugins(m_parser, settings().m_pluginsCfg, true);
 
-    BlocksCollection::init();
+    Block::init();
 
     m_editor.m_editor->applySettings(settings());
 }
 
 void BlocksPane::updateFont(const QFont &f)
 {
-    BlocksCollection::updateFont(f);
+    Block::updateFont(f);
 
     childrenLayout()->setSpacing(spacingBetweenBlocks(f));
 }

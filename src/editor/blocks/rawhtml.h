@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
+#include "block.h"
 #include "link.h"
 
 namespace MD
@@ -29,32 +29,23 @@ class InlineRawHtml : public InlineBlock
 public:
     InlineRawHtml(const Settings &s,
                   MD::RawHtml *h,
-                  QWidget *parent,
                   MD::Link *inLink,
                   QThread *thread,
-                  const EditorStuff &editor);
+                  QWidget *parent);
     ~InlineRawHtml() override;
 
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
-    int heightForWidth(int) const override;
-
+    QSize size() const override;
     void updateFont(const QFont &f) override;
     int baseline() const override;
-
-protected:
-    void paintEvent(QPaintEvent *) override;
+    void draw(QPainter &p) override;
 
 private:
     void calcGeometry();
 
 private:
-    Q_DISABLE_COPY(InlineRawHtml)
-
     MD::RawHtml *m_h = nullptr;
-    int m_width = -1;
-    int m_height = -1;
     QStringList m_lines;
+    QSize m_size;
 }; // class InlineRawHtml
 
 //
@@ -62,22 +53,25 @@ private:
 //
 
 //! Raw HTML.
-class RawHtml : public BlocksCollection
+class RawHtml : public Block
 {
     Q_OBJECT
 
 public:
     RawHtml(const Settings &s,
             MD::RawHtml *h,
-            QWidget *parent,
             QThread *thread,
-            const EditorStuff &editor);
+            const EditorStuff &editor,
+            QWidget *parent);
     ~RawHtml() override;
+
+protected:
+    void paintEvent(QPaintEvent *) override;
 
 private:
     Q_DISABLE_COPY(RawHtml)
 
-    InlineRawHtml *m_widget = nullptr;
+    InlineRawHtml m_widget;
 }; // class RawHtml
 
 } /* namespace MdEditor */

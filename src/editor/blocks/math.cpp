@@ -26,15 +26,13 @@ static const int s_min = 25;
 
 Math::Math(const Settings &s,
            MD::Math *m,
-           QWidget *parent,
            MD::Link *inLink,
            QThread *thread,
-           const EditorStuff &editor)
+           QWidget *parent)
     : InlineBlock(s,
                   inLink,
-                  parent,
                   thread,
-                  editor)
+                  parent)
     , m_m(m)
 {
     initPixmap();
@@ -47,7 +45,7 @@ void Math::initPixmap()
     try {
         const qreal fontSizePx = settings().m_blockFont.pixelSize() > 0
             ? settings().m_blockFont.pixelSize()
-            : qRound(settings().m_blockFont.pointSizeF() * logicalDpiY() / 72.0);
+            : qRound(settings().m_blockFont.pointSizeF() * parentWidget()->logicalDpiY() / 72.0);
 
         auto render = std::unique_ptr<tex::TeXRender>(
             tex::LaTeX::parse(m_m->expr().toStdWString(), 0, fontSizePx, qRound(fontSizePx / 3.0), tex::black));
@@ -64,9 +62,6 @@ void Math::initPixmap()
         m_expr.fill(Qt::red);
         m_baseline = s_min;
     }
-
-    updateGeometry();
-    update();
 }
 
 bool Math::isInline() const
@@ -86,24 +81,13 @@ void Math::updateFont(const QFont &f)
     initPixmap();
 }
 
-QSize Math::minimumSizeHint() const
+QSize Math::size() const
 {
     return m_expr.size();
 }
 
-QSize Math::sizeHint() const
+void Math::draw(QPainter &p)
 {
-    return minimumSizeHint();
-}
-
-int Math::heightForWidth(int) const
-{
-    return m_expr.height();
-}
-
-void Math::paintEvent(QPaintEvent *)
-{
-    QPainter p(this);
     p.drawPixmap((rect().width() - m_expr.width()) / 2, 0, m_expr);
 }
 

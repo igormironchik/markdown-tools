@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
+#include "block.h"
 
 namespace MD
 {
@@ -23,21 +23,21 @@ namespace MdEditor
 //
 
 //! List.
-class List : public BlocksCollection
+class List : public Block
 {
     Q_OBJECT
 
 public:
     List(const Settings &s,
          MD::List *l,
-         QWidget *parent,
          QThread *thread,
          bool useHandle,
-         const EditorStuff &editor);
+         const EditorStuff &editor,
+         QWidget *parent);
     ~List() override;
 
     //! Append child block.
-    void appendBlock(BlockBase *child) override;
+    void appendBlock(Block *child) override;
 
     void init() override;
     void updateFont(const QFont &f) override;

@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
+#include "block.h"
 
 namespace MD
 {
@@ -18,24 +18,24 @@ class ListItem;
 namespace MdEditor
 {
 
-class Marker;
-
 //
 // ListItem
 //
 
 //! ListItem.
-class ListItem : public BlocksCollection
+class ListItem : public Block
 {
     Q_OBJECT
+
+    static const int s_radius = 3;
 
 public:
     ListItem(const Settings &s,
              MD::ListItem *li,
-             QWidget *parent,
              QThread *thread,
              bool useHandle,
-             const EditorStuff &editor);
+             const EditorStuff &editor,
+             QWidget *parent);
     ~ListItem() override;
 
     void setMarkerWidth(int w);
@@ -44,6 +44,9 @@ public:
 
     void updateFont(const QFont &f) override;
 
+protected:
+    void paintEvent(QPaintEvent *) override;
+
 private Q_SLOTS:
     void onFirstBaselineChanged();
 
@@ -51,7 +54,9 @@ private:
     Q_DISABLE_COPY(ListItem)
 
     MD::ListItem *m_li = nullptr;
-    Marker *m_marker = nullptr;
+    int m_markerWidth = s_radius * 2;
+    int m_markerHeight = s_radius * 2;
+    QString m_text;
 }; // class ListItem
 
 } /* namespace MdEditor */

@@ -21,6 +21,8 @@ class FootnoteRef;
 namespace MdEditor
 {
 
+class Block;
+
 //
 // FootnoteRef
 //
@@ -28,41 +30,31 @@ namespace MdEditor
 //! FootnoteRef.
 class FootnoteRef : public InlineBlock
 {
-    Q_OBJECT
-
 public:
     FootnoteRef(const Settings &s,
                 const QHash<MD::Item *,
-                            BlockBase *> &hash,
+                            Block *> &hash,
                 QSharedPointer<MD::Document> doc,
                 MD::FootnoteRef *t,
-                QWidget *parent,
                 MD::Link *inLink,
                 QThread *thread,
-                const EditorStuff &editor);
+                QWidget *parent);
     ~FootnoteRef() override;
-
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
 
     int baseline() const override;
     void updateFont(const QFont &f) override;
-
-protected:
-    void paintEvent(QPaintEvent *) override;
+    QSize size() const override;
+    void draw(QPainter &p) override;
 
 private:
     void calcGeometry();
     QFont actualFont() const;
 
 private:
-    Q_DISABLE_COPY(FootnoteRef)
-
+    QSize m_size;
     MD::FootnoteRef *m_t = nullptr;
-    int m_width = -1;
-    int m_height = -1;
     int m_baseline = -1;
-    const QHash<MD::Item *, BlockBase *> &m_hash;
+    const QHash<MD::Item *, Block *> &m_hash;
     QSharedPointer<MD::Document> m_doc;
 }; // class FootnoteRef
 

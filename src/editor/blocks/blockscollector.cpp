@@ -6,8 +6,8 @@
 // md-editor include.
 #include "blockscollector.h"
 #include "../settings.h"
+#include "block.h"
 #include "blockquote.h"
-#include "blockscollection.h"
 #include "blockspane.h"
 #include "code.h"
 #include "emoji.h"
@@ -43,17 +43,17 @@ template<class T, class I>
 struct Appender {
     Appender(const Settings &s,
              BlocksPane *pane,
-             QStack<BlocksCollection *> &stack,
+             QStack<Block *> &stack,
              I *i,
              QHash<MD::Item *,
-                   BlockBase *> *hash,
+                   Block *> *hash,
              QThread *thread,
              const EditorStuff &editor)
         : m_stack(stack)
     {
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
 
-        m_stack.push(new T(s, i, parent, thread, editor));
+        m_stack.push(new T(s, i, thread, editor, parent));
 
         parent->appendBlock(m_stack.top());
 
@@ -62,10 +62,10 @@ struct Appender {
 
     Appender(const Settings &s,
              BlocksPane *pane,
-             QStack<BlocksCollection *> &stack,
+             QStack<Block *> &stack,
              I *i,
              QHash<MD::Item *,
-                   BlockBase *> *hash,
+                   Block *> *hash,
              QThread *thread,
              const EditorStuff &editor,
              bool useHandle)
@@ -73,7 +73,7 @@ struct Appender {
     {
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
 
-        m_stack.push(new T(s, i, parent, thread, useHandle, editor));
+        m_stack.push(new T(s, i, thread, useHandle, editor, parent));
 
         parent->appendBlock(m_stack.top());
 
@@ -85,22 +85,20 @@ struct Appender {
         m_stack.pop();
     }
 
-    QStack<BlocksCollection *> &m_stack;
+    QStack<Block *> &m_stack;
 };
 
 template<class T, class I>
 struct InlineAppender {
     InlineAppender(const Settings &s,
-                   BlocksPane *pane,
-                   QStack<BlocksCollection *> &stack,
+                   QStack<Block *> &stack,
                    I *i,
                    MD::Link *currentLink,
-                   QThread *thread,
-                   const EditorStuff &editor)
+                   QThread *thread)
     {
-        auto parent = stack.isEmpty() ? pane : stack.top();
+        auto parent = static_cast<Paragraph *>(stack.top());
 
-        parent->appendBlock(new T(s, i, parent, currentLink, thread, editor));
+        parent->addBlock(QSharedPointer<T>::create(s, i, currentLink, thread, parent));
     }
 };
 
@@ -108,7 +106,7 @@ BlocksCollector::BlocksCollector() = default;
 BlocksCollector::~BlocksCollector() = default;
 
 void BlocksCollector::collect(QHash<MD::Item *,
-                                    BlockBase *> &hash,
+                                    Block *> &hash,
                               const Settings &settings,
                               QSharedPointer<MD::Document> doc,
                               BlocksPane *pane,
@@ -126,7 +124,7 @@ void BlocksCollector::collect(QHash<MD::Item *,
     MD::Visitor::process(doc);
 
     if (!m_fns.isEmpty()) {
-        m_pane->appendBlock(new FootnotesLine(*m_settings, m_pane, m_workingThread, false, *m_editor));
+        m_pane->appendBlock(new FootnotesLine(*m_settings, m_workingThread, false, *m_editor, m_pane));
 
         int i = 1;
 
@@ -147,10 +145,10 @@ void BlocksCollector::collect(QHash<MD::Item *,
 }
 
 void BlocksCollector::collect(QHash<MD::Item *,
-                                    BlockBase *> &hash,
+                                    Block *> &hash,
                               const Settings &settings,
                               MD::Block *block,
-                              BlocksCollection *collection,
+                              Block *collection,
                               QThread *workingThread,
                               bool skipTopLevel,
                               bool useHandle,
@@ -199,8 +197,7 @@ void BlocksCollector::onUserDefined(MD::Item *i)
     if (i->type() == MdPdf::EmojiItem::emojiType()) {
         auto e = static_cast<MdPdf::EmojiItem *>(i);
 
-        InlineAppender<Emoji, MdPdf::EmojiItem>
-            a(*m_settings, m_pane, m_stack, e, m_currentLink, m_workingThread, *m_editor);
+        InlineAppender<Emoji, MdPdf::EmojiItem> a(*m_settings, m_stack, e, m_currentLink, m_workingThread);
 
         m_lastLine = e->endLine();
     }
@@ -213,13 +210,9 @@ void BlocksCollector::onText(MD::Text *t)
         if (Text *tmp = children.isEmpty() ? nullptr : dynamic_cast<Text *>(children.back()); tmp != nullptr) {
             tmp->appendSpace();
         } else {
-            m_stack.top()->appendBlock(new Text(*m_settings,
-                                                QString(1, MD::s_spaceChar),
-                                                t,
-                                                m_stack.top(),
-                                                m_currentLink,
-                                                m_workingThread,
-                                                *m_editor));
+            static_cast<Paragraph *>(m_stack.top())
+                ->addBlock(
+                    QSharedPointer<Text>::create(*m_settings, QString(1, MD::s_spaceChar), t, m_currentLink, m_workingThread, m_stack.top()));
         }
     }
 
@@ -231,23 +224,25 @@ void BlocksCollector::onText(MD::Text *t)
 
     for (const auto &w : words) {
         if (!first) {
-            static_cast<Text *>(m_stack.top()->childrenBlocks().back())->appendSpace();
+            auto p = static_cast<Paragraph *>(m_stack.top());
+            static_cast<Text *>(p->blockAt(p->count() - 1))->appendSpace();
         }
 
         first = false;
 
-        m_stack.top()->appendBlock(
-            new Text(*m_settings, w, t, m_stack.top(), m_currentLink, m_workingThread, *m_editor));
+        static_cast<Paragraph *>(m_stack.top())
+            ->addBlock(QSharedPointer<Text>::create(*m_settings, w, t, m_currentLink, m_workingThread, m_stack.top()));
     }
 
     if (t->text().length() > 1 && t->text()[t->text().length() - 1] == MD::s_spaceChar) {
-        static_cast<Text *>(m_stack.top()->childrenBlocks().back())->appendSpace();
+        auto p = static_cast<Paragraph *>(m_stack.top());
+        static_cast<Text *>(p->blockAt(p->count() - 1))->appendSpace();
     }
 }
 
 void BlocksCollector::onMath(MD::Math *m)
 {
-    InlineAppender<Math, MD::Math> a(*m_settings, m_pane, m_stack, m, m_currentLink, m_workingThread, *m_editor);
+    InlineAppender<Math, MD::Math> a(*m_settings, m_stack, m, m_currentLink, m_workingThread);
 
     m_lastLine = m->endLine();
 }
@@ -309,7 +304,7 @@ void BlocksCollector::onCode(MD::Code *c)
 {
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
-    parent->appendBlock(new Code(*m_settings, c, parent, m_workingThread, *m_editor));
+    parent->appendBlock(new Code(*m_settings, c, m_workingThread, *m_editor, parent));
 
     m_hash->insert(c, parent->childrenBlocks().back());
 }
@@ -317,21 +312,21 @@ void BlocksCollector::onCode(MD::Code *c)
 void BlocksCollector::onInlineCode(MD::Code *c)
 {
     if (m_lastLine != c->startLine()) {
-        auto &children = m_stack.top()->childrenBlocks();
-        if (Text *tmp = children.isEmpty() ? nullptr : dynamic_cast<Text *>(children.back()); tmp != nullptr) {
+        auto p = static_cast<Paragraph *>(m_stack.top());
+        if (Text *tmp = p->count() == 0 ? nullptr : dynamic_cast<Text *>(p->blockAt(p->count() - 1)); tmp != nullptr) {
             tmp->appendSpace();
         } else {
-            m_stack.top()->appendBlock(new Text(*m_settings,
-                                                QString(1, MD::s_spaceChar),
-                                                nullptr,
-                                                m_stack.top(),
-                                                m_currentLink,
-                                                m_workingThread,
-                                                *m_editor));
+            static_cast<Paragraph *>(m_stack.top())
+                ->addBlock(QSharedPointer<Text>::create(*m_settings,
+                                QString(1, MD::s_spaceChar),
+                                nullptr,
+                                m_currentLink,
+                                m_workingThread,
+                                m_stack.top()));
         }
     }
 
-    InlineAppender<InlineCode, MD::Code> a(*m_settings, m_pane, m_stack, c, m_currentLink, m_workingThread, *m_editor);
+    InlineAppender<InlineCode, MD::Code> a(*m_settings, m_stack, c, m_currentLink, m_workingThread);
 
     m_lastLine = c->endLine();
 }
@@ -387,7 +382,7 @@ void BlocksCollector::onTable(MD::Table *t)
     int column = 0;
 
     auto insertCell = [&](MD::TableCell *cell) {
-        m_stack.push(new TableCell(*m_settings, cell, row, column, m_stack.top(), m_workingThread, *m_editor));
+        m_stack.push(new TableCell(*m_settings, cell, row, column, m_workingThread, *m_editor, m_stack.top()));
 
         if (cell) {
             m_lastLine = cell->startLine();
@@ -440,9 +435,10 @@ void BlocksCollector::onRawHtml(MD::RawHtml *h)
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
     if (m_inParagraph) {
-        parent->appendBlock(new InlineRawHtml(*m_settings, h, parent, m_currentLink, m_workingThread, *m_editor));
+        static_cast<Paragraph *>(parent)->addBlock(
+            QSharedPointer<InlineRawHtml>::create(*m_settings, h, m_currentLink, m_workingThread, parent));
     } else {
-        parent->appendBlock(new RawHtml(*m_settings, h, parent, m_workingThread, *m_editor));
+        parent->appendBlock(new RawHtml(*m_settings, h, m_workingThread, *m_editor, parent));
 
         m_hash->insert(h, parent->childrenBlocks().back());
     }
@@ -462,8 +458,8 @@ void BlocksCollector::onLink(MD::Link *l)
 
         Visitor::onParagraph(l->p().get(), false, false);
     } else {
-        m_stack.top()->appendBlock(
-            new Text(*m_settings, l->url(), nullptr, m_stack.top(), l, m_workingThread, *m_editor));
+        static_cast<Paragraph *>(m_stack.top())->addBlock(
+            QSharedPointer<Text>::create(*m_settings, l->url(), nullptr, l, m_workingThread, m_stack.top()));
     }
 
     m_lastLine = l->endLine();
@@ -471,17 +467,17 @@ void BlocksCollector::onLink(MD::Link *l)
 
 void BlocksCollector::onImage(MD::Image *i)
 {
-    InlineAppender<Image, MD::Image> a(*m_settings, m_pane, m_stack, i, m_currentLink, m_workingThread, *m_editor);
+    InlineAppender<Image, MD::Image> a(*m_settings, m_stack, i, m_currentLink, m_workingThread);
 
     m_lastLine = i->endLine();
 }
 
 void BlocksCollector::onFootnoteRef(MD::FootnoteRef *ref)
 {
-    auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
+    auto parent = static_cast<Paragraph *>(m_stack.top());
 
-    parent->appendBlock(
-        new FootnoteRef(*m_settings, *m_hash, doc(), ref, parent, m_currentLink, m_workingThread, *m_editor));
+    parent->addBlock(
+        QSharedPointer<FootnoteRef>::create(*m_settings, *m_hash, doc(), ref, m_currentLink, m_workingThread, parent));
 
     m_lastLine = ref->endLine();
 

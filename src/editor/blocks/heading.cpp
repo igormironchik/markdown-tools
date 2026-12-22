@@ -20,15 +20,14 @@ namespace MdEditor
 
 Heading::Heading(const Settings &s,
                  MD::Heading *h,
-                 QWidget *parent,
                  QThread *thread,
-                 const EditorStuff &editor)
-    : BlocksCollection(s,
-                       parent,
-                       new ParagraphLayout,
-                       true,
-                       thread,
-                       editor)
+                 const EditorStuff &editor,
+                 QWidget *parent)
+    : Block(s,
+            true,
+            thread,
+            editor,
+            parent)
     , m_h(h)
 {
 }
@@ -37,7 +36,7 @@ Heading::~Heading() = default;
 
 void Heading::init()
 {
-    BlocksCollection::init();
+    Block::init();
 
     updateFont(settings().m_blockFont);
 }

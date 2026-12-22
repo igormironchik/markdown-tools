@@ -26,16 +26,15 @@ namespace MdEditor
 
 List::List(const Settings &s,
            MD::List *l,
-           QWidget *parent,
            QThread *thread,
            bool useHandle,
-           const EditorStuff &editor)
-    : BlocksCollection(s,
-                       parent,
-                       new QVBoxLayout,
-                       useHandle,
-                       thread,
-                       editor)
+           const EditorStuff &editor,
+           QWidget *parent)
+    : Block(s,
+            useHandle,
+            thread,
+            editor,
+            parent)
     , m_l(l)
 {
     auto f = font();
@@ -73,10 +72,7 @@ void List::calcMarkerWidth(int number)
 
 void List::init()
 {
-    BlocksCollection::init();
-
-    auto f = settings().m_blockFont;
-    f.setBold(true);
+    Block::init();
 
     if (m_maxNumber != -1) {
         calcMarkerWidth(m_maxNumber);
@@ -84,21 +80,18 @@ void List::init()
         for (auto it = childrenBlocks().begin(), last = childrenBlocks().end(); it != last; ++it) {
             auto li = static_cast<ListItem *>(*it);
             li->setMarkerWidth(m_width);
-            li->setMarkerFont(f);
         }
     }
 }
 
 void List::updateFont(const QFont &f)
 {
-    BlocksCollection::updateFont(f);
+    Block::updateFont(f);
 
     childrenLayout()->setSpacing(spacingBetweenBlocks(f));
-
-    setContentsMargins(spacingBetweenBlocks(f), 0, 0, 0);
 }
 
-void List::appendBlock(BlockBase *child)
+void List::appendBlock(Block *child)
 {
     if (m_width != -1) {
         auto li = static_cast<ListItem *>(child);
@@ -106,7 +99,7 @@ void List::appendBlock(BlockBase *child)
         li->setMarkerText(QStringLiteral("%1.").arg(QString::number(m_startNumber++)));
     }
 
-    BlocksCollection::appendBlock(child);
+    Block::appendBlock(child);
 }
 
 } /* namespace MdEditor */

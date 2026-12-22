@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
+#include "paragraph.h"
 
 namespace MD
 {
@@ -23,7 +23,7 @@ namespace MdEditor
 //
 
 //! TableCell.
-class TableCell : public BlocksCollection
+class TableCell : public Paragraph
 {
     Q_OBJECT
 
@@ -32,9 +32,9 @@ public:
               MD::TableCell *tc,
               int row,
               int column,
-              QWidget *parent,
               QThread *thread,
-              const EditorStuff &editor);
+              const EditorStuff &editor,
+              QWidget *parent);
     ~TableCell() override;
 
 protected:

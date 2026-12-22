@@ -56,36 +56,18 @@ protected:
 
 Blockquote::Blockquote(const Settings &s,
                        MD::Blockquote *b,
-                       QWidget *parent,
                        QThread *thread,
-                       const EditorStuff &editor)
-    : BlocksCollection(s,
-                       parent,
-                       nullptr,
-                       true,
-                       thread,
-                       editor)
+                       const EditorStuff &editor,
+                       QWidget *parent)
+    : Block(s,
+            true,
+            thread,
+            editor,
+            parent)
     , m_b(b)
 {
-    auto l = new QHBoxLayout;
-    l->setSpacing(s_margin);
-    auto m = new QuoteMarker(this);
-    l->addWidget(m);
-    auto v = new QVBoxLayout;
-    v->setContentsMargins(0, 0, 0, 0);
-    v->setSpacing(spacingBetweenBlocks(font()));
-    l->addLayout(v);
-
-    setChildrenLayout(l, v);
 }
 
 Blockquote::~Blockquote() = default;
-
-void Blockquote::updateFont(const QFont &f)
-{
-    BlocksCollection::updateFont(f);
-
-    childrenLayout()->setSpacing(spacingBetweenBlocks(f));
-}
 
 } /* namespace MdEditor */

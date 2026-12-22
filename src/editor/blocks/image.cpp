@@ -103,20 +103,20 @@ QImage renderSvgWithSkia(const QByteArray &svgData,
 
 Image::Image(const Settings &s,
              MD::Image *i,
-             QWidget *parent,
              MD::Link *inLink,
              QThread *thread,
-             const EditorStuff &editor)
+             QWidget *parent)
     : InlineBlock(s,
                   inLink,
-                  parent,
                   thread,
-                  editor)
+                  parent)
     , m_i(i)
-    , m_watcher(new QFutureWatcher<NetRes>(this))
+    , m_watcher(new QFutureWatcher<NetRes>())
     , m_wd(m_i ? QFileInfo(m_i->url()).absoluteFilePath() : QString())
 {
-    connect(m_watcher, &QFutureWatcher<NetRes>::finished, this, &Image::loadingFinished);
+    QObject::connect(m_watcher.get(), &QFutureWatcher<NetRes>::finished, [this]() {
+        this->loadingFinished();
+    });
 
     m_data.m_data = loadImage(i, &m_data.m_isSvg);
 
@@ -125,33 +125,32 @@ Image::Image(const Settings &s,
 
 Image::~Image() = default;
 
-void Image::paintEvent(QPaintEvent *)
+void Image::draw(QPainter &p)
 {
-    QPainter p(this);
-    p.drawImage(rect().x() + (width() - m_scaled.width()) / 2, rect().y(), m_scaled);
+    p.drawImage(rect().x() + (rect().width() - m_scaled.width()) / 2, rect().y(), m_scaled);
 }
 
-void Image::resizeEvent(QResizeEvent *e)
-{
-    if (!m_img.isNull()) {
-        if (width() < m_img.width()) {
-            if (!m_data.m_isSvg) {
-                m_scaled = m_img.scaledToWidth(width(), Qt::SmoothTransformation);
-            } else {
-                m_scaled = renderSvgWithSkia(
-                    m_data.m_data,
-                    m_img.size().scaled(width(), std::numeric_limits<int>::max(), Qt::KeepAspectRatio));
-            }
-        } else {
-            m_scaled = m_img;
-        }
+// void Image::resizeEvent(QResizeEvent *e)
+// {
+//     if (!m_img.isNull()) {
+//         if (width() < m_img.width()) {
+//             if (!m_data.m_isSvg) {
+//                 m_scaled = m_img.scaledToWidth(width(), Qt::SmoothTransformation);
+//             } else {
+//                 m_scaled = renderSvgWithSkia(
+//                     m_data.m_data,
+//                     m_img.size().scaled(width(), std::numeric_limits<int>::max(), Qt::KeepAspectRatio));
+//             }
+//         } else {
+//             m_scaled = m_img;
+//         }
 
-        update();
-    }
+//         update();
+//     }
 
-    e->accept();
-    ;
-}
+//     e->accept();
+//     ;
+// }
 
 void Image::applyImage()
 {
@@ -163,21 +162,12 @@ void Image::applyImage()
         }
 
         m_scaled = m_img;
-
-        updateGeometry();
     }
 }
 
-QSize Image::sizeHint() const
+QSize Image::size() const
 {
-    return (m_img.isNull() ? minimumSizeHint() : m_img.size());
-}
-
-QSize Image::minimumSizeHint() const
-{
-    static const int s_min = 25;
-
-    return QSize(s_min, s_min);
+    return (m_img.isNull() ? QSize(0, 0) : m_img.size());
 }
 
 int Image::heightForWidth(int w) const

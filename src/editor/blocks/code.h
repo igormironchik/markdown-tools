@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "blockscollection.h"
+#include "block.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/syntax.h>
@@ -26,20 +26,31 @@ namespace MdEditor
 //
 
 //! Code.
-class Code : public BlocksCollection
+class Code : public Block
 {
     Q_OBJECT
 
 public:
     Code(const Settings &s,
          MD::Code *c,
-         QWidget *parent,
          QThread *thread,
-         const EditorStuff &editor);
+         const EditorStuff &editor,
+         QWidget *parent);
     ~Code() override;
+
+    void init() override;
+    void updateFont(const QFont &) override;
+
+protected:
+    void paintEvent(QPaintEvent *) override;
 
 private:
     Q_DISABLE_COPY(Code)
+
+    MD::Code *m_c = nullptr;
+    QStringList m_lines;
+    QSharedPointer<MdPdf::Syntax> m_codeSyntax;
+    MdPdf::Syntax::Colors m_colored;
 }; // class Code
 
 } /* namespace MdEditor */

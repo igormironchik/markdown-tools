@@ -25,27 +25,24 @@ namespace MdEditor
 
 InlineRawHtml::InlineRawHtml(const Settings &s,
                              MD::RawHtml *h,
-                             QWidget *parent,
                              MD::Link *inLink,
                              QThread *thread,
-                             const EditorStuff &editor)
+                             QWidget *parent)
     : InlineBlock(s,
                   inLink,
-                  parent,
                   thread,
-                  editor)
+                  parent)
     , m_h(h)
     , m_lines(m_h->text().split(MD::s_newLineChar,
                                 Qt::KeepEmptyParts))
 {
-    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 }
 
 InlineRawHtml::~InlineRawHtml() = default;
 
 int InlineRawHtml::baseline() const
 {
-    return fontMetrics().ascent();
+    return QFontMetrics(font()).ascent();
 }
 
 void InlineRawHtml::updateFont(const QFont &f)
@@ -62,39 +59,28 @@ void InlineRawHtml::updateFont(const QFont &f)
         tmp.setPixelSize(f.pixelSize());
     }
 
-    setFont(tmp);
+    InlineBlock::updateFont(tmp);
 
     calcGeometry();
 }
 
-int InlineRawHtml::heightForWidth(int) const
+QSize InlineRawHtml::size() const
 {
-    return m_height;
+    return m_size;
 }
 
-QSize InlineRawHtml::sizeHint() const
+void InlineRawHtml::draw(QPainter &p)
 {
-    return minimumSizeHint();
-}
-
-QSize InlineRawHtml::minimumSizeHint() const
-{
-    return QSize(m_width, m_height);
-}
-
-void InlineRawHtml::paintEvent(QPaintEvent *)
-{
-    QPainter p(this);
     p.setBrush(Qt::NoBrush);
 
     if (settings().m_colors.m_enabled) {
         p.setPen(settings().m_colors.m_htmlColor);
     } else {
-        p.setPen(palette().color(QPalette::Text));
+        p.setPen(parentWidget()->palette().color(QPalette::Text));
     }
 
-    auto y = fontMetrics().ascent();
-    auto lh = fontMetrics().lineSpacing();
+    auto y = baseline();
+    auto lh = QFontMetrics(font()).lineSpacing();
 
     for (auto i = 0; i < m_lines.size(); ++i) {
         p.drawText(0, y, m_lines[i]);
@@ -104,17 +90,17 @@ void InlineRawHtml::paintEvent(QPaintEvent *)
 
 void InlineRawHtml::calcGeometry()
 {
-    const auto fm = fontMetrics();
+    const QFontMetrics fm(font());
     const auto lineHeight = fm.lineSpacing();
-    m_width = -1;
+    auto width = -1;
 
     for (const auto &l : std::as_const(m_lines)) {
-        m_width = std::max(m_width, fm.horizontalAdvance(l));
+        width = std::max(width, fm.horizontalAdvance(l));
     }
 
-    m_height = m_lines.size() * lineHeight;
+    auto height = m_lines.size() * lineHeight;
 
-    updateGeometry();
+    m_size = QSize(width, height);
 }
 
 //
@@ -123,25 +109,29 @@ void InlineRawHtml::calcGeometry()
 
 RawHtml::RawHtml(const Settings &s,
                  MD::RawHtml *h,
-                 QWidget *parent,
                  QThread *thread,
-                 const EditorStuff &editor)
-    : BlocksCollection(s,
-                       parent,
-                       new QHBoxLayout,
-                       true,
-                       thread,
-                       editor)
-    , m_widget(new InlineRawHtml(s,
-                                 h,
-                                 this,
-                                 nullptr,
-                                 thread,
-                                 editor))
+                 const EditorStuff &editor,
+                 QWidget *parent)
+    : Block(s,
+            true,
+            thread,
+            editor,
+            parent)
+    , m_widget(s,
+               h,
+               nullptr,
+               thread,
+               this)
 {
-    appendBlock(m_widget);
 }
 
 RawHtml::~RawHtml() = default;
+
+void RawHtml::paintEvent(QPaintEvent *)
+{
+    QPainter p(this);
+
+    m_widget.draw(p);
+}
 
 } /* namespace MdEditor */

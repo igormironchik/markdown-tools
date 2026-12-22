@@ -27,15 +27,13 @@ namespace MdEditor
 Text::Text(const Settings &s,
            const QString &word,
            MD::Text *t,
-           QWidget *parent,
            MD::Link *inLink,
            QThread *thread,
-           const EditorStuff &editor)
+           QWidget *parent)
     : InlineBlock(s,
                   inLink,
-                  parent,
                   thread,
-                  editor)
+                  parent)
     , m_t(t)
     , m_word(word)
 {
@@ -43,24 +41,19 @@ Text::Text(const Settings &s,
 
 Text::~Text() = default;
 
-QSize Text::sizeHint() const
+QSize Text::size() const
 {
-    return minimumSizeHint();
-}
-
-QSize Text::minimumSizeHint() const
-{
-    return QSize(m_width, m_height);
+    return m_size;
 }
 
 void Text::calcGeometry()
 {
-    QFontMetrics fm = fontMetrics();
+    QFontMetrics fm(font());
 
-    m_width = fm.horizontalAdvance(m_word);
-    m_height = fm.lineSpacing();
+    auto width = fm.horizontalAdvance(m_word);
+    auto height = fm.lineSpacing();
 
-    updateGeometry();
+    m_size = QSize(width, height);
 }
 
 void Text::appendSpace()
@@ -68,10 +61,8 @@ void Text::appendSpace()
     m_word.append(MD::s_spaceChar);
 }
 
-void Text::paintEvent(QPaintEvent *)
+void Text::draw(QPainter &p)
 {
-    QPainter p(this);
-
     if (isLink()) {
         if (settings().m_colors.m_enabled) {
             p.setPen(settings().m_colors.m_linkColor);
@@ -83,14 +74,14 @@ void Text::paintEvent(QPaintEvent *)
 
 void Text::updateFont(const QFont &font)
 {
-    setFont(applyStyles(font, (m_t ? m_t->opts() : 0)));
+    InlineBlock::updateFont(applyStyles(font, (m_t ? m_t->opts() : 0)));
 
     calcGeometry();
 }
 
 int Text::baseline() const
 {
-    return fontMetrics().ascent();
+    return QFontMetrics(font()).ascent();
 }
 
 } /* namespace MdEditor */
