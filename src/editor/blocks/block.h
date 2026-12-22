@@ -15,6 +15,9 @@ QT_END_NAMESPACE
 namespace MdEditor
 {
 
+static const int s_handleWidth = 12;
+static const int s_handleHeight = 5;
+
 class Settings;
 class Editor;
 class Find;
@@ -36,6 +39,7 @@ class Block : public QWidget
 
 Q_SIGNALS:
     void firstBaselineChanged();
+    void updateLayout();
 
 protected:
     Block(const Settings &s,
@@ -72,6 +76,9 @@ public:
     virtual void init();
     virtual int firstBaseline() const;
     virtual void updateWorkingDir(const QString &wd);
+    bool hovered() const;
+
+    QSize minimumSizeHint() const override;
 
 protected:
     void enterEvent(QEnterEvent *e) override;

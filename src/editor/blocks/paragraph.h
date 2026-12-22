@@ -43,8 +43,16 @@ public:
     int count() const;
     InlineBlock *blockAt(int index) const;
 
+    bool hasHeightForWidth() const override;
+    int heightForWidth(int w) const override;
+    void updateFont(const QFont &f) override;
+
 protected:
     void paintEvent(QPaintEvent *) override;
+    void resizeEvent(QResizeEvent *e) override;
+
+private Q_SLOTS:
+    void onUpdateLayout();
 
 private:
     Q_DISABLE_COPY(Paragraph)

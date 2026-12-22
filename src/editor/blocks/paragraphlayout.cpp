@@ -64,6 +64,13 @@ int ParagraphLayout::firstBaseline() const
     return m_firstBaseline;
 }
 
+void ParagraphLayout::draw(QPainter &p)
+{
+    for (const auto &item : std::as_const(m_items)) {
+        item->draw(p);
+    }
+}
+
 int ParagraphLayout::doLayout(const QRect &rect,
                               bool test) const
 {

@@ -62,6 +62,8 @@ BlocksPane::BlocksPane(const Settings &s,
     m_editor.m_editor->showLineNumbers(false);
     m_editor.m_editor->enableAutoSave(false);
     m_editor.m_editor->applySettings(s);
+
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 }
 
 BlocksPane::~BlocksPane()
@@ -122,13 +124,12 @@ void BlocksPane::load(const QString &fileName,
     BlocksCollector c;
     c.collect(m_hash, settings(), m_doc, this, m_workingThread, m_editor);
 
-    init();
-
     if (layout()) {
         layout()->setEnabled(true);
         layout()->activate();
     }
 
+    init();
     updateGeometry();
     setUpdatesEnabled(true);
 }

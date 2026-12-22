@@ -23,9 +23,6 @@ namespace MdEditor
 // Handle
 //
 
-static const int s_handleWidth = 12;
-static const int s_handleHeight = 5;
-
 void drawHandle(QPainter &p,
                 QWidget *w,
                 const QRect &r)
@@ -57,6 +54,8 @@ Block::Block(const Settings &s,
 {
     setBackgroundRole(QPalette::Base);
     setAutoFillBackground(true);
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    setContentsMargins(s_margin, s_margin, s_margin, s_margin);
 }
 
 Block::~Block() = default;
@@ -82,10 +81,17 @@ void Block::updateWorkingDir(const QString &wd)
     }
 }
 
+bool Block::hovered() const
+{
+    return m_hovered;
+}
+
 void Block::appendBlock(Block *child)
 {
     child->setParent(this);
     m_children.append(child);
+
+    m_layout->addWidget(child);
 
     if (m_children.size() == 1) {
         connect(child, &Block::firstBaselineChanged, this, &Block::firstBaselineChanged);
@@ -143,7 +149,9 @@ const QVector<Block *> &Block::childrenBlocks() const
 void Block::enterEvent(QEnterEvent *e)
 {
     if (m_useHandle) {
+        setContentsMargins(s_handleWidth + s_margin * 2, s_margin, s_margin, s_margin);
         m_hovered = true;
+        Q_EMIT updateLayout();
 
         update();
     }
@@ -154,7 +162,9 @@ void Block::enterEvent(QEnterEvent *e)
 void Block::leaveEvent(QEvent *e)
 {
     if (m_useHandle) {
+        setContentsMargins(s_margin, s_margin, s_margin, s_margin);
         m_hovered = false;
+        Q_EMIT updateLayout();
 
         update();
     }
@@ -164,7 +174,11 @@ void Block::leaveEvent(QEvent *e)
 
 void Block::paintEvent(QPaintEvent *)
 {
+    QPainter p(this);
 
+    if (m_hovered) {
+        drawHandle(p, this, QRect(0, 0, s_handleWidth, height()));
+    }
 }
 
 void Block::updateFont(const QFont &f)
@@ -173,7 +187,9 @@ void Block::updateFont(const QFont &f)
         m_children[i]->updateFont(f);
     }
 
-    m_layout->setSpacing(spacingBetweenBlocks(f));
+    if (m_layout) {
+        m_layout->setSpacing(spacingBetweenBlocks(f));
+    }
 }
 
 const Settings &Block::settings() const
@@ -191,6 +207,15 @@ void Block::initLayout()
     m_layout = new QVBoxLayout(this);
     m_layout->setContentsMargins(0, 0, 0, 0);
     m_layout->setSpacing(spacingBetweenBlocks(font()));
+}
+
+QSize Block::minimumSizeHint() const
+{
+    if (m_useHandle) {
+        return QSize(s_handleWidth + s_margin, fontMetrics().lineSpacing());
+    }
+
+    return QWidget::minimumSizeHint();
 }
 
 } /* namespace MdEditor */

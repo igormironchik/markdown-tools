@@ -6,6 +6,11 @@
 // md-editor include.
 #include "paragraph.h"
 #include "paragraphlayout.h"
+#include "const.h"
+
+// Qt include.
+#include <QPainter>
+#include <QResizeEvent>
 
 namespace MdEditor
 {
@@ -27,6 +32,7 @@ Paragraph::Paragraph(const Settings &s,
             parent)
     , m_p(p)
 {
+    connect(this, &Paragraph::updateLayout, this, &Paragraph::onUpdateLayout);
     // connect(m_layout, &ParagraphLayout::firstBaselineChanged, this, &Paragraph::firstBaselineChanged);
 }
 
@@ -52,8 +58,50 @@ InlineBlock *Paragraph::blockAt(int index) const
     return m_layout.blockAt(index);
 }
 
-void Paragraph::paintEvent(QPaintEvent *)
+bool Paragraph::hasHeightForWidth() const
 {
+    return true;
+}
+
+int Paragraph::heightForWidth(int w) const
+{
+    w -= contentsMargins().left();
+
+    return m_layout.heightForWidth(w);
+}
+
+void Paragraph::updateFont(const QFont &f)
+{
+    for (auto i = 0; i < m_layout.count(); ++i) {
+        m_layout.blockAt(i)->updateFont(f);
+    }
+
+    updateGeometry();
+}
+
+void Paragraph::paintEvent(QPaintEvent *e)
+{
+    Block::paintEvent(e);
+
+    QPainter p(this);
+
+    m_layout.draw(p);
+}
+
+void Paragraph::resizeEvent(QResizeEvent *e)
+{
+    onUpdateLayout();
+
+    e->accept();
+}
+
+void Paragraph::onUpdateLayout()
+{
+    if (hovered()) {
+        m_layout.setGeometry(rect().adjusted(s_handleWidth + s_margin, 0, 0, 0));
+    } else {
+        m_layout.setGeometry(rect());
+    }
 }
 
 } /* namespace MdEditor */
