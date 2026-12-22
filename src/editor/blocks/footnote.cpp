@@ -22,12 +22,14 @@ Footnote::Footnote(const Settings &s,
                    int maxNumber,
                    MD::Footnote *f,
                    QWidget *parent,
-                   QThread *thread)
+                   QThread *thread,
+                   const EditorStuff &editor)
     : ListItem(s,
                nullptr,
                parent,
                thread,
-               false)
+               false,
+               editor)
     , m_f(f)
     , m_number(number)
     , m_maxNumber(maxNumber)

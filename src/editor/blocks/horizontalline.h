@@ -31,7 +31,8 @@ public:
     HorizontalLine(const Settings &s,
                    MD::HorizontalLine *hl,
                    QWidget *parent,
-                   QThread *thread);
+                   QThread *thread,
+                   const EditorStuff &editor);
     ~HorizontalLine() override;
 
 private:

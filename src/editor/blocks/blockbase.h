@@ -16,6 +16,14 @@ namespace MdEditor
 {
 
 class Settings;
+class Editor;
+class Find;
+
+struct EditorStuff {
+    QWidget *m_editorPane = nullptr;
+    Editor *m_editor = nullptr;
+    Find *m_find = nullptr;
+};
 
 //
 // BlockBase
@@ -32,7 +40,8 @@ Q_SIGNALS:
 protected:
     BlockBase(const Settings &s,
               QWidget *parent,
-              QThread *thread);
+              QThread *thread,
+              const EditorStuff &editor);
 
 public:
     ~BlockBase() override;
@@ -48,11 +57,16 @@ public:
     virtual void updateWorkingDir(const QString &wd);
     virtual int firstBaseline() const;
 
+    Editor *editor() const;
+    Find *find() const;
+    QWidget *editorPane() const;
+
 private:
     Q_DISABLE_COPY(BlockBase)
 
     const Settings &m_settings;
     QThread *m_workingThread = nullptr;
+    const EditorStuff &m_editor;
 }; // class BlockBase
 
 } /* namespace MdEditor */

@@ -99,12 +99,14 @@ ListItem::ListItem(const Settings &s,
                    MD::ListItem *li,
                    QWidget *parent,
                    QThread *thread,
-                   bool useHandle)
+                   bool useHandle,
+                   const EditorStuff &editor)
     : BlocksCollection(s,
                        parent,
                        nullptr,
                        useHandle,
-                       thread)
+                       thread,
+                       editor)
     , m_li(li)
     , m_marker(new Marker(this))
 {

@@ -40,7 +40,8 @@ public:
           MD::Image *i,
           QWidget *parent,
           MD::Link *inLink,
-          QThread *thread);
+          QThread *thread,
+          const EditorStuff &editor);
     ~Image() override;
 
     QSize sizeHint() const override;
@@ -69,12 +70,12 @@ private Q_SLOTS:
 private:
     Q_DISABLE_COPY(Image)
 
+    MD::Image *m_i = nullptr;
+    QFutureWatcher<NetRes> *m_watcher = nullptr;
     NetRes m_data;
     QImage m_img;
     QImage m_scaled;
     QString m_wd;
-    MD::Image *m_i = nullptr;
-    QFutureWatcher<NetRes> *m_watcher = nullptr;
 }; // class Image
 
 } /* namespace MdEditor */

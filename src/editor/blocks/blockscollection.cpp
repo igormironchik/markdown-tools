@@ -112,10 +112,12 @@ BlocksCollection::BlocksCollection(const Settings &s,
                                    QWidget *parent,
                                    QLayout *l,
                                    bool useHandle,
-                                   QThread *thread)
+                                   QThread *thread,
+                                   const EditorStuff &editor)
     : BlockBase(s,
                 parent,
-                thread)
+                thread,
+                editor)
     , m_childrenLayout(l)
     , m_layout(useHandle ? new QHBoxLayout(this) : nullptr)
     , m_handle(useHandle ? new Handle(this) : nullptr)

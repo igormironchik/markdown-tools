@@ -28,11 +28,13 @@ Math::Math(const Settings &s,
            MD::Math *m,
            QWidget *parent,
            MD::Link *inLink,
-           QThread *thread)
+           QThread *thread,
+           const EditorStuff &editor)
     : InlineBlock(s,
                   inLink,
                   parent,
-                  thread)
+                  thread,
+                  editor)
     , m_m(m)
 {
     initPixmap();

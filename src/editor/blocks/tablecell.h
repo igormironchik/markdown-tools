@@ -33,7 +33,8 @@ public:
               int row,
               int column,
               QWidget *parent,
-              QThread *thread);
+              QThread *thread,
+              const EditorStuff &editor);
     ~TableCell() override;
 
 protected:

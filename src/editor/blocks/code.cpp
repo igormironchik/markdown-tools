@@ -27,10 +27,12 @@ public:
     CodePane(const Settings &s,
              MD::Code *c,
              QWidget *parent,
-             QThread *thread)
+             QThread *thread,
+             const EditorStuff &editor)
         : BlockBase(s,
                     parent,
-                    thread)
+                    thread,
+                    editor)
         , m_c(c)
         , m_lines(m_c->text().split(MD::s_newLineChar,
                                     Qt::KeepEmptyParts))
@@ -180,14 +182,16 @@ private:
 Code::Code(const Settings &s,
            MD::Code *c,
            QWidget *parent,
-           QThread *thread)
+           QThread *thread,
+           const EditorStuff &editor)
     : BlocksCollection(s,
                        parent,
                        new QHBoxLayout,
                        true,
-                       thread)
+                       thread,
+                       editor)
 {
-    appendBlock(new CodePane(s, c, this, thread));
+    appendBlock(new CodePane(s, c, this, thread, editor));
 }
 
 Code::~Code() = default;

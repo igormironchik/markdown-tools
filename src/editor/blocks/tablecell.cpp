@@ -27,12 +27,14 @@ TableCell::TableCell(const Settings &s,
                      int row,
                      int column,
                      QWidget *parent,
-                     QThread *thread)
+                     QThread *thread,
+                     const EditorStuff &editor)
     : BlocksCollection(s,
                        parent,
                        nullptr,
                        false,
-                       thread)
+                       thread,
+                       editor)
     , m_tc(tc)
     , m_row(row)
     , m_column(column)

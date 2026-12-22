@@ -5,12 +5,12 @@
 
 // md-editor include.
 #include "blockspane.h"
+#include "../editor.h"
+#include "../find.h"
 #include "blockbase.h"
 #include "blockscollector.h"
 #include "const.h"
 #include "utils.h"
-#include "../editor.h"
-#include "../find.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/utils.h>
@@ -39,11 +39,9 @@ BlocksPane::BlocksPane(const Settings &s,
                        parent,
                        new QVBoxLayout,
                        false,
-                       nullptr)
+                       nullptr,
+                       m_editor)
     , m_workingThread(new QThread(this))
-    , m_editorPane(new QWidget(this))
-    , m_editor(new Editor(m_editorPane, mainWindow, tocModel))
-    , m_find(new Find(mainWindow, m_editor, m_editorPane))
 {
     childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
     childrenLayout()->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
@@ -52,21 +50,25 @@ BlocksPane::BlocksPane(const Settings &s,
 
     m_workingThread->start();
 
-    m_editorPane->setBackgroundRole(QPalette::Base);
-    m_editorPane->setAutoFillBackground(true);
-    auto vb = new QVBoxLayout(m_editorPane);
+    m_editor.m_editorPane = new QWidget(this);
+    m_editor.m_editor = new Editor(m_editor.m_editorPane, mainWindow, tocModel);
+    m_editor.m_find = new Find(mainWindow, m_editor.m_editor, m_editor.m_editorPane);
+
+    m_editor.m_editorPane->setBackgroundRole(QPalette::Base);
+    m_editor.m_editorPane->setAutoFillBackground(true);
+    auto vb = new QVBoxLayout(m_editor.m_editorPane);
     vb->setContentsMargins(0, 0, 0, 0);
     vb->setSpacing(0);
-    vb->addWidget(m_editor);
-    vb->addWidget(m_find);
+    vb->addWidget(m_editor.m_editor);
+    vb->addWidget(m_editor.m_find);
 
-    m_find->hide();
-    m_editorPane->hide();
+    m_editor.m_find->hide();
+    m_editor.m_editorPane->hide();
 
-    m_editor->setFindWidget(m_find);
-    m_editor->showLineNumbers(false);
-    m_editor->enableAutoSave(false);
-    m_editor->applySettings(s);
+    m_editor.m_editor->setFindWidget(m_editor.m_find);
+    m_editor.m_editor->showLineNumbers(false);
+    m_editor.m_editor->enableAutoSave(false);
+    m_editor.m_editor->applySettings(s);
 }
 
 BlocksPane::~BlocksPane()
@@ -91,7 +93,7 @@ void BlocksPane::init()
 
     BlocksCollection::init();
 
-    m_editor->applySettings(settings());
+    m_editor.m_editor->applySettings(settings());
 }
 
 void BlocksPane::updateFont(const QFont &f)
@@ -121,7 +123,7 @@ void BlocksPane::load(const QString &fileName,
     m_doc = m_parser.parse(stream, wd, fileName);
 
     BlocksCollector c;
-    c.collect(m_hash, settings(), m_doc, this, m_workingThread);
+    c.collect(m_hash, settings(), m_doc, this, m_workingThread, m_editor);
 
     init();
 

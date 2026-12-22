@@ -33,7 +33,8 @@ public:
     Yaml(const Settings &s,
          MD::YAMLHeader *y,
          QWidget *parent,
-         QThread *thread);
+         QThread *thread,
+         const EditorStuff &editor);
     ~Yaml() override;
 
     void appendDoc(QSharedPointer<MD::Document> doc);
@@ -48,6 +49,7 @@ private:
 void createYaml(const Settings &s,
                 MD::YAMLHeader *y,
                 BlocksCollection *parent,
-                QThread *thread);
+                QThread *thread,
+                const EditorStuff &editor);
 
 } /* namespace MdEditor */

@@ -32,7 +32,8 @@ public:
          MD::List *l,
          QWidget *parent,
          QThread *thread,
-         bool useHandle);
+         bool useHandle,
+         const EditorStuff &editor);
     ~List() override;
 
     //! Append child block.

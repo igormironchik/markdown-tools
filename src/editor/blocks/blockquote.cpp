@@ -57,12 +57,14 @@ protected:
 Blockquote::Blockquote(const Settings &s,
                        MD::Blockquote *b,
                        QWidget *parent,
-                       QThread *thread)
+                       QThread *thread,
+                       const EditorStuff &editor)
     : BlocksCollection(s,
                        parent,
                        nullptr,
                        true,
-                       thread)
+                       thread,
+                       editor)
     , m_b(b)
 {
     auto l = new QHBoxLayout;

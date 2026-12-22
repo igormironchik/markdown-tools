@@ -38,7 +38,8 @@ public:
                 MD::FootnoteRef *t,
                 QWidget *parent,
                 MD::Link *inLink,
-                QThread *thread);
+                QThread *thread,
+                const EditorStuff &editor);
     ~FootnoteRef() override;
 
     QSize sizeHint() const override;

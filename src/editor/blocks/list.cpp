@@ -28,12 +28,14 @@ List::List(const Settings &s,
            MD::List *l,
            QWidget *parent,
            QThread *thread,
-           bool useHandle)
+           bool useHandle,
+           const EditorStuff &editor)
     : BlocksCollection(s,
                        parent,
                        new QVBoxLayout,
                        useHandle,
-                       thread)
+                       thread,
+                       editor)
     , m_l(l)
 {
     auto f = font();

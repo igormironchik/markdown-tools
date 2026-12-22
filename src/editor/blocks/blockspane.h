@@ -58,9 +58,7 @@ private:
     QString m_docName;
     QStackedWidget *m_stack = nullptr;
     QThread *m_workingThread = nullptr;
-    QWidget *m_editorPane = nullptr;
-    Editor *m_editor = nullptr;
-    Find *m_find = nullptr;
+    EditorStuff m_editor;
     QSharedPointer<MD::Document> m_doc;
     QHash<MD::Item *, BlockBase *> m_hash;
     MD::Parser m_parser;

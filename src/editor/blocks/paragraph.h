@@ -34,7 +34,8 @@ public:
               MD::Paragraph *p,
               QWidget *parent,
               QThread *thread,
-              bool useHandle);
+              bool useHandle,
+              const EditorStuff &editor);
     ~Paragraph() override;
 
     int firstBaseline() const override;

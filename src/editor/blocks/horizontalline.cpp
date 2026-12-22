@@ -16,11 +16,13 @@ namespace MdEditor
 HorizontalLine::HorizontalLine(const Settings &s,
                                MD::HorizontalLine *hl,
                                QWidget *parent,
-                               QThread *thread)
+                               QThread *thread,
+                               const EditorStuff &editor)
     : FootnotesLine(s,
                     parent,
                     thread,
-                    true)
+                    true,
+                    editor)
     , m_hl(hl)
 {
 }

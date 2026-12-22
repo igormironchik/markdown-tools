@@ -26,11 +26,13 @@ FootnoteRef::FootnoteRef(const Settings &s,
                          MD::FootnoteRef *t,
                          QWidget *parent,
                          MD::Link *inLink,
-                         QThread *thread)
+                         QThread *thread,
+                         const EditorStuff &editor)
     : InlineBlock(s,
                   inLink,
                   parent,
-                  thread)
+                  thread,
+                  editor)
     , m_t(t)
     , m_hash(hash)
     , m_doc(doc)

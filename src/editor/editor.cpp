@@ -975,7 +975,8 @@ const QString &Editor::docName() const
     return m_d->m_docName;
 }
 
-bool Editor::applySettings(const Settings &s, bool spellingSettingsChanged)
+bool Editor::applySettings(const Settings &s,
+                           bool spellingSettingsChanged)
 {
     applyColors(s.m_colors);
     applyFont(s.m_font);

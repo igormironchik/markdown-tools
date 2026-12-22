@@ -22,6 +22,7 @@ class BlockBase;
 class BlocksPane;
 class BlocksCollection;
 class Settings;
+struct EditorStuff;
 
 //
 // BlocksCollector
@@ -40,7 +41,8 @@ public:
                  const Settings &settings,
                  QSharedPointer<MD::Document> doc,
                  BlocksPane *pane,
-                 QThread *workingThread);
+                 QThread *workingThread,
+                 const EditorStuff &editor);
 
     //! Collect blocks.
     void collect(QHash<MD::Item *,
@@ -50,7 +52,8 @@ public:
                  BlocksCollection *collection,
                  QThread *workingThread,
                  bool skipTopLevel,
-                 bool useHandle);
+                 bool useHandle,
+                 const EditorStuff &editor);
 
 protected:
     void onAddLineEnding() override;
@@ -84,6 +87,7 @@ private:
 
     BlocksPane *m_pane;
     const Settings *m_settings = nullptr;
+    const EditorStuff *m_editor = nullptr;
     QThread *m_workingThread = nullptr;
     QStack<BlocksCollection *> m_stack;
     QVector<MD::Footnote *> m_fns;

@@ -34,7 +34,8 @@ public:
     Code(const Settings &s,
          MD::Code *c,
          QWidget *parent,
-         QThread *thread);
+         QThread *thread,
+         const EditorStuff &editor);
     ~Code() override;
 
 private:

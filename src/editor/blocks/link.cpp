@@ -16,10 +16,12 @@ namespace MdEditor
 InlineBlock::InlineBlock(const Settings &s,
                          MD::Link *l,
                          QWidget *parent,
-                         QThread *thread)
+                         QThread *thread,
+                         const EditorStuff &editor)
     : BlockBase(s,
                 parent,
-                thread)
+                thread,
+                editor)
     , m_l(l)
 {
 }

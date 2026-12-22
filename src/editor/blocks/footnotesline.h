@@ -24,7 +24,8 @@ public:
     FootnotesLine(const Settings &s,
                   QWidget *parent,
                   QThread *thread,
-                  bool useHandle = false);
+                  bool useHandle,
+                  const EditorStuff &editor);
     ~FootnotesLine() override;
 
 private:

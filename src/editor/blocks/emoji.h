@@ -32,7 +32,8 @@ public:
           MdPdf::EmojiItem *i,
           QWidget *parent,
           MD::Link *inLink,
-          QThread *thread);
+          QThread *thread,
+          const EditorStuff &editor);
     ~Emoji() override;
 
     QSize sizeHint() const override;

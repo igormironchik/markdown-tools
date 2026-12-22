@@ -18,12 +18,14 @@ Paragraph::Paragraph(const Settings &s,
                      MD::Paragraph *p,
                      QWidget *parent,
                      QThread *thread,
-                     bool useHandle)
+                     bool useHandle,
+                     const EditorStuff &editor)
     : BlocksCollection(s,
                        parent,
                        nullptr,
                        useHandle,
-                       thread)
+                       thread,
+                       editor)
     , m_p(p)
     , m_layout(new ParagraphLayout)
 {

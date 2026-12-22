@@ -19,10 +19,12 @@ namespace MdEditor
 
 BlockBase::BlockBase(const Settings &s,
                      QWidget *parent,
-                     QThread *thread)
+                     QThread *thread,
+                     const EditorStuff &editor)
     : QWidget(parent)
     , m_settings(s)
     , m_workingThread(thread)
+    , m_editor(editor)
 {
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
 }
@@ -75,6 +77,21 @@ const Settings &BlockBase::settings() const
 QThread *BlockBase::workingThread() const
 {
     return m_workingThread;
+}
+
+Editor *BlockBase::editor() const
+{
+    return m_editor.m_editor;
+}
+
+Find *BlockBase::find() const
+{
+    return m_editor.m_find;
+}
+
+QWidget *BlockBase::editorPane() const
+{
+    return m_editor.m_editorPane;
 }
 
 } /* namespace MdEditor */

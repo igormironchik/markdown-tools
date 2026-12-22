@@ -31,7 +31,8 @@ public:
     Heading(const Settings &s,
             MD::Heading *h,
             QWidget *parent,
-            QThread *thread);
+            QThread *thread,
+            const EditorStuff &editor);
     ~Heading() override;
 
     void init() override;

@@ -33,7 +33,8 @@ public:
          MD::Text *t,
          QWidget *parent,
          MD::Link *inLink,
-         QThread *thread);
+         QThread *thread,
+         const EditorStuff &editor);
     ~Text() override;
 
     QSize sizeHint() const override;

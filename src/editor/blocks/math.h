@@ -32,7 +32,8 @@ public:
          MD::Math *m,
          QWidget *parent,
          MD::Link *inLink,
-         QThread *thread);
+         QThread *thread,
+         const EditorStuff &editor);
     ~Math() override;
 
     bool isInline() const;

@@ -27,11 +27,13 @@ InlineRawHtml::InlineRawHtml(const Settings &s,
                              MD::RawHtml *h,
                              QWidget *parent,
                              MD::Link *inLink,
-                             QThread *thread)
+                             QThread *thread,
+                             const EditorStuff &editor)
     : InlineBlock(s,
                   inLink,
                   parent,
-                  thread)
+                  thread,
+                  editor)
     , m_h(h)
     , m_lines(m_h->text().split(MD::s_newLineChar,
                                 Qt::KeepEmptyParts))
@@ -122,17 +124,20 @@ void InlineRawHtml::calcGeometry()
 RawHtml::RawHtml(const Settings &s,
                  MD::RawHtml *h,
                  QWidget *parent,
-                 QThread *thread)
+                 QThread *thread,
+                 const EditorStuff &editor)
     : BlocksCollection(s,
                        parent,
                        new QHBoxLayout,
                        true,
-                       thread)
+                       thread,
+                       editor)
     , m_widget(new InlineRawHtml(s,
                                  h,
                                  this,
                                  nullptr,
-                                 thread))
+                                 thread,
+                                 editor))
 {
     appendBlock(m_widget);
 }

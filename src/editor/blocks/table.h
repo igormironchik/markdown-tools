@@ -38,7 +38,8 @@ public:
           MD::Table *t,
           QWidget *parent,
           QThread *thread,
-          bool useHandle);
+          bool useHandle,
+          const EditorStuff &editor);
     ~Table() override;
 
     void insertCell(TableCell *c,

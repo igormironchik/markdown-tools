@@ -31,7 +31,8 @@ public:
     Blockquote(const Settings &s,
                MD::Blockquote *b,
                QWidget *parent,
-               QThread *thread);
+               QThread *thread,
+               const EditorStuff &editor);
     ~Blockquote() override;
 
     void updateFont(const QFont &f) override;

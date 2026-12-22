@@ -32,7 +32,8 @@ public:
                MD::Code *c,
                QWidget *parent,
                MD::Link *inLink,
-               QThread *thread);
+               QThread *thread,
+               const EditorStuff &editor);
     ~InlineCode() override;
 
     QSize sizeHint() const override;

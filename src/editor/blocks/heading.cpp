@@ -21,12 +21,14 @@ namespace MdEditor
 Heading::Heading(const Settings &s,
                  MD::Heading *h,
                  QWidget *parent,
-                 QThread *thread)
+                 QThread *thread,
+                 const EditorStuff &editor)
     : BlocksCollection(s,
                        parent,
                        new ParagraphLayout,
                        true,
-                       thread)
+                       thread,
+                       editor)
     , m_h(h)
 {
 }

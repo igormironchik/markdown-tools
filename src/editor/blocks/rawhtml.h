@@ -31,7 +31,8 @@ public:
                   MD::RawHtml *h,
                   QWidget *parent,
                   MD::Link *inLink,
-                  QThread *thread);
+                  QThread *thread,
+                  const EditorStuff &editor);
     ~InlineRawHtml() override;
 
     QSize sizeHint() const override;
@@ -69,7 +70,8 @@ public:
     RawHtml(const Settings &s,
             MD::RawHtml *h,
             QWidget *parent,
-            QThread *thread);
+            QThread *thread,
+            const EditorStuff &editor);
     ~RawHtml() override;
 
 private:

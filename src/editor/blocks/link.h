@@ -31,7 +31,8 @@ public:
     InlineBlock(const Settings &s,
                 MD::Link *l,
                 QWidget *parent,
-                QThread *thread);
+                QThread *thread,
+                const EditorStuff &editor);
     ~InlineBlock() override;
 
     //! \return Whether this is a link?

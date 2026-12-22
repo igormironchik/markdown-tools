@@ -34,7 +34,8 @@ public:
              MD::ListItem *li,
              QWidget *parent,
              QThread *thread,
-             bool useHandle = true);
+             bool useHandle,
+             const EditorStuff &editor);
     ~ListItem() override;
 
     void setMarkerWidth(int w);

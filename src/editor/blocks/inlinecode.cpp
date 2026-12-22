@@ -29,11 +29,13 @@ InlineCode::InlineCode(const Settings &s,
                        MD::Code *c,
                        QWidget *parent,
                        MD::Link *inLink,
-                       QThread *thread)
+                       QThread *thread,
+                       const EditorStuff &editor)
     : InlineBlock(s,
                   inLink,
                   parent,
-                  thread)
+                  thread,
+                  editor)
     , m_c(c)
 {
 }

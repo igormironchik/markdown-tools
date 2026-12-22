@@ -24,11 +24,13 @@ Emoji::Emoji(const Settings &s,
              MdPdf::EmojiItem *i,
              QWidget *parent,
              MD::Link *inLink,
-             QThread *thread)
+             QThread *thread,
+             const EditorStuff &editor)
     : InlineBlock(s,
                   inLink,
                   parent,
-                  thread)
+                  thread,
+                  editor)
     , m_i(i)
 {
     setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);

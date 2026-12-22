@@ -31,7 +31,8 @@ protected:
                      QWidget *parent,
                      QLayout *l,
                      bool useHandle,
-                     QThread *thread);
+                     QThread *thread,
+                     const EditorStuff &editor);
 
 public:
     ~BlocksCollection() override;

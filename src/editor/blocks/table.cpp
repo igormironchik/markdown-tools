@@ -24,12 +24,14 @@ Table::Table(const Settings &s,
              MD::Table *t,
              QWidget *parent,
              QThread *thread,
-             bool useHandle)
+             bool useHandle,
+             const EditorStuff &editor)
     : BlocksCollection(s,
                        parent,
                        nullptr,
                        useHandle,
-                       thread)
+                       thread,
+                       editor)
     , m_t(t)
     , m_layout(new QGridLayout)
 {

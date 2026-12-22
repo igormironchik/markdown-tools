@@ -105,14 +105,16 @@ Image::Image(const Settings &s,
              MD::Image *i,
              QWidget *parent,
              MD::Link *inLink,
-             QThread *thread)
+             QThread *thread,
+             const EditorStuff &editor)
     : InlineBlock(s,
                   inLink,
                   parent,
-                  thread)
+                  thread,
+                  editor)
     , m_i(i)
-    , m_wd(m_i ? QFileInfo(m_i->url()).absoluteFilePath() : QString())
     , m_watcher(new QFutureWatcher<NetRes>(this))
+    , m_wd(m_i ? QFileInfo(m_i->url()).absoluteFilePath() : QString())
 {
     connect(m_watcher, &QFutureWatcher<NetRes>::finished, this, &Image::loadingFinished);
 
