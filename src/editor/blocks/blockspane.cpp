@@ -66,6 +66,7 @@ BlocksPane::BlocksPane(const Settings &s,
     m_editor->setFindWidget(m_find);
     m_editor->showLineNumbers(false);
     m_editor->enableAutoSave(false);
+    m_editor->applySettings(s);
 }
 
 BlocksPane::~BlocksPane()
@@ -89,6 +90,8 @@ void BlocksPane::init()
     setPlugins(m_parser, settings().m_pluginsCfg, true);
 
     BlocksCollection::init();
+
+    m_editor->applySettings(settings());
 }
 
 void BlocksPane::updateFont(const QFont &f)

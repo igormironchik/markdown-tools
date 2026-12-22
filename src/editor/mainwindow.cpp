@@ -2537,34 +2537,12 @@ void MainWindow::onSettings()
         if (dlg.settings() != m_d->m_editor->settings()) {
             const auto settings = dlg.settings();
 
-            m_d->m_editor->applyColors(settings.m_colors);
-            m_d->m_editor->applyFont(settings.m_font);
-            m_d->m_editor->setBlockFont(settings.m_blockFont);
-            m_d->m_editor->applyMargins(settings.m_margins);
-
-            if (m_d->m_editor->settings().m_enableSpelling != settings.m_enableSpelling || spellingSettingsChanged) {
-                m_d->m_editor->enableSpellingCheck(settings.m_enableSpelling);
-            }
-
-            m_d->m_editor->enableAutoLists(settings.m_isAutoListsEnabled);
-            m_d->m_editor->enableGithubBehaviour(settings.m_githubBehaviour);
-            m_d->m_editor->enableAutoListInCodeBlock(!settings.m_dontUseAutoListInCodeBlock);
-            m_d->m_editor->enableAutoCodeBlocks(settings.m_isAutoCodeBlocksEnabled);
-            m_d->m_editor->enableAutoCompletionOfLinks(settings.m_isLinksAutoCompletionEnabled);
-            m_d->m_editor->enableAutoCompletionOfEmojies(settings.m_isEmojiAutoCompletionEnabled);
-            m_d->m_pinPreviewEditor->setChecked(settings.m_previewFollowEditor);
-            onPinPreviewEditor(m_d->m_pinPreviewEditor->isChecked());
-
-            m_d->m_editor->doUpdate();
-
-            if (m_d->m_editor->settings().m_pluginsCfg != settings.m_pluginsCfg) {
-                m_d->m_editor->setPluginsCfg(settings.m_pluginsCfg);
-
+            if (m_d->m_editor->applySettings(settings, spellingSettingsChanged)) {
                 onEditorReady();
             }
 
-            m_d->m_editor->setIndentMode(settings.m_indentMode);
-            m_d->m_editor->setIndentSpacesCount(settings.m_indentSpacesCount);
+            m_d->m_pinPreviewEditor->setChecked(settings.m_previewFollowEditor);
+            onPinPreviewEditor(m_d->m_pinPreviewEditor->isChecked());
 
             m_d->m_pane->init();
         }

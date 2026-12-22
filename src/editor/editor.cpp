@@ -975,6 +975,40 @@ const QString &Editor::docName() const
     return m_d->m_docName;
 }
 
+bool Editor::applySettings(const Settings &s, bool spellingSettingsChanged)
+{
+    applyColors(s.m_colors);
+    applyFont(s.m_font);
+    setBlockFont(s.m_blockFont);
+    applyMargins(s.m_margins);
+
+    if (settings().m_enableSpelling != s.m_enableSpelling || spellingSettingsChanged) {
+        enableSpellingCheck(s.m_enableSpelling);
+    }
+
+    enableAutoLists(s.m_isAutoListsEnabled);
+    enableGithubBehaviour(s.m_githubBehaviour);
+    enableAutoListInCodeBlock(!s.m_dontUseAutoListInCodeBlock);
+    enableAutoCodeBlocks(s.m_isAutoCodeBlocksEnabled);
+    enableAutoCompletionOfLinks(s.m_isLinksAutoCompletionEnabled);
+    enableAutoCompletionOfEmojies(s.m_isEmojiAutoCompletionEnabled);
+
+    bool pluginsSettingsChanged = false;
+
+    if (settings().m_pluginsCfg != s.m_pluginsCfg) {
+        setPluginsCfg(s.m_pluginsCfg);
+
+        pluginsSettingsChanged = true;
+    }
+
+    setIndentMode(s.m_indentMode);
+    setIndentSpacesCount(s.m_indentSpacesCount);
+
+    doUpdate();
+
+    return pluginsSettingsChanged;
+}
+
 int Editor::collapsingBlockHandleWidth() const
 {
     return 3 + 16;

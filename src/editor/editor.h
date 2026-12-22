@@ -115,6 +115,11 @@ public:
     //! \return Document file name.
     const QString &docName() const;
 
+    //! Apply settings.
+    //!
+    //! \return Whether plugins settings changed?
+    bool applySettings(const Settings &s, bool spellingSettingsChanged = false);
+
     //! Type of the map of items be theirs IDs.
     using ItemsMap = QHash<QString, MD::Item *>;
 
