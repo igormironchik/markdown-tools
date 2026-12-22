@@ -269,7 +269,7 @@ void MainWindowPrivate::initUi()
     m_stack->addWidget(m_scroll);
     m_scroll->viewport()->setBackgroundRole(QPalette::Base);
     m_scroll->viewport()->setAutoFillBackground(true);
-    m_pane = new BlocksPane(m_editor->settings(), m_scroll);
+    m_pane = new BlocksPane(m_editor->settings(), m_q, m_urlAutoCompleteModel, m_scroll);
     m_scroll->setWidget(m_pane);
     m_scroll->setWidgetResizable(true);
 

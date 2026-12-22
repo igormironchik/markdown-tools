@@ -17,6 +17,9 @@ QT_END_NAMESPACE
 namespace MdEditor
 {
 
+class Editor;
+class Find;
+
 //
 // BlocksPane
 //
@@ -28,6 +31,8 @@ class BlocksPane : public BlocksCollection
 
 public:
     BlocksPane(const Settings &s,
+               MainWindow *mainWindow,
+               QStringListModel *tocModel,
                QWidget *parent);
     ~BlocksPane() override;
 
@@ -53,6 +58,9 @@ private:
     QString m_docName;
     QStackedWidget *m_stack = nullptr;
     QThread *m_workingThread = nullptr;
+    QWidget *m_editorPane = nullptr;
+    Editor *m_editor = nullptr;
+    Find *m_find = nullptr;
     QSharedPointer<MD::Document> m_doc;
     QHash<MD::Item *, BlockBase *> m_hash;
     MD::Parser m_parser;

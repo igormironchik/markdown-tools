@@ -9,6 +9,8 @@
 #include "blockscollector.h"
 #include "const.h"
 #include "utils.h"
+#include "../editor.h"
+#include "../find.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/utils.h>
@@ -30,6 +32,8 @@ namespace MdEditor
 //
 
 BlocksPane::BlocksPane(const Settings &s,
+                       MainWindow *mainWindow,
+                       QStringListModel *tocModel,
                        QWidget *parent)
     : BlocksCollection(s,
                        parent,
@@ -37,6 +41,9 @@ BlocksPane::BlocksPane(const Settings &s,
                        false,
                        nullptr)
     , m_workingThread(new QThread(this))
+    , m_editorPane(new QWidget(this))
+    , m_editor(new Editor(m_editorPane, mainWindow, tocModel))
+    , m_find(new Find(mainWindow, m_editor, m_editorPane))
 {
     childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
     childrenLayout()->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
@@ -44,6 +51,21 @@ BlocksPane::BlocksPane(const Settings &s,
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 
     m_workingThread->start();
+
+    m_editorPane->setBackgroundRole(QPalette::Base);
+    m_editorPane->setAutoFillBackground(true);
+    auto vb = new QVBoxLayout(m_editorPane);
+    vb->setContentsMargins(0, 0, 0, 0);
+    vb->setSpacing(0);
+    vb->addWidget(m_editor);
+    vb->addWidget(m_find);
+
+    m_find->hide();
+    m_editorPane->hide();
+
+    m_editor->setFindWidget(m_find);
+    m_editor->showLineNumbers(false);
+    m_editor->enableAutoSave(false);
 }
 
 BlocksPane::~BlocksPane()
