@@ -41,6 +41,8 @@ BlocksPane::BlocksPane(const Settings &s,
             parent)
     , m_workingThread(new QThread(this))
 {
+    setContentsMargins(s_margin, s_margin, s_margin, s_margin);
+
     m_workingThread->start();
 
     m_editor.m_editorPane = new QWidget(this);
