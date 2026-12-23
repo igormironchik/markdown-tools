@@ -7,6 +7,7 @@
 
 // md-editor include.
 #include "block.h"
+#include "const.h"
 
 namespace MD
 {
@@ -47,14 +48,11 @@ public:
 protected:
     void paintEvent(QPaintEvent *) override;
 
-private Q_SLOTS:
-    void onFirstBaselineChanged();
-
 private:
     Q_DISABLE_COPY(ListItem)
 
     MD::ListItem *m_li = nullptr;
-    int m_markerWidth = s_radius * 2;
+    int m_markerWidth = s_radius * 2 + s_margin;
     int m_markerHeight = s_radius * 2;
     QString m_text;
 }; // class ListItem

@@ -216,13 +216,4 @@ void Block::initLayout()
     m_layout->setSpacing(spacingBetweenBlocks(font()));
 }
 
-QSize Block::minimumSizeHint() const
-{
-    if (m_useHandle) {
-        return QSize(s_handleWidth + s_margin, fontMetrics().lineSpacing());
-    }
-
-    return QWidget::minimumSizeHint();
-}
-
 } /* namespace MdEditor */

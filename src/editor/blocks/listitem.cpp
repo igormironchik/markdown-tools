@@ -5,7 +5,6 @@
 
 // md-editor include.
 #include "listitem.h"
-#include "const.h"
 #include "utils.h"
 
 // Qt include.
@@ -34,7 +33,9 @@ ListItem::ListItem(const Settings &s,
             parent)
     , m_li(li)
 {
-    connect(this, &ListItem::firstBaselineChanged, this, &ListItem::onFirstBaselineChanged);
+    setContentsMargins(contentsMargins().left() + m_markerWidth, 0, 0, 0);
+
+    connect(this, &ListItem::firstBaselineChanged, this, qOverload<>(&QWidget::update));
 
     initLayout();
 }
@@ -46,20 +47,15 @@ void ListItem::updateFont(const QFont &f)
     Block::updateFont(f);
 
     childrenLayout()->setSpacing(spacingBetweenBlocks(f));
-}
 
-void ListItem::onFirstBaselineChanged()
-{
-    // if (m_text.isEmpty()) {
-    //     m_markerHeight = b / 2 + s_radius * 2;
-    // } else {
-    //     m_markerHeight = b;
-    // }
+    updateGeometry();
 }
 
 void ListItem::setMarkerWidth(int w)
 {
-    m_markerWidth = w;
+    setContentsMargins(contentsMargins().left() - m_markerWidth + w + s_margin, 0, 0, 0);
+
+    m_markerWidth = w + s_margin;
 
     update();
 }
@@ -71,18 +67,25 @@ void ListItem::setMarkerText(const QString &t)
     update();
 }
 
-void ListItem::paintEvent(QPaintEvent *)
+void ListItem::paintEvent(QPaintEvent *e)
 {
+    Block::paintEvent(e);
+
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
 
     if (m_text.isEmpty()) {
         p.setPen(Qt::NoPen);
         p.setBrush(palette().color(QPalette::Highlight));
-        const auto r = rect();
-        p.drawEllipse(QRect(r.left(), r.bottom() - s_radius * 2, s_radius * 2, s_radius * 2));
+        const auto x = rect().x() + contentsMargins().left() - m_markerWidth;
+        p.drawEllipse(QRect(x, firstBaseline() - firstBaseline() / 2, s_radius * 2, s_radius * 2));
     } else {
-        p.drawText(rect().x() + rect().width() - fontMetrics().horizontalAdvance(m_text), height(), m_text);
+        auto f = font();
+        f.setBold(true);
+        auto fm = QFontMetrics(f);
+        const auto x = rect().x() + contentsMargins().left() - fm.horizontalAdvance(m_text) - s_margin;
+        p.setFont(f);
+        p.drawText(x, firstBaseline(), m_text);
     }
 }
 

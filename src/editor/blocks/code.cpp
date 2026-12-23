@@ -42,6 +42,16 @@ Code::Code(const Settings &s,
 
 Code::~Code() = default;
 
+QSize Code::sizeHint() const
+{
+    return minimumSizeHint();
+}
+
+QSize Code::minimumSizeHint() const
+{
+    return m_size;
+}
+
 void Code::calcGeometry()
 {
     int width = 0;
@@ -53,11 +63,6 @@ void Code::calcGeometry()
     }
 
     m_size = QSize(width, fm.lineSpacing() * m_lines.size());
-}
-
-QSize Code::minimumSizeHint() const
-{
-    return QSize(m_size.width() + contentsMargins().left(), m_size.height());
 }
 
 void Code::onUpdateLayout()

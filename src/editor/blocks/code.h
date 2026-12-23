@@ -40,6 +40,7 @@ public:
 
     void init() override;
     void updateFont(const QFont &) override;
+    QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
 
 protected:

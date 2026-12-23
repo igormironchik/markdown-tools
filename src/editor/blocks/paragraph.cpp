@@ -33,9 +33,6 @@ Paragraph::Paragraph(const Settings &s,
     , m_p(p)
 {
     connect(this, &Paragraph::updateLayout, this, &Paragraph::onUpdateLayout);
-    auto sp = QSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
-    sp.setHeightForWidth(true);
-    setSizePolicy(sp);
 
     m_layout.setFirstBaselineListener([this](){ this->onFirstBaselineChanged(); });
 }
