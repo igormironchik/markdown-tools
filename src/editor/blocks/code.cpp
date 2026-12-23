@@ -36,6 +36,7 @@ Code::Code(const Settings &s,
                                 Qt::KeepEmptyParts))
     , m_codeSyntax(new MdPdf::Syntax)
 {
+    connect(this, &Code::updateLayout, this, &Code::onUpdateLayout);
     calcGeometry();
 }
 
@@ -56,7 +57,12 @@ void Code::calcGeometry()
 
 QSize Code::minimumSizeHint() const
 {
-    return m_size;
+    return QSize(m_size.width() + contentsMargins().left(), m_size.height());
+}
+
+void Code::onUpdateLayout()
+{
+    updateGeometry();
 }
 
 void Code::paintEvent(QPaintEvent *e)

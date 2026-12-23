@@ -48,6 +48,9 @@ protected:
 private:
     void calcGeometry();
 
+private Q_SLOTS:
+    void onUpdateLayout();
+
 private:
     Q_DISABLE_COPY(Code)
 
