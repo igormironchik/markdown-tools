@@ -63,6 +63,9 @@ void Text::appendSpace()
 
 void Text::draw(QPainter &p)
 {
+    p.save();
+    p.setFont(font());
+
     if (isLink()) {
         if (settings().m_colors.m_enabled) {
             p.setPen(settings().m_colors.m_linkColor);
@@ -70,6 +73,7 @@ void Text::draw(QPainter &p)
     }
 
     p.drawText(rect(), Qt::AlignCenter, m_word);
+    p.restore();
 }
 
 void Text::updateFont(const QFont &font)

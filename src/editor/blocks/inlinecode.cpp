@@ -96,6 +96,8 @@ QColor blendColors(const QColor &c1,
 
 void InlineCode::draw(QPainter &p)
 {
+    p.save();
+    p.setFont(font());
     p.setPen(Qt::NoPen);
     const auto isDark = (qApp->styleHints()->colorScheme() == Qt::ColorScheme::Dark);
 
@@ -115,6 +117,7 @@ void InlineCode::draw(QPainter &p)
     }
 
     p.drawText(rect(), Qt::AlignCenter, m_c->text());
+    p.restore();
 }
 
 } /* namespace MdEditor */

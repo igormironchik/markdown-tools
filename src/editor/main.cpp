@@ -27,6 +27,9 @@
 #include <KIconTheme>
 #endif
 
+// Qt include.
+#include <QLoggingCategory>
+
 int main(int argc,
          char **argv)
 {
@@ -96,6 +99,8 @@ int main(int argc,
     appIcon.addFile(QStringLiteral(":/pics/icon_24x24.png"));
     appIcon.addFile(QStringLiteral(":/pics/icon_16x16.png"));
     app.setWindowIcon(appIcon);
+
+    QLoggingCategory::setFilterRules("qt.text.font.db=false");
 
     MdEditor::MainWindow w;
     const auto screenSize = app.primaryScreen()->availableGeometry().size();
