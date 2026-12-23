@@ -55,7 +55,10 @@ void Emoji::updateFont(const QFont &f)
 
 void Emoji::draw(QPainter &p)
 {
+    p.save();
+    p.setFont(font());
     p.drawText(rect(), Qt::AlignCenter, s_emojiMap[m_i->emojiName()]);
+    p.restore();
 }
 
 } /* namespace MdEditor */

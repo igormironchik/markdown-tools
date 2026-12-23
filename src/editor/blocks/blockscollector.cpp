@@ -34,8 +34,8 @@
 
 // Qt include.
 #include <QApplication>
-#include <QScopedValueRollback>
 #include <QElapsedTimer>
+#include <QScopedValueRollback>
 
 namespace MdEditor
 {

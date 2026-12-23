@@ -38,6 +38,13 @@ Paragraph::Paragraph(const Settings &s,
 
 Paragraph::~Paragraph() = default;
 
+QSize Paragraph::sizeHint() const
+{
+    static const int s_defaultWidth = 400;
+
+    return QSize(s_defaultWidth, heightForWidth(s_defaultWidth));
+}
+
 int Paragraph::firstBaseline() const
 {
     return m_layout.firstBaseline();

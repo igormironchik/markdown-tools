@@ -71,6 +71,7 @@ QSize InlineRawHtml::size() const
 
 void InlineRawHtml::draw(QPainter &p)
 {
+    p.save();
     p.setBrush(Qt::NoBrush);
 
     if (settings().m_colors.m_enabled) {
@@ -83,9 +84,11 @@ void InlineRawHtml::draw(QPainter &p)
     auto lh = QFontMetrics(font()).lineSpacing();
 
     for (auto i = 0; i < m_lines.size(); ++i) {
-        p.drawText(0, y, m_lines[i]);
+        p.drawText(rect().x(), y + rect().y(), m_lines[i]);
         y += lh;
     }
+
+    p.restore();
 }
 
 void InlineRawHtml::calcGeometry()
@@ -123,14 +126,32 @@ RawHtml::RawHtml(const Settings &s,
                thread,
                this)
 {
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
 }
 
 RawHtml::~RawHtml() = default;
 
-void RawHtml::paintEvent(QPaintEvent *)
+void RawHtml::updateFont(const QFont &f)
 {
+    m_widget.updateFont(settings().m_font);
+
+    updateGeometry();
+}
+
+QSize RawHtml::minimumSizeHint() const
+{
+    return QSize(m_widget.size().width(), std::max(m_widget.size().height(), fontMetrics().lineSpacing()));
+}
+
+void RawHtml::paintEvent(QPaintEvent *e)
+{
+    Block::paintEvent(e);
+
     QPainter p(this);
 
+    auto r = m_widget.rect();
+    r.moveLeft(contentsMargins().left());
+    m_widget.setRect(r);
     m_widget.draw(p);
 }
 

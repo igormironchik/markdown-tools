@@ -65,6 +65,9 @@ public:
             QWidget *parent);
     ~RawHtml() override;
 
+    QSize minimumSizeHint() const override;
+    void updateFont(const QFont &f) override;
+
 protected:
     void paintEvent(QPaintEvent *) override;
 

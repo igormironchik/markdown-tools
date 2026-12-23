@@ -51,6 +51,7 @@ QSize FootnoteRef::size() const
 
 void FootnoteRef::draw(QPainter &p)
 {
+    p.save();
     if (settings().m_colors.m_enabled) {
         p.setPen(settings().m_colors.m_linkColor);
     } else {
@@ -63,6 +64,7 @@ void FootnoteRef::draw(QPainter &p)
         rect(),
         Qt::AlignHCenter | Qt::AlignTop,
         QString::number(static_cast<Footnote *>(m_hash[m_doc->footnotesMap()[m_t->id()].footnote().get()])->number()));
+    p.restore();
 }
 
 void FootnoteRef::updateFont(const QFont &f)
