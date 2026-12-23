@@ -111,7 +111,9 @@ void Block::insertBlockAt(qsizetype idx,
         connect(child, &Block::firstBaselineChanged, this, &Block::firstBaselineChanged);
     }
 
-    m_layout->insertWidget(idx, child);
+    if (m_layout) {
+        m_layout->insertWidget(idx, child);
+    }
 
     updateGeometry();
 }
@@ -120,7 +122,11 @@ Block *Block::takeBlockAt(qsizetype idx)
 {
     auto ret = m_children.takeAt(idx);
     disconnect(ret, &Block::firstBaselineChanged, this, 0);
-    m_layout->removeWidget(ret);
+
+    if (m_layout) {
+        m_layout->removeWidget(ret);
+    }
+
     ret->setParent(nullptr);
 
     if (idx == 0 && !m_children.isEmpty()) {
