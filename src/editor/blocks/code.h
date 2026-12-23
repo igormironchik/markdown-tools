@@ -40,9 +40,13 @@ public:
 
     void init() override;
     void updateFont(const QFont &) override;
+    QSize minimumSizeHint() const override;
 
 protected:
     void paintEvent(QPaintEvent *) override;
+
+private:
+    void calcGeometry();
 
 private:
     Q_DISABLE_COPY(Code)
@@ -51,6 +55,7 @@ private:
     QStringList m_lines;
     QSharedPointer<MdPdf::Syntax> m_codeSyntax;
     MdPdf::Syntax::Colors m_colored;
+    QSize m_size;
 }; // class Code
 
 } /* namespace MdEditor */

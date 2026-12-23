@@ -36,9 +36,28 @@ Code::Code(const Settings &s,
                                 Qt::KeepEmptyParts))
     , m_codeSyntax(new MdPdf::Syntax)
 {
+    calcGeometry();
 }
 
 Code::~Code() = default;
+
+void Code::calcGeometry()
+{
+    int width = 0;
+
+    const auto fm = fontMetrics();
+
+    for (const auto &l : std::as_const(m_lines)) {
+        width = std::max(width, fm.horizontalAdvance(l));
+    }
+
+    m_size = QSize(width, fm.lineSpacing() * m_lines.size());
+}
+
+QSize Code::minimumSizeHint() const
+{
+    return m_size;
+}
 
 void Code::paintEvent(QPaintEvent *e)
 {
@@ -49,7 +68,7 @@ void Code::paintEvent(QPaintEvent *e)
     if (settings().m_colors.m_drawCodeBackground && settings().m_colors.m_enabled) {
         p.setPen(Qt::NoPen);
         p.setBrush(m_codeSyntax->theme().editorColor(KSyntaxHighlighting::Theme::CodeFolding));
-        p.drawRect(rect());
+        p.drawRect(rect().adjusted(contentsMargins().left(), 0, 0, 0));
     }
 
     const auto lh = fontMetrics().lineSpacing();
@@ -60,7 +79,7 @@ void Code::paintEvent(QPaintEvent *e)
         qsizetype line = 0;
         qsizetype pos = 0;
         int y = fontMetrics().ascent();
-        int x = 0;
+        int x = contentsRect().x();
 
         for (auto i = 0; i < m_colored.size(); ++i) {
             auto f = font();
@@ -73,7 +92,7 @@ void Code::paintEvent(QPaintEvent *e)
 
                 y += lh;
                 pos = 0;
-                x = 0;
+                x = contentsRect().x();
             }
 
             line = m_colored[i].line;
@@ -138,6 +157,8 @@ void Code::init()
 void Code::updateFont(const QFont &)
 {
     setFont(settings().m_font);
+
+    calcGeometry();
 
     updateGeometry();
 }
