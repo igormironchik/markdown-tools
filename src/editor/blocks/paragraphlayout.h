@@ -13,6 +13,9 @@
 #include <QRect>
 #include <QStyle>
 
+// C++ include.
+#include <functional>
+
 namespace MdEditor
 {
 
@@ -36,6 +39,7 @@ public:
     int firstBaseline() const;
     void draw(QPainter &p);
     void invalidate();
+    void setFirstBaselineListener(std::function<void(void)> f);
 
 private:
     int doLayout(const QRect &rect,
@@ -46,6 +50,7 @@ private:
     int m_cachedWidth = -1;
     int m_cachedHeight = -1;
     int m_firstBaseline = -1;
+    std::function<void(void)> m_baselineListener;
 }; // class ParagraphLayout
 
 } /* namespace MdEditor */

@@ -76,6 +76,11 @@ void ParagraphLayout::invalidate()
     m_cachedWidth = -1;
 }
 
+void ParagraphLayout::setFirstBaselineListener(std::function<void(void)> f)
+{
+    m_baselineListener = f;
+}
+
 int ParagraphLayout::doLayout(const QRect &rect,
                               bool test) const
 {
@@ -164,6 +169,10 @@ int ParagraphLayout::doLayout(const QRect &rect,
     if (!test && m_firstBaseline != newFirstBaseline) {
         auto *that = const_cast<ParagraphLayout *>(this);
         that->m_firstBaseline = newFirstBaseline;
+
+        if (m_baselineListener) {
+            m_baselineListener();
+        }
     }
 
     return y + lineHeight;

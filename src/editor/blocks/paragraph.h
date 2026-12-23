@@ -57,6 +57,9 @@ private Q_SLOTS:
     void onUpdateLayout();
 
 private:
+    void onFirstBaselineChanged();
+
+private:
     Q_DISABLE_COPY(Paragraph)
 
     MD::Paragraph *m_p = nullptr;
