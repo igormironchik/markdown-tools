@@ -35,9 +35,33 @@
 // Qt include.
 #include <QApplication>
 #include <QScopedValueRollback>
+#include <QElapsedTimer>
 
 namespace MdEditor
 {
+
+struct Animator {
+    Animator()
+    {
+        m_t.start();
+    }
+
+    static Animator &animator()
+    {
+        static Animator a;
+        return a;
+    }
+
+    void process()
+    {
+        if (m_t.hasExpired(1)) {
+            QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+            m_t.restart();
+        }
+    }
+
+    QElapsedTimer m_t;
+};
 
 template<class T, class I>
 struct Appender {
@@ -51,6 +75,8 @@ struct Appender {
              const EditorStuff &editor)
         : m_stack(stack)
     {
+        Animator::animator().process();
+
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
 
         m_stack.push(new T(s, i, thread, editor, parent));
@@ -71,6 +97,8 @@ struct Appender {
              bool useHandle)
         : m_stack(stack)
     {
+        Animator::animator().process();
+
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
 
         m_stack.push(new T(s, i, thread, useHandle, editor, parent));
@@ -96,6 +124,8 @@ struct InlineAppender {
                    MD::Link *currentLink,
                    QThread *thread)
     {
+        Animator::animator().process();
+
         auto parent = static_cast<Paragraph *>(stack.top());
 
         parent->addBlock(QSharedPointer<T>::create(s, i, currentLink, thread, parent));
@@ -227,6 +257,8 @@ void BlocksCollector::onText(MD::Text *t)
     bool first = true;
 
     for (const auto &w : words) {
+        Animator::animator().process();
+
         if (!first) {
             auto p = static_cast<Paragraph *>(m_stack.top());
             static_cast<Text *>(p->blockAt(p->count() - 1))->appendSpace();
@@ -269,8 +301,6 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
         MD::Visitor::onParagraph(p, wrap, skipOpeningWrap);
     };
 
-    QApplication::processEvents();
-
     if (!m_skipTopLevel) {
         Appender<Paragraph, MD::Paragraph>
             a(*m_settings, m_pane, m_stack, p, m_hash, m_workingThread, *m_editor, m_useHandle);
@@ -283,8 +313,6 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
 
 void BlocksCollector::onHeading(MD::Heading *h)
 {
-    QApplication::processEvents();
-
     auto process = [&]() {
         QScopedValueRollback s(m_skipTopLevel, false);
 
@@ -306,6 +334,8 @@ void BlocksCollector::onHeading(MD::Heading *h)
 
 void BlocksCollector::onCode(MD::Code *c)
 {
+    Animator::animator().process();
+
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
     parent->appendBlock(new Code(*m_settings, c, m_workingThread, *m_editor, parent));
@@ -337,8 +367,6 @@ void BlocksCollector::onInlineCode(MD::Code *c)
 
 void BlocksCollector::onBlockquote(MD::Blockquote *b)
 {
-    QApplication::processEvents();
-
     Appender<Blockquote, MD::Blockquote> a(*m_settings, m_pane, m_stack, b, m_hash, m_workingThread, *m_editor);
 
     MD::Visitor::onBlockquote(b);
@@ -346,8 +374,6 @@ void BlocksCollector::onBlockquote(MD::Blockquote *b)
 
 void BlocksCollector::onList(MD::List *l)
 {
-    QApplication::processEvents();
-
     auto process = [&]() {
         QScopedValueRollback s(m_skipTopLevel, false);
 
@@ -375,8 +401,6 @@ void BlocksCollector::onList(MD::List *l)
 
 void BlocksCollector::onTable(MD::Table *t)
 {
-    QApplication::processEvents();
-
     Appender<Table, MD::Table> a(*m_settings, m_pane, m_stack, t, m_hash, m_workingThread, *m_editor, true);
 
     auto table = static_cast<Table *>(m_stack.top());
@@ -386,6 +410,8 @@ void BlocksCollector::onTable(MD::Table *t)
     int column = 0;
 
     auto insertCell = [&](MD::TableCell *cell) {
+        Animator::animator().process();
+
         m_stack.push(new TableCell(*m_settings, cell, row, column, m_workingThread, *m_editor, m_stack.top()));
 
         if (cell) {
@@ -436,6 +462,8 @@ void BlocksCollector::onAnchor(MD::Anchor *)
 
 void BlocksCollector::onRawHtml(MD::RawHtml *h)
 {
+    Animator::animator().process();
+
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
     if (m_inParagraph) {
@@ -478,6 +506,8 @@ void BlocksCollector::onImage(MD::Image *i)
 
 void BlocksCollector::onFootnoteRef(MD::FootnoteRef *ref)
 {
+    Animator::animator().process();
+
     auto parent = static_cast<Paragraph *>(m_stack.top());
 
     parent->addBlock(
@@ -504,6 +534,8 @@ void BlocksCollector::onListItem(MD::ListItem *i,
 
 void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
 {
+    Animator::animator().process();
+
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
     createYaml(*m_settings, h, parent, m_workingThread, *m_editor);
