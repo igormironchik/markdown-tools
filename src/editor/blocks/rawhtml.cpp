@@ -73,6 +73,7 @@ void InlineRawHtml::draw(QPainter &p)
 {
     p.save();
     p.setBrush(Qt::NoBrush);
+    p.setFont(font());
 
     if (settings().m_colors.m_enabled) {
         p.setPen(settings().m_colors.m_htmlColor);
