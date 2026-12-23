@@ -5,8 +5,8 @@
 
 // md-editor include.
 #include "paragraph.h"
-#include "paragraphlayout.h"
 #include "const.h"
+#include "paragraphlayout.h"
 
 // Qt include.
 #include <QPainter>

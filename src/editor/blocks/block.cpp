@@ -90,7 +90,9 @@ void Block::appendBlock(Block *child)
     child->setParent(this);
     m_children.append(child);
 
-    m_layout->addWidget(child);
+    if (m_layout) {
+        m_layout->addWidget(child);
+    }
 
     if (m_children.size() == 1) {
         connect(child, &Block::firstBaselineChanged, this, &Block::firstBaselineChanged);

@@ -35,6 +35,8 @@ ListItem::ListItem(const Settings &s,
     , m_li(li)
 {
     connect(this, &ListItem::firstBaselineChanged, this, &ListItem::onFirstBaselineChanged);
+
+    initLayout();
 }
 
 ListItem::~ListItem() = default;

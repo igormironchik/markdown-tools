@@ -6,7 +6,7 @@
 #pragma once
 
 // md-editor include.
-#include "block.h"
+#include "paragraph.h"
 
 namespace MD
 {
@@ -23,7 +23,7 @@ namespace MdEditor
 //
 
 //! Heading.
-class Heading : public Block
+class Heading : public Paragraph
 {
     Q_OBJECT
 

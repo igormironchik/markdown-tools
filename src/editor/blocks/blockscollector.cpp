@@ -211,8 +211,12 @@ void BlocksCollector::onText(MD::Text *t)
             tmp->appendSpace();
         } else {
             static_cast<Paragraph *>(m_stack.top())
-                ->addBlock(
-                    QSharedPointer<Text>::create(*m_settings, QString(1, MD::s_spaceChar), t, m_currentLink, m_workingThread, m_stack.top()));
+                ->addBlock(QSharedPointer<Text>::create(*m_settings,
+                                                        QString(1, MD::s_spaceChar),
+                                                        t,
+                                                        m_currentLink,
+                                                        m_workingThread,
+                                                        m_stack.top()));
         }
     }
 
@@ -318,11 +322,11 @@ void BlocksCollector::onInlineCode(MD::Code *c)
         } else {
             static_cast<Paragraph *>(m_stack.top())
                 ->addBlock(QSharedPointer<Text>::create(*m_settings,
-                                QString(1, MD::s_spaceChar),
-                                nullptr,
-                                m_currentLink,
-                                m_workingThread,
-                                m_stack.top()));
+                                                        QString(1, MD::s_spaceChar),
+                                                        nullptr,
+                                                        m_currentLink,
+                                                        m_workingThread,
+                                                        m_stack.top()));
         }
     }
 
@@ -458,8 +462,8 @@ void BlocksCollector::onLink(MD::Link *l)
 
         Visitor::onParagraph(l->p().get(), false, false);
     } else {
-        static_cast<Paragraph *>(m_stack.top())->addBlock(
-            QSharedPointer<Text>::create(*m_settings, l->url(), nullptr, l, m_workingThread, m_stack.top()));
+        static_cast<Paragraph *>(m_stack.top())
+            ->addBlock(QSharedPointer<Text>::create(*m_settings, l->url(), nullptr, l, m_workingThread, m_stack.top()));
     }
 
     m_lastLine = l->endLine();

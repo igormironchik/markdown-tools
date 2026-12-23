@@ -23,11 +23,12 @@ Heading::Heading(const Settings &s,
                  QThread *thread,
                  const EditorStuff &editor,
                  QWidget *parent)
-    : Block(s,
-            true,
-            thread,
-            editor,
-            parent)
+    : Paragraph(s,
+                h->text().get(),
+                thread,
+                true,
+                editor,
+                parent)
     , m_h(h)
 {
 }
@@ -56,9 +57,7 @@ void Heading::updateFont(const QFont &f)
         tmp.setPixelSize(size);
     }
 
-    for (auto i = 0; i < childrenBlocks().size(); ++i) {
-        childrenBlocks()[i]->updateFont(tmp);
-    }
+    Paragraph::updateFont(tmp);
 }
 
 } /* namespace MdEditor */

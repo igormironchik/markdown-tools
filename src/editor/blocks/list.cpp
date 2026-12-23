@@ -57,9 +57,9 @@ List::List(const Settings &s,
         }
     }
 
-    childrenLayout()->setSpacing(spacingBetweenBlocks(font()));
+    setContentsMargins(contentsMargins().left() + spacingBetweenBlocks(font()), 0, 0, 0);
 
-    setContentsMargins(spacingBetweenBlocks(font()), 0, 0, 0);
+    initLayout();
 }
 
 List::~List() = default;

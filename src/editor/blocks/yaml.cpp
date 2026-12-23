@@ -241,7 +241,8 @@ void createYaml(const Settings &s,
             }
             yaml->initDefaultLayout();
             auto p = new Paragraph(s, nullptr, thread, false, editor, yaml);
-            auto text = QSharedPointer<Text>::create(s, QObject::tr("Syntax Error in YAML"), nullptr, nullptr, thread, p);
+            auto text =
+                QSharedPointer<Text>::create(s, QObject::tr("Syntax Error in YAML"), nullptr, nullptr, thread, p);
             p->addBlock(text);
             yaml->appendBlock(p);
             parent->appendBlock(yaml);
