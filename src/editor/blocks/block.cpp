@@ -55,7 +55,6 @@ Block::Block(const Settings &s,
     setBackgroundRole(QPalette::Base);
     setAutoFillBackground(true);
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
-    setContentsMargins(s_margin, s_margin, s_margin, s_margin);
 }
 
 Block::~Block() = default;
@@ -149,7 +148,7 @@ const QVector<Block *> &Block::childrenBlocks() const
 void Block::enterEvent(QEnterEvent *e)
 {
     if (m_useHandle) {
-        setContentsMargins(s_handleWidth + s_margin, 0, 0, 0);
+        setContentsMargins(contentsMargins().left() + s_handleWidth + s_margin, 0, 0, 0);
         m_hovered = true;
         Q_EMIT updateLayout();
 
@@ -162,7 +161,7 @@ void Block::enterEvent(QEnterEvent *e)
 void Block::leaveEvent(QEvent *e)
 {
     if (m_useHandle) {
-        setContentsMargins(0, 0, 0, 0);
+        setContentsMargins(contentsMargins().left() - s_handleWidth - s_margin, 0, 0, 0);
         m_hovered = false;
         Q_EMIT updateLayout();
 

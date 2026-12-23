@@ -22,38 +22,6 @@ namespace MdEditor
 // Blockquote
 //
 
-class QuoteMarker : public QWidget
-{
-public:
-    explicit QuoteMarker(QWidget *parent)
-        : QWidget(parent)
-    {
-        setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
-    }
-
-    ~QuoteMarker() override = default;
-
-    QSize sizeHint() const override
-    {
-        return minimumSizeHint();
-    }
-
-    QSize minimumSizeHint() const override
-    {
-        return QSize(s_margin, fontMetrics().lineSpacing());
-    }
-
-protected:
-    void paintEvent(QPaintEvent *) override
-    {
-        QPainter p(this);
-        p.setPen(Qt::NoPen);
-        p.setBrush(palette().color(QPalette::Highlight));
-
-        p.drawRect(rect());
-    }
-};
-
 Blockquote::Blockquote(const Settings &s,
                        MD::Blockquote *b,
                        QThread *thread,
@@ -66,8 +34,21 @@ Blockquote::Blockquote(const Settings &s,
             parent)
     , m_b(b)
 {
+    setContentsMargins(contentsMargins().left() + s_margin * 2, 0, 0, 0);
+
+    initLayout();
 }
 
 Blockquote::~Blockquote() = default;
+
+void Blockquote::paintEvent(QPaintEvent *e)
+{
+    Block::paintEvent(e);
+
+    QPainter p(this);
+    p.setPen(Qt::NoPen);
+    p.setBrush(palette().color(QPalette::Highlight));
+    p.drawRect(QRect(contentsMargins().left() - s_margin * 2, 0, s_margin, height()));
+}
 
 } /* namespace MdEditor */

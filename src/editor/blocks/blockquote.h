@@ -35,6 +35,9 @@ public:
                QWidget *parent);
     ~Blockquote() override;
 
+protected:
+    void paintEvent(QPaintEvent *e) override;
+
 private:
     Q_DISABLE_COPY(Blockquote)
 
