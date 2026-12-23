@@ -135,7 +135,7 @@ void Code::paintEvent(QPaintEvent *e)
         auto y = fontMetrics().ascent();
 
         for (auto i = 0; i < m_lines.size(); ++i) {
-            p.drawText(0, y, m_lines[i]);
+            p.drawText(contentsRect().x(), y, m_lines[i]);
             y += lh;
         }
     }
