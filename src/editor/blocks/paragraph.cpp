@@ -34,6 +34,9 @@ Paragraph::Paragraph(const Settings &s,
 {
     connect(this, &Paragraph::updateLayout, this, &Paragraph::onUpdateLayout);
     // connect(m_layout, &ParagraphLayout::firstBaselineChanged, this, &Paragraph::firstBaselineChanged);
+    auto sp = QSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    sp.setHeightForWidth(true);
+    setSizePolicy(sp);
 }
 
 Paragraph::~Paragraph() = default;
@@ -41,7 +44,6 @@ Paragraph::~Paragraph() = default;
 QSize Paragraph::sizeHint() const
 {
     static const int s_defaultWidth = 400;
-
     return QSize(s_defaultWidth, heightForWidth(s_defaultWidth));
 }
 
@@ -83,6 +85,7 @@ void Paragraph::updateFont(const QFont &f)
         m_layout.blockAt(i)->updateFont(f);
     }
 
+    m_layout.invalidate();
     updateGeometry();
 }
 
@@ -97,6 +100,8 @@ void Paragraph::paintEvent(QPaintEvent *e)
 
 void Paragraph::resizeEvent(QResizeEvent *e)
 {
+    Block::resizeEvent(e);
+
     onUpdateLayout();
 
     e->accept();
@@ -104,11 +109,7 @@ void Paragraph::resizeEvent(QResizeEvent *e)
 
 void Paragraph::onUpdateLayout()
 {
-    if (hovered()) {
-        m_layout.setGeometry(rect().adjusted(s_handleWidth + s_margin, 0, 0, 0));
-    } else {
-        m_layout.setGeometry(rect());
-    }
+    m_layout.setGeometry(contentsRect());
 }
 
 } /* namespace MdEditor */

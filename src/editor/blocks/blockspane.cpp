@@ -65,7 +65,9 @@ BlocksPane::BlocksPane(const Settings &s,
     m_editor.m_editor->enableAutoSave(false);
     m_editor.m_editor->applySettings(s);
 
-    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    auto sp = QSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    sp.setHeightForWidth(true);
+    setSizePolicy(sp);
 }
 
 BlocksPane::~BlocksPane()
@@ -88,6 +90,7 @@ void BlocksPane::init()
 {
     if (!childrenLayout()) {
         initLayout();
+        childrenLayout()->setAlignment(Qt::AlignTop);
     }
 
     setPlugins(m_parser, settings().m_pluginsCfg, true);

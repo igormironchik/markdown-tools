@@ -35,6 +35,7 @@ public:
     void setGeometry(const QRect &rect);
     int firstBaseline() const;
     void draw(QPainter &p);
+    void invalidate();
 
 private:
     int doLayout(const QRect &rect,

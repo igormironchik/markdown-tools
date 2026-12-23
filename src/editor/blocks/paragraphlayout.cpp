@@ -71,6 +71,11 @@ void ParagraphLayout::draw(QPainter &p)
     }
 }
 
+void ParagraphLayout::invalidate()
+{
+    m_cachedWidth = -1;
+}
+
 int ParagraphLayout::doLayout(const QRect &rect,
                               bool test) const
 {
