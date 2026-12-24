@@ -39,7 +39,7 @@ Code::Code(const Settings &s,
     connect(this, &Code::updateLayout, this, &Code::onUpdateLayout);
     calcGeometry();
 
-    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    QSizePolicy sp(QSizePolicy::Preferred, QSizePolicy::Fixed);
     sp.setHeightForWidth(false);
     setSizePolicy(sp);
 }

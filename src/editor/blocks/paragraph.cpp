@@ -34,9 +34,11 @@ Paragraph::Paragraph(const Settings &s,
 {
     connect(this, &Paragraph::updateLayout, this, &Paragraph::onUpdateLayout);
 
-    m_layout.setFirstBaselineListener([this](){ this->onFirstBaselineChanged(); });
+    m_layout.setFirstBaselineListener([this]() {
+        this->onFirstBaselineChanged();
+    });
 
-    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    QSizePolicy sp(QSizePolicy::Preferred, QSizePolicy::Preferred);
     sp.setHeightForWidth(true);
     setSizePolicy(sp);
 }
@@ -50,8 +52,13 @@ void Paragraph::onFirstBaselineChanged()
 
 QSize Paragraph::sizeHint() const
 {
-    const auto w = m_layout.oneLineWidth();
-    return QSize(w, heightForWidth(w));
+    return m_layout.optimalSize();
+}
+
+QSize Paragraph::minimumSizeHint() const
+{
+    const QFontMetrics fm(font());
+    return QSize(fm.averageCharWidth(), fm.lineSpacing());
 }
 
 int Paragraph::firstBaseline() const

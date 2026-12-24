@@ -64,6 +64,17 @@ List::List(const Settings &s,
 
 List::~List() = default;
 
+QSize List::sizeHint() const
+{
+    return minimumSizeHint();
+}
+
+QSize List::minimumSizeHint() const
+{
+    const auto s = Block::sizeHint();
+    return QSize(s.width() + spacingBetweenBlocks(font()), s.height());
+}
+
 void List::calcMarkerWidth(int number)
 {
     m_width =

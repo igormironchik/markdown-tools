@@ -55,7 +55,7 @@ Block::Block(const Settings &s,
     setBackgroundRole(QPalette::Base);
     setAutoFillBackground(true);
 
-    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    QSizePolicy sp(QSizePolicy::Preferred, QSizePolicy::Preferred);
     sp.setHeightForWidth(true);
     setSizePolicy(sp);
 }

@@ -127,7 +127,7 @@ RawHtml::RawHtml(const Settings &s,
                thread,
                this)
 {
-    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
 }
 
 RawHtml::~RawHtml() = default;

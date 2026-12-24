@@ -46,6 +46,7 @@ public:
     int heightForWidth(int w) const override;
     void updateFont(const QFont &f) override;
 
+    QSize minimumSizeHint() const override;
     QSize sizeHint() const override;
 
 protected:

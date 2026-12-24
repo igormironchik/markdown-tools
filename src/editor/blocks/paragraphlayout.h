@@ -40,7 +40,7 @@ public:
     void draw(QPainter &p);
     void invalidate();
     void setFirstBaselineListener(std::function<void(void)> f);
-    int oneLineWidth() const;
+    QSize optimalSize(qreal aspectRatio = 1.0) const;
 
 private:
     int doLayout(const QRect &rect,

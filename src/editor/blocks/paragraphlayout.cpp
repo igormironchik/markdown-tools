@@ -81,15 +81,63 @@ void ParagraphLayout::setFirstBaselineListener(std::function<void(void)> f)
     m_baselineListener = f;
 }
 
-int ParagraphLayout::oneLineWidth() const
+QSize ParagraphLayout::optimalSize(qreal aspectRatio) const
 {
-    int w = 0;
-
-    for (const auto &item : std::as_const(m_items)) {
-        w += item->size().width();
+    if (m_items.isEmpty()) {
+        return QSize(0, 0);
     }
 
-    return w;
+    qreal totalArea = 0;
+    int maxBlockWidth = 0;
+
+    for (const auto &block : m_items) {
+        const QSize s = block->size();
+        if (s.isEmpty()) {
+            continue;
+        }
+
+        maxBlockWidth = std::max(maxBlockWidth, s.width());
+        totalArea += (qreal)s.width() * (qreal)s.height();
+    }
+
+    if (totalArea == 0) {
+        return QSize(0, 0);
+    }
+
+    int targetWidth = qRound(qSqrt(totalArea * aspectRatio));
+    targetWidth = std::max(targetWidth, maxBlockWidth);
+
+    int currentRowWidth = 0;
+    int currentRowHeight = 0;
+
+    int actualMaxWidth = 0;
+    int totalHeight = 0;
+
+    for (const auto &block : m_items) {
+        const QSize s = block->size();
+        if (s.isEmpty()) {
+            continue;
+        }
+
+        int neededWidth = (currentRowWidth == 0) ? s.width() : (currentRowWidth + s.width());
+
+        if (currentRowWidth > 0 && neededWidth > targetWidth) {
+            actualMaxWidth = std::max(actualMaxWidth, currentRowWidth);
+            totalHeight += currentRowHeight;
+            currentRowWidth = s.width();
+            currentRowHeight = s.height();
+        } else {
+            currentRowWidth = neededWidth;
+            currentRowHeight = std::max(currentRowHeight, s.height());
+        }
+    }
+
+    if (currentRowWidth > 0) {
+        actualMaxWidth = std::max(actualMaxWidth, currentRowWidth);
+        totalHeight += currentRowHeight;
+    }
+
+    return QSize(actualMaxWidth, totalHeight);
 }
 
 int ParagraphLayout::doLayout(const QRect &rect,

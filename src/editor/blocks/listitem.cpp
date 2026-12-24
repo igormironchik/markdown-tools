@@ -42,6 +42,17 @@ ListItem::ListItem(const Settings &s,
 
 ListItem::~ListItem() = default;
 
+QSize ListItem::sizeHint() const
+{
+    return minimumSizeHint();
+}
+
+QSize ListItem::minimumSizeHint() const
+{
+    const auto s = Block::sizeHint();
+    return QSize(s.width() + m_markerWidth, s.height());
+}
+
 void ListItem::updateFont(const QFont &f)
 {
     Block::updateFont(f);

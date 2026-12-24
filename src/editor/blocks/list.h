@@ -42,6 +42,9 @@ public:
     void init() override;
     void updateFont(const QFont &f) override;
 
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+
 private:
     void calcMarkerWidth(int number);
 

@@ -65,7 +65,7 @@ BlocksPane::BlocksPane(const Settings &s,
     m_editor.m_editor->enableAutoSave(false);
     m_editor.m_editor->applySettings(s);
 
-    auto sp = QSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    auto sp = QSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
     sp.setHeightForWidth(true);
     setSizePolicy(sp);
 
@@ -156,6 +156,10 @@ void BlocksPane::stop()
             QApplication::processEvents();
             i = 0;
         }
+    }
+
+    while (QLayoutItem *item = childrenLayout()->takeAt(0)) {
+        delete item;
     }
 
     if (childrenLayout()) {
