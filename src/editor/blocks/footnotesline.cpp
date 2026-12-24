@@ -34,13 +34,26 @@ FootnotesLine::FootnotesLine(const Settings &s,
 
 FootnotesLine::~FootnotesLine() = default;
 
-void FootnotesLine::paintEvent(QPaintEvent *)
+QSize FootnotesLine::sizeHint() const
 {
+    return minimumSizeHint();
+}
+
+QSize FootnotesLine::minimumSizeHint() const
+{
+    const auto fm = fontMetrics();
+    return QSize(fm.averageCharWidth(), fm.lineSpacing());
+}
+
+void FootnotesLine::paintEvent(QPaintEvent *e)
+{
+    Block::paintEvent(e);
+
     QPainter p(this);
 
     QStyleOptionFrame opt;
     opt.initFrom(this);
-    opt.rect = QRect(rect().x(), rect().y() + rect().height() / 2, rect().width(), 1);
+    opt.rect = QRect(contentsRect().x(), contentsRect().y() + contentsRect().height() / 2, contentsRect().width(), 1);
     opt.frameShape = QFrame::HLine;
     opt.lineWidth = 1;
     opt.midLineWidth = 0;

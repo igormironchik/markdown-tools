@@ -28,6 +28,9 @@ public:
                   QWidget *parent);
     ~FootnotesLine() override;
 
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
+
 protected:
     void paintEvent(QPaintEvent *) override;
 
