@@ -103,7 +103,18 @@ public:
     {
         initLayout();
 
-        layout()->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
+        setContentsMargins(s_margin, s_margin, s_margin, s_margin);
+    }
+
+    QSize minimumSizeHint() const override
+    {
+        const auto s = Block::sizeHint();
+        return QSize(s.width() + s_margin * 2, s.height() + s_margin * 2);
+    }
+
+    QSize sizeHint() const override
+    {
+        return minimumSizeHint();
     }
 
     ~BlockCell() override = default;

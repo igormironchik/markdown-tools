@@ -72,6 +72,26 @@ int Block::heightForWidth(int w) const
     return (m_layout ? m_layout->heightForWidth(w - contentsMargins().left()) : sizeHint().height());
 }
 
+QSize Block::sizeHint() const
+{
+    int maxWidth = 0;
+    int totalHeight = 0;
+    bool first = true;
+
+    for (const auto &block : childrenBlocks()) {
+        if (!first) {
+            totalHeight += (childrenLayout() ? childrenLayout()->spacing() : 0);
+        }
+
+        first = false;
+        const QSize hint = block->sizeHint();
+        maxWidth = qMax(maxWidth, hint.width());
+        totalHeight += hint.height();
+    }
+
+    return QSize(maxWidth, totalHeight);
+}
+
 void Block::init()
 {
     for (auto i = 0; i < m_children.size(); ++i) {

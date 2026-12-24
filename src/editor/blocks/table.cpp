@@ -40,6 +40,16 @@ Table::Table(const Settings &s,
 
 Table::~Table() = default;
 
+QSize Table::minimumSizeHint() const
+{
+    return m_layout->sizeHint();
+}
+
+QSize Table::sizeHint() const
+{
+    return minimumSizeHint();
+}
+
 void Table::insertCell(TableCell *c,
                        int row,
                        int column)

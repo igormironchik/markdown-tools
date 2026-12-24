@@ -37,6 +37,7 @@ public:
               QWidget *parent);
     ~TableCell() override;
 
+    QSize minimumSizeHint() const override;
     QSize sizeHint() const override;
     int heightForWidth(int w) const override;
 

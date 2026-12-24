@@ -42,6 +42,9 @@ public:
           QWidget *parent);
     ~Table() override;
 
+    QSize minimumSizeHint() const override;
+    QSize sizeHint() const override;
+
     void insertCell(TableCell *c,
                     int row,
                     int column);

@@ -80,6 +80,7 @@ public:
 
     bool hasHeightForWidth() const override;
     int heightForWidth(int w) const override;
+    QSize sizeHint() const override;
 
 protected:
     void enterEvent(QEnterEvent *e) override;

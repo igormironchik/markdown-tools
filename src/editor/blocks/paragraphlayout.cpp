@@ -81,6 +81,17 @@ void ParagraphLayout::setFirstBaselineListener(std::function<void(void)> f)
     m_baselineListener = f;
 }
 
+int ParagraphLayout::oneLineWidth() const
+{
+    int w = 0;
+
+    for (const auto &item : std::as_const(m_items)) {
+        w += item->size().width();
+    }
+
+    return w;
+}
+
 int ParagraphLayout::doLayout(const QRect &rect,
                               bool test) const
 {

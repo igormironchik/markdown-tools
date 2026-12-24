@@ -50,8 +50,8 @@ void Paragraph::onFirstBaselineChanged()
 
 QSize Paragraph::sizeHint() const
 {
-    static const int s_defaultWidth = 400;
-    return QSize(s_defaultWidth, heightForWidth(s_defaultWidth));
+    const auto w = m_layout.oneLineWidth();
+    return QSize(w, heightForWidth(w));
 }
 
 int Paragraph::firstBaseline() const

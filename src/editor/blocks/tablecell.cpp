@@ -44,15 +44,20 @@ TableCell::TableCell(const Settings &s,
 
 TableCell::~TableCell() = default;
 
-QSize TableCell::sizeHint() const
+QSize TableCell::minimumSizeHint() const
 {
     const auto s = Paragraph::sizeHint();
     return QSize(s.width() + s_margin * 2, s.height() + s_margin * 2);
 }
 
+QSize TableCell::sizeHint() const
+{
+    return minimumSizeHint();
+}
+
 int TableCell::heightForWidth(int w) const
 {
-    return Paragraph::heightForWidth(w) + s_margin * 2;
+    return Paragraph::heightForWidth(w - s_margin * 2) + s_margin * 2;
 }
 
 void TableCell::paintEvent(QPaintEvent *e)
