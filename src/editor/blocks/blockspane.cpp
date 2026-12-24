@@ -150,7 +150,7 @@ void BlocksPane::stop()
     int i = 0;
 
     while (!childrenBlocks().isEmpty()) {
-        takeBlockAt(0)->deleteLater();
+        delete takeBlockAt(0);
 
         if (++i == 10) {
             QApplication::processEvents();
