@@ -95,4 +95,8 @@ QThread *InlineBlock::workingThread() const
     return m_workingThread;
 }
 
+void InlineBlock::tryResize(int)
+{
+}
+
 } /* namespace MdEditor */

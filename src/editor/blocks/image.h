@@ -46,6 +46,7 @@ public:
     void draw(QPainter &p) override;
     QSize size() const override;
     int heightForWidth(int w) const override;
+    void tryResize(int w) override;
 
 private:
     QByteArray loadImage(MD::Image *item,

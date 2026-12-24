@@ -67,6 +67,8 @@ public:
     virtual int heightForWidth(int w) const;
     //! \return Working thread.
     QThread *workingThread() const;
+    //! Try to resize.
+    virtual void tryResize(int width);
 
 private:
     QFont m_font;

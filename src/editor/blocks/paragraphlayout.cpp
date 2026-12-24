@@ -176,6 +176,8 @@ int ParagraphLayout::doLayout(const QRect &rect,
     };
 
     for (const auto &item : std::as_const(m_items)) {
+        item->tryResize(rect.width());
+
         auto m = dynamic_cast<Math *>(item.get());
         if (dynamic_cast<Image *>(item.get()) || (m && !m->isInline())) {
             if (x != rect.x()) {

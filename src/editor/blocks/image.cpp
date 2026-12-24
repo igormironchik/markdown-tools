@@ -112,7 +112,7 @@ Image::Image(const Settings &s,
                   parent)
     , m_i(i)
     , m_watcher(new QFutureWatcher<NetRes>())
-    , m_wd(m_i ? QFileInfo(m_i->url()).absoluteFilePath() : QString())
+    , m_wd(m_i ? QFileInfo(m_i->url()).absolutePath() : QString())
 {
     QObject::connect(m_watcher.get(), &QFutureWatcher<NetRes>::finished, [this]() {
         this->loadingFinished();
@@ -130,27 +130,22 @@ void Image::draw(QPainter &p)
     p.drawImage(rect().x() + (rect().width() - m_scaled.width()) / 2, rect().y(), m_scaled);
 }
 
-// void Image::resizeEvent(QResizeEvent *e)
-// {
-//     if (!m_img.isNull()) {
-//         if (width() < m_img.width()) {
-//             if (!m_data.m_isSvg) {
-//                 m_scaled = m_img.scaledToWidth(width(), Qt::SmoothTransformation);
-//             } else {
-//                 m_scaled = renderSvgWithSkia(
-//                     m_data.m_data,
-//                     m_img.size().scaled(width(), std::numeric_limits<int>::max(), Qt::KeepAspectRatio));
-//             }
-//         } else {
-//             m_scaled = m_img;
-//         }
-
-//         update();
-//     }
-
-//     e->accept();
-//     ;
-// }
+void Image::tryResize(int w)
+{
+    if (!m_img.isNull()) {
+        if (w < m_img.width()) {
+            if (!m_data.m_isSvg) {
+                m_scaled = m_img.scaledToWidth(w, Qt::SmoothTransformation);
+            } else {
+                m_scaled = renderSvgWithSkia(
+                    m_data.m_data,
+                    m_img.size().scaled(w, std::numeric_limits<int>::max(), Qt::KeepAspectRatio));
+            }
+        } else {
+            m_scaled = m_img;
+        }
+    }
+}
 
 void Image::applyImage()
 {
@@ -167,7 +162,7 @@ void Image::applyImage()
 
 QSize Image::size() const
 {
-    return (m_img.isNull() ? QSize(0, 0) : m_img.size());
+    return (m_scaled.isNull() ? QSize(0, 0) : m_scaled.size());
 }
 
 int Image::heightForWidth(int w) const
