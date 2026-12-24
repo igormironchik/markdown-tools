@@ -68,6 +68,8 @@ BlocksPane::BlocksPane(const Settings &s,
     auto sp = QSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     sp.setHeightForWidth(true);
     setSizePolicy(sp);
+
+    initLayout();
 }
 
 BlocksPane::~BlocksPane()
@@ -88,11 +90,6 @@ QString BlocksPane::markdownContent() const
 
 void BlocksPane::init()
 {
-    if (!childrenLayout()) {
-        initLayout();
-        childrenLayout()->setAlignment(Qt::AlignTop);
-    }
-
     setPlugins(m_parser, settings().m_pluginsCfg, true);
 
     Block::init();
@@ -115,8 +112,8 @@ void BlocksPane::load(const QString &fileName,
 
     setUpdatesEnabled(false);
 
-    if (layout()) {
-        layout()->setEnabled(false);
+    if (childrenLayout()) {
+        childrenLayout()->setEnabled(false);
     }
 
     m_docName = wd + QDir::separator() + fileName;
@@ -129,12 +126,15 @@ void BlocksPane::load(const QString &fileName,
     BlocksCollector c;
     c.collect(m_hash, settings(), m_doc, this, m_workingThread, m_editor);
 
-    if (layout()) {
-        layout()->setEnabled(true);
-        layout()->activate();
-    }
+    childrenLayout()->addStretch();
 
     init();
+
+    if (childrenLayout()) {
+        childrenLayout()->setEnabled(true);
+        childrenLayout()->activate();
+    }
+
     updateGeometry();
     setUpdatesEnabled(true);
 }
@@ -143,8 +143,8 @@ void BlocksPane::stop()
 {
     setUpdatesEnabled(false);
 
-    if (layout()) {
-        layout()->setEnabled(false);
+    if (childrenLayout()) {
+        childrenLayout()->setEnabled(false);
     }
 
     int i = 0;
@@ -158,9 +158,9 @@ void BlocksPane::stop()
         }
     }
 
-    if (layout()) {
-        layout()->setEnabled(true);
-        layout()->activate();
+    if (childrenLayout()) {
+        childrenLayout()->setEnabled(true);
+        childrenLayout()->activate();
     }
 
     updateGeometry();

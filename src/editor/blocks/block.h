@@ -78,6 +78,9 @@ public:
     virtual void updateWorkingDir(const QString &wd);
     bool hovered() const;
 
+    bool hasHeightForWidth() const override;
+    int heightForWidth(int w) const override;
+
 protected:
     void enterEvent(QEnterEvent *e) override;
     void leaveEvent(QEvent *e) override;

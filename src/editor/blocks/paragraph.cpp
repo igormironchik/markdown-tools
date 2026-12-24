@@ -35,6 +35,10 @@ Paragraph::Paragraph(const Settings &s,
     connect(this, &Paragraph::updateLayout, this, &Paragraph::onUpdateLayout);
 
     m_layout.setFirstBaselineListener([this](){ this->onFirstBaselineChanged(); });
+
+    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    sp.setHeightForWidth(true);
+    setSizePolicy(sp);
 }
 
 Paragraph::~Paragraph() = default;
@@ -68,11 +72,6 @@ int Paragraph::count() const
 InlineBlock *Paragraph::blockAt(int index) const
 {
     return m_layout.blockAt(index);
-}
-
-bool Paragraph::hasHeightForWidth() const
-{
-    return true;
 }
 
 int Paragraph::heightForWidth(int w) const

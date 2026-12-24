@@ -38,31 +38,28 @@ Code::Code(const Settings &s,
 {
     connect(this, &Code::updateLayout, this, &Code::onUpdateLayout);
     calcGeometry();
+
+    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    sp.setHeightForWidth(false);
+    setSizePolicy(sp);
 }
 
 Code::~Code() = default;
-
-QSize Code::sizeHint() const
-{
-    return minimumSizeHint();
-}
-
-QSize Code::minimumSizeHint() const
-{
-    return m_size;
-}
 
 void Code::calcGeometry()
 {
     int width = 0;
 
-    const auto fm = fontMetrics();
+    const auto fm = QFontMetrics(settings().m_font);
 
     for (const auto &l : std::as_const(m_lines)) {
         width = std::max(width, fm.horizontalAdvance(l));
     }
 
     m_size = QSize(width, fm.lineSpacing() * m_lines.size());
+
+    setMinimumHeight(m_size.height());
+    setMinimumWidth(m_size.width());
 }
 
 void Code::onUpdateLayout()

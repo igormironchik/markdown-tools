@@ -54,10 +54,23 @@ Block::Block(const Settings &s,
 {
     setBackgroundRole(QPalette::Base);
     setAutoFillBackground(true);
-    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+
+    QSizePolicy sp(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    sp.setHeightForWidth(true);
+    setSizePolicy(sp);
 }
 
 Block::~Block() = default;
+
+bool Block::hasHeightForWidth() const
+{
+    return sizePolicy().hasHeightForWidth();
+}
+
+int Block::heightForWidth(int w) const
+{
+    return (m_layout ? m_layout->heightForWidth(w - contentsMargins().left()) : sizeHint().height());
+}
 
 void Block::init()
 {

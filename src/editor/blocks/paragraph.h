@@ -43,7 +43,6 @@ public:
     int count() const;
     InlineBlock *blockAt(int index) const;
 
-    bool hasHeightForWidth() const override;
     int heightForWidth(int w) const override;
     void updateFont(const QFont &f) override;
 
