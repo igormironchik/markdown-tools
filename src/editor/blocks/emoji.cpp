@@ -57,7 +57,7 @@ void Emoji::draw(QPainter &p)
 {
     p.save();
     p.setFont(font());
-    p.drawText(rect(), Qt::AlignCenter, s_emojiMap[m_i->emojiName()]);
+    p.drawText(rect().x(), rect().y() + baseline(), s_emojiMap[m_i->emojiName()]);
     p.restore();
 }
 
