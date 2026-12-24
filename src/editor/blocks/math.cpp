@@ -88,7 +88,7 @@ QSize Math::size() const
 
 void Math::draw(QPainter &p)
 {
-    p.drawPixmap((rect().width() - m_expr.width()) / 2, 0, m_expr);
+    p.drawPixmap(rect().x() + (rect().width() - m_expr.width()) / 2, rect().y(), m_expr);
 }
 
 } /* namespace MdEditor */
