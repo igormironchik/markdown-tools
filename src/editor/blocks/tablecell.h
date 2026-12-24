@@ -37,6 +37,9 @@ public:
               QWidget *parent);
     ~TableCell() override;
 
+    QSize sizeHint() const override;
+    int heightForWidth(int w) const override;
+
 protected:
     void paintEvent(QPaintEvent *) override;
 

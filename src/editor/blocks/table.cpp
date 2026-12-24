@@ -34,6 +34,7 @@ Table::Table(const Settings &s,
     , m_t(t)
     , m_layout(new QGridLayout(this))
 {
+    m_layout->setContentsMargins(0, 0, 0, 0);
     m_layout->setSpacing(0);
 }
 

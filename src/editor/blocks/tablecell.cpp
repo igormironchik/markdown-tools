@@ -39,9 +39,21 @@ TableCell::TableCell(const Settings &s,
     , m_row(row)
     , m_column(column)
 {
+    setContentsMargins(s_margin, s_margin, s_margin, s_margin);
 }
 
 TableCell::~TableCell() = default;
+
+QSize TableCell::sizeHint() const
+{
+    const auto s = Paragraph::sizeHint();
+    return QSize(s.width() + s_margin * 2, s.height() + s_margin * 2);
+}
+
+int TableCell::heightForWidth(int w) const
+{
+    return Paragraph::heightForWidth(w) + s_margin * 2;
+}
 
 void TableCell::paintEvent(QPaintEvent *e)
 {
