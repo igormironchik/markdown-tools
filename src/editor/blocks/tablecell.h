@@ -34,7 +34,9 @@ public:
               int column,
               QThread *thread,
               const EditorStuff &editor,
-              QWidget *parent);
+              Block *parentBlock,
+              QSharedPointer<MD::Document> doc,
+              QWidget *parentWidget);
     ~TableCell() override;
 
     QSize minimumSizeHint() const override;

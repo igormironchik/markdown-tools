@@ -12,6 +12,7 @@
 // Qt include.
 #include <QApplication>
 #include <QEnterEvent>
+#include <QMouseEvent>
 #include <QPainter>
 #include <QPalette>
 #include <QStyleHints>
@@ -47,9 +48,15 @@ Block::Block(const Settings &s,
              bool useHandle,
              QThread *thread,
              const EditorStuff &editor,
-             QWidget *parent)
-    : QWidget(parent)
+             Block *parentBlock,
+             QSharedPointer<MD::Document> doc,
+             QWidget *parentWidget)
+    : QWidget(parentWidget)
     , m_settings(s)
+    , m_parent(parentBlock)
+    , m_thread(thread)
+    , m_editor(editor)
+    , m_doc(doc)
     , m_useHandle(useHandle)
 {
     setBackgroundRole(QPalette::Base);
@@ -61,6 +68,55 @@ Block::Block(const Settings &s,
 }
 
 Block::~Block() = default;
+
+void Block::showEditor()
+{
+    const auto idx = parentBlock()->blockIndex(this);
+
+    if (idx != -1) {
+        parentBlock()->takeBlockAt(idx);
+
+        parentBlock()->insertEditorAt(idx);
+
+        deleteLater();
+    }
+}
+
+void Block::insertEditorAt(int idx)
+{
+    m_editor.m_editorPane->setParent(parentBlock());
+
+    if (childrenLayout()) {
+        childrenLayout()->insertWidget(idx, m_editor.m_editorPane);
+        m_editor.m_editorPane->resize(width(), 150);
+        m_editor.m_editorPane->show();
+    }
+}
+
+Block *Block::parentBlock() const
+{
+    return m_parent;
+}
+
+QSharedPointer<MD::Document> Block::document() const
+{
+    return m_doc;
+}
+
+void Block::setDocument(QSharedPointer<MD::Document> doc)
+{
+    m_doc = doc;
+}
+
+const EditorStuff &Block::editor() const
+{
+    return m_editor;
+}
+
+QThread *Block::workingThread() const
+{
+    return m_thread;
+}
 
 bool Block::hasHeightForWidth() const
 {
@@ -219,6 +275,26 @@ void Block::paintEvent(QPaintEvent *)
     if (m_hovered) {
         drawHandle(p, this, QRect(0, 0, s_handleWidth, height()));
     }
+}
+
+void Block::mousePressEvent(QMouseEvent *e)
+{
+    if (e->button() == Qt::LeftButton) {
+        m_pressed = true;
+    }
+
+    e->accept();
+}
+
+void Block::mouseReleaseEvent(QMouseEvent *e)
+{
+    if (e->button() == Qt::LeftButton && m_pressed) {
+        m_pressed = false;
+
+        showEditor();
+    }
+
+    e->accept();
 }
 
 void Block::updateFont(const QFont &f)

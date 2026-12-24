@@ -21,15 +21,19 @@ Footnote::Footnote(const Settings &s,
                    int number,
                    int maxNumber,
                    MD::Footnote *f,
-                   QWidget *parent,
                    QThread *thread,
-                   const EditorStuff &editor)
+                   const EditorStuff &editor,
+                   Block *parentBlock,
+                   QSharedPointer<MD::Document> doc,
+                   QWidget *parentWidget)
     : ListItem(s,
                nullptr,
                thread,
                false,
                editor,
-               parent)
+               parentBlock,
+               doc,
+               parentWidget)
     , m_f(f)
     , m_number(number)
     , m_maxNumber(maxNumber)

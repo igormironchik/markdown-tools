@@ -33,7 +33,9 @@ public:
          QThread *thread,
          bool useHandle,
          const EditorStuff &editor,
-         QWidget *parent);
+         Block *parentBlock,
+         QSharedPointer<MD::Document> doc,
+         QWidget *parentWidget);
     ~List() override;
 
     //! Append child block.

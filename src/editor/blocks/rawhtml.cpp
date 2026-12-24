@@ -115,12 +115,16 @@ RawHtml::RawHtml(const Settings &s,
                  MD::RawHtml *h,
                  QThread *thread,
                  const EditorStuff &editor,
-                 QWidget *parent)
+                 Block *parentBlock,
+                 QSharedPointer<MD::Document> doc,
+                 QWidget *parentWidget)
     : Block(s,
             true,
             thread,
             editor,
-            parent)
+            parentBlock,
+            doc,
+            parentWidget)
     , m_widget(s,
                h,
                nullptr,

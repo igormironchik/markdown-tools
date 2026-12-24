@@ -29,12 +29,16 @@ List::List(const Settings &s,
            QThread *thread,
            bool useHandle,
            const EditorStuff &editor,
-           QWidget *parent)
+           Block *parentBlock,
+           QSharedPointer<MD::Document> doc,
+           QWidget *parentWidget)
     : Block(s,
             useHandle,
             thread,
             editor,
-            parent)
+            parentBlock,
+            doc,
+            parentWidget)
     , m_l(l)
 {
     auto f = font();

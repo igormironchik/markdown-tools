@@ -52,7 +52,8 @@ public:
                  QThread *workingThread,
                  bool skipTopLevel,
                  bool useHandle,
-                 const EditorStuff &editor);
+                 const EditorStuff &editor,
+                 QSharedPointer<MD::Document> doc);
 
 protected:
     void onAddLineEnding() override;
@@ -96,6 +97,7 @@ private:
     bool m_useHandle = true;
     MD::Link *m_currentLink = nullptr;
     QHash<MD::Item *, Block *> *m_hash = nullptr;
+    QSharedPointer<MD::Document> m_doc;
 }; // class BlocksCollector
 
 } /* namespace MdEditor */

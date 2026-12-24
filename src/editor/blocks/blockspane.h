@@ -53,7 +53,6 @@ private:
     QString m_docName;
     QThread *m_workingThread = nullptr;
     EditorStuff m_editor;
-    QSharedPointer<MD::Document> m_doc;
     QHash<MD::Item *, Block *> m_hash;
     MD::Parser m_parser;
 }; // class BlocksPane

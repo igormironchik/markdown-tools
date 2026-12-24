@@ -38,6 +38,8 @@ BlocksPane::BlocksPane(const Settings &s,
             false,
             nullptr,
             m_editor,
+            nullptr,
+            nullptr,
             parent)
     , m_workingThread(new QThread(this))
 {
@@ -121,10 +123,10 @@ void BlocksPane::load(const QString &fileName,
     QString tmpString = markdown;
     QTextStream stream(&tmpString);
 
-    m_doc = m_parser.parse(stream, wd, fileName);
+    setDocument(m_parser.parse(stream, wd, fileName));
 
     BlocksCollector c;
-    c.collect(m_hash, settings(), m_doc, this, m_workingThread, m_editor);
+    c.collect(m_hash, settings(), document(), this, m_workingThread, m_editor);
 
     childrenLayout()->addStretch();
 

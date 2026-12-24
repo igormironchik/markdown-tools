@@ -137,9 +137,9 @@ void Image::tryResize(int w)
             if (!m_data.m_isSvg) {
                 m_scaled = m_img.scaledToWidth(w, Qt::SmoothTransformation);
             } else {
-                m_scaled = renderSvgWithSkia(
-                    m_data.m_data,
-                    m_img.size().scaled(w, std::numeric_limits<int>::max(), Qt::KeepAspectRatio));
+                m_scaled =
+                    renderSvgWithSkia(m_data.m_data,
+                                      m_img.size().scaled(w, std::numeric_limits<int>::max(), Qt::KeepAspectRatio));
             }
         } else {
             m_scaled = m_img;

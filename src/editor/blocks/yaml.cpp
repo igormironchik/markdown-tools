@@ -43,20 +43,21 @@ QSharedPointer<MD::Document> appendToCollection(QString data,
                                                 Block *parent,
                                                 QThread *thread,
                                                 bool skipTopLevel,
-                                                const EditorStuff &editor)
+                                                const EditorStuff &editor,
+                                                QSharedPointer<MD::Document> doc)
 {
-    const auto doc = parseCell(data, s);
+    const auto mdDoc = parseCell(data, s);
 
-    if (doc->items().size() > 1) {
-        auto p = dynamic_cast<MD::Block *>(doc->items().at(1).get());
+    if (mdDoc->items().size() > 1) {
+        auto p = dynamic_cast<MD::Block *>(mdDoc->items().at(1).get());
 
         if (p) {
             QHash<MD::Item *, Block *> hash;
 
             BlocksCollector c;
-            c.collect(hash, s, p, parent, thread, skipTopLevel, false, editor);
+            c.collect(hash, s, p, parent, thread, skipTopLevel, false, editor, doc);
 
-            return doc;
+            return mdDoc;
         }
     }
 
@@ -69,16 +70,17 @@ QSharedPointer<MD::Document> insertCell(QString data,
                                         int column,
                                         Table *parent,
                                         QThread *thread,
-                                        const EditorStuff &editor)
+                                        const EditorStuff &editor,
+                                        QSharedPointer<MD::Document> doc)
 {
-    auto cell = new TableCell(s, nullptr, row, column, thread, editor, parent);
+    auto cell = new TableCell(s, nullptr, row, column, thread, editor, parent, doc, parent);
 
-    const auto doc = appendToCollection(data, s, cell, thread, true, editor);
+    const auto mdDoc = appendToCollection(data, s, cell, thread, true, editor, doc);
 
-    if (doc) {
+    if (mdDoc) {
         parent->insertCell(cell, row, column);
 
-        return doc;
+        return mdDoc;
     }
 
     return nullptr;
@@ -92,14 +94,18 @@ public:
               int column,
               QThread *thread,
               const EditorStuff &editor,
-              QWidget *parent)
+              Block *parentBlock,
+              QSharedPointer<MD::Document> doc,
+              QWidget *parentWidget)
         : TableCell(s,
                     nullptr,
                     row,
                     column,
                     thread,
                     editor,
-                    parent)
+                    parentBlock,
+                    doc,
+                    parentWidget)
     {
         initLayout();
 
@@ -130,33 +136,34 @@ void yamlToTable(const YAML::Node &node,
                  bool createParent,
                  int row,
                  int column,
-                 const EditorStuff &editor)
+                 const EditorStuff &editor,
+                 QSharedPointer<MD::Document> doc)
 {
     auto oldParent = static_cast<Yaml *>(parent);
 
     switch (node.Type()) {
     case YAML::NodeType::Map: {
         if (createParent) {
-            auto cell = new BlockCell(s, row, column, thread, editor, parent);
+            auto cell = new BlockCell(s, row, column, thread, editor, parent, doc, parent);
             oldParent->insertCell(cell, row, column);
             parent = cell;
         }
 
-        auto widget = (first ? yaml : new Yaml(s, y, thread, editor, parent));
+        auto widget = (first ? yaml : new Yaml(s, y, thread, editor, parent, doc, parent));
 
         if (!first) {
             row = 0;
         }
 
         for (auto it = node.begin(), last = node.end(); it != last; ++it) {
-            const auto doc =
-                insertCell(QString::fromStdString(it->first.as<std::string>()), s, row, 0, widget, thread, editor);
+            const auto mdDoc =
+                insertCell(QString::fromStdString(it->first.as<std::string>()), s, row, 0, widget, thread, editor, doc);
 
-            if (doc) {
-                yaml->appendDoc(doc);
+            if (mdDoc) {
+                yaml->appendDoc(mdDoc);
             }
 
-            yamlToTable(it->second, s, y, widget, thread, yaml, false, true, row, 1, editor);
+            yamlToTable(it->second, s, y, widget, thread, yaml, false, true, row, 1, editor, doc);
 
             ++row;
         }
@@ -166,31 +173,32 @@ void yamlToTable(const YAML::Node &node,
 
     case YAML::NodeType::Scalar: {
         if (createParent) {
-            auto cell = new TableCell(s, nullptr, row, column, thread, editor, parent);
+            auto cell = new TableCell(s, nullptr, row, column, thread, editor, parent, doc, parent);
             oldParent->insertCell(cell, row, column);
             parent = cell;
         }
 
-        auto doc = appendToCollection(QString::fromStdString(node.Scalar()), s, parent, thread, createParent, editor);
+        auto mdDoc =
+            appendToCollection(QString::fromStdString(node.Scalar()), s, parent, thread, createParent, editor, doc);
 
-        if (doc) {
-            yaml->appendDoc(doc);
+        if (mdDoc) {
+            yaml->appendDoc(mdDoc);
         }
     } break;
 
     case YAML::NodeType::Sequence: {
         if (createParent) {
-            auto cell = new BlockCell(s, row, column, thread, editor, parent);
+            auto cell = new BlockCell(s, row, column, thread, editor, parent, doc, parent);
             oldParent->insertCell(cell, row, column);
             parent = cell;
         }
 
-        auto list = new List(s, nullptr, thread, false, editor, parent);
+        auto list = new List(s, nullptr, thread, false, editor, parent, doc, parent);
 
         for (auto it = node.begin(), last = node.end(); it != last; ++it) {
-            auto li = new ListItem(s, nullptr, thread, false, editor, list);
+            auto li = new ListItem(s, nullptr, thread, false, editor, list, doc, list);
             list->appendBlock(li);
-            yamlToTable(*it, s, y, li, thread, yaml, false, false, row, column, editor);
+            yamlToTable(*it, s, y, li, thread, yaml, false, false, row, column, editor, doc);
         }
 
         parent->appendBlock(list);
@@ -209,13 +217,17 @@ Yaml::Yaml(const Settings &s,
            MD::YAMLHeader *y,
            QThread *thread,
            const EditorStuff &editor,
-           QWidget *parent)
+           Block *parentBlock,
+           QSharedPointer<MD::Document> doc,
+           QWidget *parentWidget)
     : Table(s,
             nullptr,
             thread,
             false,
             editor,
-            parent)
+            parentBlock,
+            doc,
+            parentWidget)
     , m_y(y)
 {
 }
@@ -238,20 +250,32 @@ void createYaml(const Settings &s,
                 MD::YAMLHeader *y,
                 Block *parent,
                 QThread *thread,
-                const EditorStuff &editor)
+                const EditorStuff &editor,
+                QSharedPointer<MD::Document> doc)
 {
     if (!y->yaml().isEmpty()) {
-        auto yaml = new Yaml(s, y, thread, editor, parent);
+        auto yaml = new Yaml(s, y, thread, editor, parent, doc, parent);
         yaml->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
 
         try {
-            yamlToTable(YAML::Load(y->yaml().toStdString()), s, y, parent, thread, yaml, true, false, 0, 0, editor);
+            yamlToTable(YAML::Load(y->yaml().toStdString()),
+                        s,
+                        y,
+                        parent,
+                        thread,
+                        yaml,
+                        true,
+                        false,
+                        0,
+                        0,
+                        editor,
+                        doc);
         } catch (const YAML::Exception &) {
             while (!yaml->childrenBlocks().isEmpty()) {
                 yaml->takeBlockAt(0)->deleteLater();
             }
             yaml->initDefaultLayout();
-            auto p = new Paragraph(s, nullptr, thread, false, editor, yaml);
+            auto p = new Paragraph(s, nullptr, thread, false, editor, yaml, doc, yaml);
             auto text =
                 QSharedPointer<Text>::create(s, QObject::tr("Syntax Error in YAML"), nullptr, nullptr, thread, p);
             p->addBlock(text);

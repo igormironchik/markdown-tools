@@ -35,7 +35,9 @@ public:
          MD::Code *c,
          QThread *thread,
          const EditorStuff &editor,
-         QWidget *parent);
+         Block *parentBlock,
+         QSharedPointer<MD::Document> doc,
+         QWidget *parentWidget);
     ~Code() override;
 
     void init() override;

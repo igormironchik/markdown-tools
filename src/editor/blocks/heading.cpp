@@ -22,13 +22,17 @@ Heading::Heading(const Settings &s,
                  MD::Heading *h,
                  QThread *thread,
                  const EditorStuff &editor,
-                 QWidget *parent)
+                 Block *parentBlock,
+                 QSharedPointer<MD::Document> doc,
+                 QWidget *parentWidget)
     : Paragraph(s,
                 h->text().get(),
                 thread,
                 true,
                 editor,
-                parent)
+                parentBlock,
+                doc,
+                parentWidget)
     , m_h(h)
 {
 }

@@ -32,7 +32,9 @@ public:
                    MD::HorizontalLine *hl,
                    QThread *thread,
                    const EditorStuff &editor,
-                   QWidget *parent);
+                   Block *parentBlock,
+                   QSharedPointer<MD::Document> doc,
+                   QWidget *parentWidget);
     ~HorizontalLine() override;
 
 private:

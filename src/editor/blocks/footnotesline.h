@@ -25,7 +25,9 @@ public:
                   QThread *thread,
                   bool useHandle,
                   const EditorStuff &editor,
-                  QWidget *parent);
+                  Block *parentBlock,
+                  QSharedPointer<MD::Document> doc,
+                  QWidget *parentWidget);
     ~FootnotesLine() override;
 
     QSize sizeHint() const override;

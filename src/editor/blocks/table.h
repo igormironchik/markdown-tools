@@ -39,7 +39,9 @@ public:
           QThread *thread,
           bool useHandle,
           const EditorStuff &editor,
-          QWidget *parent);
+          Block *parentBlock,
+          QSharedPointer<MD::Document> doc,
+          QWidget *parentWidget);
     ~Table() override;
 
     QSize minimumSizeHint() const override;

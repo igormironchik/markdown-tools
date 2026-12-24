@@ -32,9 +32,11 @@ public:
              int number,
              int maxNumber,
              MD::Footnote *f,
-             QWidget *parent,
              QThread *thread,
-             const EditorStuff &editor);
+             const EditorStuff &editor,
+             Block *parentBlock,
+             QSharedPointer<MD::Document> doc,
+             QWidget *parentWidget);
     ~Footnote() override;
 
     void init() override;

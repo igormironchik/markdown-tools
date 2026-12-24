@@ -17,12 +17,16 @@ HorizontalLine::HorizontalLine(const Settings &s,
                                MD::HorizontalLine *hl,
                                QThread *thread,
                                const EditorStuff &editor,
-                               QWidget *parent)
+                               Block *parentBlock,
+                               QSharedPointer<MD::Document> doc,
+                               QWidget *parentWidget)
     : FootnotesLine(s,
                     thread,
                     true,
                     editor,
-                    parent)
+                    parentBlock,
+                    doc,
+                    parentWidget)
     , m_hl(hl)
 {
 }

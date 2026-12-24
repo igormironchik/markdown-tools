@@ -28,13 +28,17 @@ TableCell::TableCell(const Settings &s,
                      int column,
                      QThread *thread,
                      const EditorStuff &editor,
-                     QWidget *parent)
+                     Block *parentBlock,
+                     QSharedPointer<MD::Document> doc,
+                     QWidget *parentWidget)
     : Paragraph(s,
                 nullptr,
                 thread,
                 false,
                 editor,
-                parent)
+                parentBlock,
+                doc,
+                parentWidget)
     , m_tc(tc)
     , m_row(row)
     , m_column(column)

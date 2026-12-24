@@ -32,7 +32,9 @@ public:
                MD::Blockquote *b,
                QThread *thread,
                const EditorStuff &editor,
-               QWidget *parent);
+               Block *parentBlock,
+               QSharedPointer<MD::Document> doc,
+               QWidget *parentWidget);
     ~Blockquote() override;
 
 protected:

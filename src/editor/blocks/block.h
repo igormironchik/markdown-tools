@@ -5,6 +5,9 @@
 
 #pragma once
 
+// md4qt include.
+#include <md4qt/src/doc.h>
+
 // Qt include.
 #include <QWidget>
 
@@ -46,7 +49,9 @@ protected:
           bool useHandle,
           QThread *thread,
           const EditorStuff &editor,
-          QWidget *parent);
+          Block *parentBlock,
+          QSharedPointer<MD::Document> doc,
+          QWidget *parentWidget);
 
 public:
     ~Block() override;
@@ -71,6 +76,16 @@ public:
     const Settings &settings() const;
     //! \return Layout.
     QVBoxLayout *childrenLayout() const;
+    //! \return Parent block.
+    Block *parentBlock() const;
+    //! \return Document.
+    QSharedPointer<MD::Document> document() const;
+    //! Set document.
+    void setDocument(QSharedPointer<MD::Document> doc);
+    //! \return Editor stuff.
+    const EditorStuff &editor() const;
+    //! \return Working thread.
+    QThread *workingThread() const;
 
     //! Init.
     virtual void init();
@@ -82,13 +97,21 @@ public:
     int heightForWidth(int w) const override;
     QSize sizeHint() const override;
 
+public Q_SLOTS:
+    void showEditor();
+
 protected:
     void enterEvent(QEnterEvent *e) override;
     void leaveEvent(QEvent *e) override;
     void paintEvent(QPaintEvent *) override;
+    void mousePressEvent(QMouseEvent *e) override;
+    void mouseReleaseEvent(QMouseEvent *e) override;
 
 protected:
     void initLayout();
+
+private:
+    void insertEditorAt(int idx);
 
 private:
     Q_DISABLE_COPY(Block)
@@ -96,10 +119,15 @@ private:
     QVector<Block *> m_children;
     QVBoxLayout *m_layout = nullptr;
     const Settings &m_settings;
+    Block *m_parent = nullptr;
+    QThread *m_thread = nullptr;
+    const EditorStuff &m_editor;
+    QSharedPointer<MD::Document> m_doc;
     int m_cachedW = 0;
     int m_cachedH = 0;
     bool m_useHandle;
     bool m_hovered = false;
+    bool m_pressed = false;
 }; // class Block
 
 } /* namespace MdEditor */

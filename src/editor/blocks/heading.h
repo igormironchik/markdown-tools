@@ -32,7 +32,9 @@ public:
             MD::Heading *h,
             QThread *thread,
             const EditorStuff &editor,
-            QWidget *parent);
+            Block *parentBlock,
+            QSharedPointer<MD::Document> doc,
+            QWidget *parentWidget);
     ~Heading() override;
 
     void init() override;

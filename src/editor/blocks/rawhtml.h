@@ -62,7 +62,9 @@ public:
             MD::RawHtml *h,
             QThread *thread,
             const EditorStuff &editor,
-            QWidget *parent);
+            Block *parentBlock,
+            QSharedPointer<MD::Document> doc,
+            QWidget *parentWidget);
     ~RawHtml() override;
 
     QSize minimumSizeHint() const override;
