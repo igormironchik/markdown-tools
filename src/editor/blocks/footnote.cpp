@@ -71,6 +71,8 @@ void Footnote::init()
     calcMarkerWidth();
     setMarkerText(QStringLiteral("%1.").arg(QString::number(m_number)));
     setMarkerWidth(m_width);
+
+    update();
 }
 
 } /* namespace MdEditor */

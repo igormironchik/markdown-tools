@@ -66,6 +66,7 @@ void ListItem::updateFont(const QFont &f)
     childrenLayout()->setSpacing(spacingBetweenBlocks(f));
 
     updateGeometry();
+    update();
 }
 
 MD::Item *ListItem::mdItem() const

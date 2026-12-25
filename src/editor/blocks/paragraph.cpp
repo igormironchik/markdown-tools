@@ -102,6 +102,7 @@ void Paragraph::updateFont(const QFont &f)
 
     m_layout.invalidate();
     updateGeometry();
+    update();
 }
 
 MD::Item *Paragraph::mdItem() const

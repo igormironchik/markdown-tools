@@ -139,6 +139,8 @@ void Block::init()
     }
 
     updateFont(settings().m_blockFont);
+
+    update();
 }
 
 int Block::firstBaseline() const

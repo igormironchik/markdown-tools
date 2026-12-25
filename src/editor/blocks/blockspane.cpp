@@ -101,6 +101,8 @@ void BlocksPane::init()
     Block::init();
 
     m_editor.m_editor->applySettings(settings());
+
+    update();
 }
 
 void BlocksPane::updateFont(const QFont &f)
@@ -190,6 +192,12 @@ void BlocksPane::stop()
 void BlocksPane::hideEditor()
 {
     if (m_editor.m_current && m_editor.m_parent && m_editor.m_idx != -1) {
+        setUpdatesEnabled(false);
+
+        if (childrenLayout()) {
+            childrenLayout()->setEnabled(false);
+        }
+
         QString tmpString = m_editor.m_editor->content();
         QTextStream stream(&tmpString);
 
@@ -227,6 +235,14 @@ void BlocksPane::hideEditor()
         m_editor.m_parent = nullptr;
         m_editor.m_current = nullptr;
         m_editor.m_idx = -1;
+
+        if (childrenLayout()) {
+            childrenLayout()->setEnabled(true);
+            childrenLayout()->activate();
+        }
+
+        updateGeometry();
+        setUpdatesEnabled(true);
     }
 }
 

@@ -97,8 +97,11 @@ void List::init()
         for (auto it = childrenBlocks().begin(), last = childrenBlocks().end(); it != last; ++it) {
             auto li = static_cast<ListItem *>(*it);
             li->setMarkerWidth(m_width);
+            li->update();
         }
     }
+
+    update();
 }
 
 void List::updateFont(const QFont &f)
