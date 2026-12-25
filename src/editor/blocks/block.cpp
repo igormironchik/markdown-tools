@@ -282,7 +282,15 @@ void Block::mouseReleaseEvent(QMouseEvent *e)
     if (e->button() == Qt::LeftButton && m_pressed) {
         m_pressed = false;
 
-        m_pane->showEditorFor(this);
+        if (mdItem()) {
+            m_pane->showEditorFor(this);
+
+            e->accept();
+        } else {
+            e->ignore();
+
+            return;
+        }
     }
 
     e->accept();
