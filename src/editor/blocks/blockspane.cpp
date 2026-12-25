@@ -9,6 +9,7 @@
 #include "../find.h"
 #include "blockscollector.h"
 #include "const.h"
+#include "itemreplacer.h"
 #include "utils.h"
 
 // md-pdf-lib include.
@@ -40,7 +41,8 @@ BlocksPane::BlocksPane(const Settings &s,
             m_editor,
             nullptr,
             nullptr,
-            parent)
+            parent,
+            this)
     , m_workingThread(new QThread(this))
 {
     setContentsMargins(s_margin, s_margin, s_margin, s_margin);
@@ -49,6 +51,7 @@ BlocksPane::BlocksPane(const Settings &s,
 
     m_editor.m_editorPane = new QWidget(this);
     m_editor.m_editor = new Editor(m_editor.m_editorPane, mainWindow, tocModel);
+    m_editor.m_editor->setMinimumHeight(150);
     m_editor.m_find = new Find(mainWindow, m_editor.m_editor, m_editor.m_editorPane);
 
     m_editor.m_editorPane->setBackgroundRole(QPalette::Base);
@@ -186,7 +189,76 @@ void BlocksPane::stop()
 
 void BlocksPane::hideEditor()
 {
+    if (m_editor.m_current && m_editor.m_parent && m_editor.m_idx != -1) {
+        QString tmpString = m_editor.m_editor->content();
+        QTextStream stream(&tmpString);
 
+        QFileInfo info(docName());
+
+        auto doc = m_parser.parse(stream, info.absolutePath(), info.fileName());
+
+        if (doc->items().size() > 1) {
+            auto p = replace(document(), m_editor.m_current, doc->items().at(1));
+
+            if (p.first && p.second > -1) {
+                for (auto i = 2; i < doc->items().size(); ++i) {
+                    p.first->insertItem(++p.second, doc->items().at(i));
+                }
+
+                BlocksCollector c;
+                c.collect(m_hash,
+                          settings(),
+                          document(),
+                          this,
+                          m_editor.m_parent,
+                          m_workingThread,
+                          m_editor,
+                          doc,
+                          m_editor.m_idx);
+
+                init();
+            }
+        }
+
+        m_editor.m_parent->childrenLayout()->removeWidget(m_editor.m_editorPane);
+        m_editor.m_find->hide();
+        m_editor.m_editorPane->hide();
+        m_editor.m_editorPane->setParent(this);
+        m_editor.m_parent = nullptr;
+        m_editor.m_current = nullptr;
+        m_editor.m_idx = -1;
+    }
+}
+
+void BlocksPane::showEditorFor(Block *block)
+{
+    if (!block || block == this) {
+        return;
+    }
+
+    if (m_editor.m_idx != -1) {
+        hideEditor();
+    }
+
+    const auto idx = block->parentBlock()->blockIndex(block);
+
+    if (idx != -1) {
+        block->parentBlock()->insertEditorAt(idx);
+        auto i = block->parentBlock()->takeBlockAt(idx);
+        m_editor.m_current = i->mdItem();
+        m_editor.m_parent = block->parentBlock();
+        m_editor.m_idx = idx;
+
+        QString md;
+        QTextStream stream(&md);
+        stream << *i->mdItem();
+
+        m_editor.m_editor->setText(md);
+
+        block->setParent(nullptr);
+        block->hide();
+        block->deleteLater();
+    }
 }
 
 } /* namespace MdEditor */

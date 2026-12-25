@@ -1,0 +1,93 @@
+/*
+    SPDX-FileCopyrightText: 2026 Igor Mironchik <igor.mironchik@gmail.com>
+    SPDX-License-Identifier: GPL-3.0-or-later
+*/
+
+// md-editor include.
+#include "itemreplacer.h"
+
+namespace MdEditor
+{
+
+inline bool isBlock(MD::Item *item)
+{
+    switch (item->type()) {
+    case MD::ItemType::Blockquote:
+    case MD::ItemType::ListItem:
+    case MD::ItemType::List:
+    case MD::ItemType::Table:
+    case MD::ItemType::Footnote:
+        return true;
+
+    default:
+        return false;
+    }
+}
+
+std::pair<MD::Block *,
+          qsizetype>
+replace(QSharedPointer<MD::Item> item,
+        MD::Item *oldItem,
+        QSharedPointer<MD::Item> newItem)
+{
+    if (isBlock(item.get())) {
+        auto block = item.staticCast<MD::Block>();
+
+        qsizetype i = 0;
+
+        MD::Block::Items items = block->items();
+
+        for (auto it = items.begin(), last = items.end(); it != last; ++it) {
+            if (it->get() == oldItem) {
+                *it = newItem;
+
+                block->setItems(items);
+
+                return std::make_pair(block.get(), i);
+            }
+
+            auto p = replace(*it, oldItem, newItem);
+
+            if (p.first) {
+                return p;
+            }
+
+            ++i;
+        }
+    }
+
+    return std::make_pair(nullptr, -1);
+}
+
+std::pair<MD::Block *,
+          qsizetype>
+replace(QSharedPointer<MD::Document> doc,
+        MD::Item *oldItem,
+        QSharedPointer<MD::Item> newItem)
+{
+    qsizetype i = 0;
+
+    MD::Block::Items items = doc->items();
+
+    for (auto it = items.begin(), last = items.end(); it != last; ++it) {
+        if (it->get() == oldItem) {
+            *it = newItem;
+
+            doc->setItems(items);
+
+            return std::make_pair(doc.get(), i);
+        }
+
+        auto p = replace(*it, oldItem, newItem);
+
+        if (p.first) {
+            return p;
+        }
+
+        ++i;
+    }
+
+    return std::make_pair(nullptr, -1);
+}
+
+} /* namespace MdEditor */

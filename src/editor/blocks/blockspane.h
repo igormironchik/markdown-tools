@@ -51,6 +51,8 @@ public Q_SLOTS:
     void stop();
     //! Hide editor.
     void hideEditor();
+    //! Show editor.
+    void showEditorFor(Block *block);
 
 private:
     Q_DISABLE_COPY(BlocksPane)

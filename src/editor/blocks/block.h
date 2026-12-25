@@ -24,11 +24,16 @@ static const int s_handleHeight = 5;
 class Settings;
 class Editor;
 class Find;
+class Block;
+class BlocksPane;
 
 struct EditorStuff {
     QWidget *m_editorPane = nullptr;
     Editor *m_editor = nullptr;
     Find *m_find = nullptr;
+    MD::Item *m_current = nullptr;
+    Block *m_parent = nullptr;
+    qsizetype m_idx = -1;
 };
 
 //
@@ -51,7 +56,8 @@ protected:
           const EditorStuff &editor,
           Block *parentBlock,
           QSharedPointer<MD::Document> doc,
-          QWidget *parentWidget);
+          QWidget *parentWidget,
+          BlocksPane *pane);
 
 public:
     ~Block() override;
@@ -97,10 +103,6 @@ public:
 
     bool hasHeightForWidth() const override;
     int heightForWidth(int w) const override;
-    QSize sizeHint() const override;
-
-public Q_SLOTS:
-    void showEditor();
 
 protected:
     void enterEvent(QEnterEvent *e) override;
@@ -113,7 +115,9 @@ protected:
     void initLayout();
 
 private:
-    void insertEditorAt(int idx, const QString &md);
+    friend class BlocksPane;
+
+    void insertEditorAt(int idx);
 
 private:
     Q_DISABLE_COPY(Block)
@@ -123,6 +127,7 @@ private:
     const Settings &m_settings;
     Block *m_parent = nullptr;
     QThread *m_thread = nullptr;
+    BlocksPane *m_pane = nullptr;
     const EditorStuff &m_editor;
     QSharedPointer<MD::Document> m_doc;
     int m_cachedW = 0;

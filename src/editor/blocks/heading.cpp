@@ -24,7 +24,8 @@ Heading::Heading(const Settings &s,
                  const EditorStuff &editor,
                  Block *parentBlock,
                  QSharedPointer<MD::Document> doc,
-                 QWidget *parentWidget)
+                 QWidget *parentWidget,
+                 BlocksPane *pane)
     : Paragraph(s,
                 h->text().get(),
                 thread,
@@ -32,7 +33,8 @@ Heading::Heading(const Settings &s,
                 editor,
                 parentBlock,
                 doc,
-                parentWidget)
+                parentWidget,
+                pane)
     , m_h(h)
 {
 }

@@ -30,7 +30,8 @@ TableCell::TableCell(const Settings &s,
                      const EditorStuff &editor,
                      Block *parentBlock,
                      QSharedPointer<MD::Document> doc,
-                     QWidget *parentWidget)
+                     QWidget *parentWidget,
+                     BlocksPane *pane)
     : Paragraph(s,
                 nullptr,
                 thread,
@@ -38,7 +39,8 @@ TableCell::TableCell(const Settings &s,
                 editor,
                 parentBlock,
                 doc,
-                parentWidget)
+                parentWidget,
+                pane)
     , m_tc(tc)
     , m_row(row)
     , m_column(column)

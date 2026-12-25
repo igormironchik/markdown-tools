@@ -125,7 +125,9 @@ set(LIB_SRC
     blocks/utils.cpp
     blocks/utils.h
     blocks/footnotesline.cpp
-    blocks/footnotesline.h)
+    blocks/footnotesline.h
+    blocks/itemreplacer.cpp
+    blocks/itemreplacer.h)
 
 set(SRC main.cpp)
 

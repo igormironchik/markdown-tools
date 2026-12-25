@@ -6,6 +6,7 @@
 // md-editor include.
 #include "block.h"
 #include "../settings.h"
+#include "blockspane.h"
 #include "const.h"
 #include "utils.h"
 
@@ -50,11 +51,13 @@ Block::Block(const Settings &s,
              const EditorStuff &editor,
              Block *parentBlock,
              QSharedPointer<MD::Document> doc,
-             QWidget *parentWidget)
+             QWidget *parentWidget,
+             BlocksPane *pane)
     : QWidget(parentWidget)
     , m_settings(s)
     , m_parent(parentBlock)
     , m_thread(thread)
+    , m_pane(pane)
     , m_editor(editor)
     , m_doc(doc)
     , m_useHandle(useHandle)
@@ -69,33 +72,15 @@ Block::Block(const Settings &s,
 
 Block::~Block() = default;
 
-void Block::showEditor()
+void Block::insertEditorAt(int idx)
 {
-    const auto idx = parentBlock()->blockIndex(this);
-
-    if (idx != -1) {
-        auto i = parentBlock()->takeBlockAt(idx);
-
-        QString md;
-        QTextStream stream(&md);
-        stream << *i->mdItem();
-
-        parentBlock()->insertEditorAt(idx, md);
-
-        deleteLater();
-    }
-}
-
-void Block::insertEditorAt(int idx, const QString &md)
-{
-    m_editor.m_editorPane->setParent(parentBlock());
-
     if (childrenLayout()) {
         childrenLayout()->insertWidget(idx, m_editor.m_editorPane);
-        m_editor.m_editorPane->resize(width(), 150);
+        m_editor.m_editor->show();
         m_editor.m_editorPane->show();
-        m_editor.m_editor->setText(md);
         m_editor.m_editor->setFocus();
+        m_editor.m_editorPane->updateGeometry();
+        updateGeometry();
     }
 }
 
@@ -136,27 +121,15 @@ bool Block::hasHeightForWidth() const
 
 int Block::heightForWidth(int w) const
 {
-    return (m_layout ? m_layout->heightForWidth(w - contentsMargins().left()) : sizeHint().height());
-}
+    if (m_layout) {
+        const int h = m_layout->heightForWidth(w - contentsMargins().left());
 
-QSize Block::sizeHint() const
-{
-    int maxWidth = 0;
-    int totalHeight = 0;
-    bool first = true;
-
-    for (const auto &block : childrenBlocks()) {
-        if (!first) {
-            totalHeight += (childrenLayout() ? childrenLayout()->spacing() : 0);
+        if (h > 0) {
+            return h;
         }
-
-        first = false;
-        const QSize hint = block->sizeHint();
-        maxWidth = qMax(maxWidth, hint.width());
-        totalHeight += hint.height();
     }
 
-    return QSize(maxWidth, totalHeight);
+    return sizeHint().height();
 }
 
 void Block::init()
@@ -302,7 +275,7 @@ void Block::mouseReleaseEvent(QMouseEvent *e)
     if (e->button() == Qt::LeftButton && m_pressed) {
         m_pressed = false;
 
-        showEditor();
+        m_pane->showEditorFor(this);
     }
 
     e->accept();
@@ -334,6 +307,7 @@ void Block::initLayout()
     m_layout = new QVBoxLayout(this);
     m_layout->setContentsMargins(0, 0, 0, 0);
     m_layout->setSpacing(spacingBetweenBlocks(font()));
+    m_layout->setSizeConstraint(QLayout::SetMinimumSize);
 }
 
 } /* namespace MdEditor */

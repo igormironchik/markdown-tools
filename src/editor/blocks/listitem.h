@@ -38,7 +38,8 @@ public:
              const EditorStuff &editor,
              Block *parentBlock,
              QSharedPointer<MD::Document> doc,
-             QWidget *parentWidget);
+             QWidget *parentWidget,
+             BlocksPane *pane);
     ~ListItem() override;
 
     void setMarkerWidth(int w);

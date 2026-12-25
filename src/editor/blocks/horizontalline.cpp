@@ -19,14 +19,16 @@ HorizontalLine::HorizontalLine(const Settings &s,
                                const EditorStuff &editor,
                                Block *parentBlock,
                                QSharedPointer<MD::Document> doc,
-                               QWidget *parentWidget)
+                               QWidget *parentWidget,
+                               BlocksPane *pane)
     : FootnotesLine(s,
                     thread,
                     true,
                     editor,
                     parentBlock,
                     doc,
-                    parentWidget)
+                    parentWidget,
+                    pane)
     , m_hl(hl)
 {
 }

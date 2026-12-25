@@ -73,16 +73,28 @@ struct Appender {
                    Block *> *hash,
              QThread *thread,
              const EditorStuff &editor,
-             QSharedPointer<MD::Document> doc)
+             QSharedPointer<MD::Document> doc,
+             qsizetype &idx)
         : m_stack(stack)
     {
         Animator::animator().process();
 
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
+        const auto useIdx = m_stack.size() == 1;
 
-        m_stack.push(new T(s, i, thread, editor, parent, doc, parent));
+        m_stack.push(new T(s, i, thread, editor, parent, doc, parent, pane));
 
-        parent->appendBlock(m_stack.top());
+        if (!useIdx) {
+            parent->appendBlock(m_stack.top());
+        } else {
+            if (idx == -1) {
+                parent->appendBlock(m_stack.top());
+            } else {
+                parent->insertBlockAt(idx++, m_stack.top());
+            }
+        }
+
+        m_stack.top()->show();
 
         hash->insert(i, m_stack.top());
     }
@@ -96,16 +108,28 @@ struct Appender {
              QThread *thread,
              const EditorStuff &editor,
              bool useHandle,
-             QSharedPointer<MD::Document> doc)
+             QSharedPointer<MD::Document> doc,
+             qsizetype &idx)
         : m_stack(stack)
     {
         Animator::animator().process();
 
         auto parent = m_stack.isEmpty() ? pane : m_stack.top();
+        const auto useIdx = m_stack.size() == 1;
 
-        m_stack.push(new T(s, i, thread, useHandle, editor, parent, doc, parent));
+        m_stack.push(new T(s, i, thread, useHandle, editor, parent, doc, parent, pane));
 
-        parent->appendBlock(m_stack.top());
+        if (!useIdx) {
+            parent->appendBlock(m_stack.top());
+        } else {
+            if (idx == -1) {
+                parent->appendBlock(m_stack.top());
+            } else {
+                parent->insertBlockAt(idx++, m_stack.top());
+            }
+        }
+
+        m_stack.top()->show();
 
         hash->insert(i, m_stack.top());
     }
@@ -142,13 +166,35 @@ void BlocksCollector::collect(QHash<MD::Item *,
                               const Settings &settings,
                               QSharedPointer<MD::Document> doc,
                               BlocksPane *pane,
+                              Block *parent,
+                              QThread *workingThread,
+                              const EditorStuff &editor,
+                              QSharedPointer<MD::Document> collectFrom,
+                              qsizetype idx)
+{
+    m_pane = pane;
+    m_workingThread = workingThread;
+    m_doc = doc;
+    m_settings = &settings;
+    m_editor = &editor;
+    m_hash = &hash;
+    m_stack.push(parent);
+    m_idx = idx;
+
+    MD::Visitor::process(collectFrom);
+}
+
+void BlocksCollector::collect(QHash<MD::Item *,
+                                    Block *> &hash,
+                              const Settings &settings,
+                              QSharedPointer<MD::Document> doc,
+                              BlocksPane *pane,
                               QThread *workingThread,
                               const EditorStuff &editor)
 {
     m_pane = pane;
     m_workingThread = workingThread;
     m_doc = doc;
-
     m_settings = &settings;
     m_editor = &editor;
     m_hash = &hash;
@@ -157,13 +203,22 @@ void BlocksCollector::collect(QHash<MD::Item *,
     MD::Visitor::process(m_doc);
 
     if (!m_fns.isEmpty()) {
-        m_pane->appendBlock(new FootnotesLine(*m_settings, m_workingThread, false, *m_editor, m_pane, m_doc, m_pane));
+        m_pane->appendBlock(
+            new FootnotesLine(*m_settings, m_workingThread, false, *m_editor, m_pane, m_doc, m_pane, m_pane));
 
         int i = 1;
 
         for (auto it = m_fns.cbegin(), last = m_fns.cend(); it != last; ++it) {
-            m_stack.push(
-                new Footnote(*m_settings, i++, m_fns.size(), *it, m_workingThread, *m_editor, m_pane, m_doc, m_pane));
+            m_stack.push(new Footnote(*m_settings,
+                                      i++,
+                                      m_fns.size(),
+                                      *it,
+                                      m_workingThread,
+                                      *m_editor,
+                                      m_pane,
+                                      m_doc,
+                                      m_pane,
+                                      m_pane));
 
             m_hash->insert(*it, m_stack.top());
 
@@ -309,7 +364,7 @@ void BlocksCollector::onParagraph(MD::Paragraph *p,
 
     if (!m_skipTopLevel) {
         Appender<Paragraph, MD::Paragraph>
-            a(*m_settings, m_pane, m_stack, p, m_hash, m_workingThread, *m_editor, m_useHandle, m_doc);
+            a(*m_settings, m_pane, m_stack, p, m_hash, m_workingThread, *m_editor, m_useHandle, m_doc, m_idx);
 
         process();
     } else {
@@ -330,7 +385,8 @@ void BlocksCollector::onHeading(MD::Heading *h)
     };
 
     if (!m_skipTopLevel) {
-        Appender<Heading, MD::Heading> a(*m_settings, m_pane, m_stack, h, m_hash, m_workingThread, *m_editor, m_doc);
+        Appender<Heading, MD::Heading>
+            a(*m_settings, m_pane, m_stack, h, m_hash, m_workingThread, *m_editor, m_doc, m_idx);
 
         process();
     } else {
@@ -343,8 +399,21 @@ void BlocksCollector::onCode(MD::Code *c)
     Animator::animator().process();
 
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
+    const auto useIdx = m_stack.size() == 1;
 
-    parent->appendBlock(new Code(*m_settings, c, m_workingThread, *m_editor, parent, m_doc, parent));
+    auto block = new Code(*m_settings, c, m_workingThread, *m_editor, parent, m_doc, parent, m_pane);
+
+    if (!useIdx) {
+        parent->appendBlock(block);
+    } else {
+        if (m_idx == -1) {
+            parent->appendBlock(block);
+        } else {
+            parent->insertBlockAt(m_idx++, block);
+        }
+    }
+
+    block->show();
 
     m_hash->insert(c, parent->childrenBlocks().back());
 }
@@ -373,7 +442,8 @@ void BlocksCollector::onInlineCode(MD::Code *c)
 
 void BlocksCollector::onBlockquote(MD::Blockquote *b)
 {
-    Appender<Blockquote, MD::Blockquote> a(*m_settings, m_pane, m_stack, b, m_hash, m_workingThread, *m_editor, m_doc);
+    Appender<Blockquote, MD::Blockquote>
+        a(*m_settings, m_pane, m_stack, b, m_hash, m_workingThread, *m_editor, m_doc, m_idx);
 
     MD::Visitor::onBlockquote(b);
 }
@@ -398,7 +468,7 @@ void BlocksCollector::onList(MD::List *l)
 
     if (!m_skipTopLevel) {
         Appender<List, MD::List>
-            a(*m_settings, m_pane, m_stack, l, m_hash, m_workingThread, *m_editor, m_useHandle, m_doc);
+            a(*m_settings, m_pane, m_stack, l, m_hash, m_workingThread, *m_editor, m_useHandle, m_doc, m_idx);
 
         process();
     } else {
@@ -408,7 +478,8 @@ void BlocksCollector::onList(MD::List *l)
 
 void BlocksCollector::onTable(MD::Table *t)
 {
-    Appender<Table, MD::Table> a(*m_settings, m_pane, m_stack, t, m_hash, m_workingThread, *m_editor, true, m_doc);
+    Appender<Table, MD::Table>
+        a(*m_settings, m_pane, m_stack, t, m_hash, m_workingThread, *m_editor, true, m_doc, m_idx);
 
     auto table = static_cast<Table *>(m_stack.top());
 
@@ -427,7 +498,8 @@ void BlocksCollector::onTable(MD::Table *t)
                                    *m_editor,
                                    m_stack.top(),
                                    m_doc,
-                                   m_stack.top()));
+                                   m_stack.top(),
+                                   m_pane));
 
         if (cell) {
             m_lastLine = cell->startLine();
@@ -485,7 +557,21 @@ void BlocksCollector::onRawHtml(MD::RawHtml *h)
         static_cast<Paragraph *>(parent)->addBlock(
             QSharedPointer<InlineRawHtml>::create(*m_settings, h, m_currentLink, m_workingThread, parent));
     } else {
-        parent->appendBlock(new RawHtml(*m_settings, h, m_workingThread, *m_editor, parent, m_doc, parent));
+        const auto useIdx = m_stack.size() == 1;
+
+        auto block = new RawHtml(*m_settings, h, m_workingThread, *m_editor, parent, m_doc, parent, m_pane);
+
+        if (!useIdx) {
+            parent->appendBlock(block);
+        } else {
+            if (m_idx == -1) {
+                parent->appendBlock(block);
+            } else {
+                parent->insertBlockAt(m_idx++, block);
+            }
+        }
+
+        block->show();
 
         m_hash->insert(h, parent->childrenBlocks().back());
     }
@@ -496,7 +582,7 @@ void BlocksCollector::onRawHtml(MD::RawHtml *h)
 void BlocksCollector::onHorizontalLine(MD::HorizontalLine *l)
 {
     Appender<HorizontalLine, MD::HorizontalLine>
-        a(*m_settings, m_pane, m_stack, l, m_hash, m_workingThread, *m_editor, m_doc);
+        a(*m_settings, m_pane, m_stack, l, m_hash, m_workingThread, *m_editor, m_doc, m_idx);
 }
 
 void BlocksCollector::onLink(MD::Link *l)
@@ -544,7 +630,7 @@ void BlocksCollector::onListItem(MD::ListItem *i,
                                  MD::ListLooseness looseness)
 {
     Appender<ListItem, MD::ListItem>
-        a(*m_settings, m_pane, m_stack, i, m_hash, m_workingThread, *m_editor, true, m_doc);
+        a(*m_settings, m_pane, m_stack, i, m_hash, m_workingThread, *m_editor, true, m_doc, m_idx);
 
     MD::Visitor::onListItem(i, first, skipOpeningWrap, looseness);
 }
@@ -555,7 +641,7 @@ void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
 
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
-    createYaml(*m_settings, h, parent, m_workingThread, *m_editor, m_doc);
+    createYaml(*m_settings, h, parent, m_workingThread, *m_editor, m_doc, m_idx, m_pane);
 
     m_hash->insert(h, parent->childrenBlocks().back());
 }

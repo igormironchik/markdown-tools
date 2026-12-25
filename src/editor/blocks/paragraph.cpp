@@ -26,14 +26,16 @@ Paragraph::Paragraph(const Settings &s,
                      const EditorStuff &editor,
                      Block *parentBlock,
                      QSharedPointer<MD::Document> doc,
-                     QWidget *parentWidget)
+                     QWidget *parentWidget,
+                     BlocksPane *pane)
     : Block(s,
             useHandle,
             thread,
             editor,
             parentBlock,
             doc,
-            parentWidget)
+            parentWidget,
+            pane)
     , m_p(p)
 {
     connect(this, &Paragraph::updateLayout, this, &Paragraph::onUpdateLayout);

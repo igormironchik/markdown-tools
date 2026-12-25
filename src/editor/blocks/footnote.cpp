@@ -25,7 +25,8 @@ Footnote::Footnote(const Settings &s,
                    const EditorStuff &editor,
                    Block *parentBlock,
                    QSharedPointer<MD::Document> doc,
-                   QWidget *parentWidget)
+                   QWidget *parentWidget,
+                   BlocksPane *pane)
     : ListItem(s,
                nullptr,
                thread,
@@ -33,7 +34,8 @@ Footnote::Footnote(const Settings &s,
                editor,
                parentBlock,
                doc,
-               parentWidget)
+               parentWidget,
+               pane)
     , m_f(f)
     , m_number(number)
     , m_maxNumber(maxNumber)

@@ -28,14 +28,16 @@ Blockquote::Blockquote(const Settings &s,
                        const EditorStuff &editor,
                        Block *parentBlock,
                        QSharedPointer<MD::Document> doc,
-                       QWidget *parentWidget)
+                       QWidget *parentWidget,
+                       BlocksPane *pane)
     : Block(s,
             true,
             thread,
             editor,
             parentBlock,
             doc,
-            parentWidget)
+            parentWidget,
+            pane)
     , m_b(b)
 {
     setContentsMargins(contentsMargins().left() + s_margin * 2, 0, 0, 0);

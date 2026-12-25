@@ -47,6 +47,18 @@ public:
     void collect(QHash<MD::Item *,
                        Block *> &hash,
                  const Settings &settings,
+                 QSharedPointer<MD::Document> doc,
+                 BlocksPane *pane,
+                 Block *parent,
+                 QThread *workingThread,
+                 const EditorStuff &editor,
+                 QSharedPointer<MD::Document> collectFrom,
+                 qsizetype idx);
+
+    //! Collect blocks.
+    void collect(QHash<MD::Item *,
+                       Block *> &hash,
+                 const Settings &settings,
                  MD::Block *block,
                  Block *collection,
                  QThread *workingThread,
@@ -98,6 +110,7 @@ private:
     MD::Link *m_currentLink = nullptr;
     QHash<MD::Item *, Block *> *m_hash = nullptr;
     QSharedPointer<MD::Document> m_doc;
+    qsizetype m_idx = -1;
 }; // class BlocksCollector
 
 } /* namespace MdEditor */

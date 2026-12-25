@@ -25,14 +25,16 @@ FootnotesLine::FootnotesLine(const Settings &s,
                              const EditorStuff &editor,
                              Block *parentBlock,
                              QSharedPointer<MD::Document> doc,
-                             QWidget *parentWidget)
+                             QWidget *parentWidget,
+                             BlocksPane *pane)
     : Block(s,
             useHandle,
             thread,
             editor,
             parentBlock,
             doc,
-            parentWidget)
+            parentWidget,
+            pane)
 {
 }
 

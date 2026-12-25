@@ -34,7 +34,8 @@ public:
                const EditorStuff &editor,
                Block *parentBlock,
                QSharedPointer<MD::Document> doc,
-               QWidget *parentWidget);
+               QWidget *parentWidget,
+               BlocksPane *pane);
     ~Blockquote() override;
 
     MD::Item *mdItem() const override;

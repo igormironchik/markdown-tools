@@ -27,14 +27,16 @@ Code::Code(const Settings &s,
            const EditorStuff &editor,
            Block *parentBlock,
            QSharedPointer<MD::Document> doc,
-           QWidget *parentWidget)
+           QWidget *parentWidget,
+           BlocksPane *pane)
     : Block(s,
             true,
             thread,
             editor,
             parentBlock,
             doc,
-            parentWidget)
+            parentWidget,
+            pane)
     , m_c(c)
     , m_lines(m_c->text().split(MD::s_newLineChar,
                                 Qt::KeepEmptyParts))

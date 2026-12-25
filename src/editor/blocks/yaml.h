@@ -37,7 +37,8 @@ public:
          const EditorStuff &editor,
          Block *parentBlock,
          QSharedPointer<MD::Document> doc,
-         QWidget *parentWidget);
+         QWidget *parentWidget,
+         BlocksPane *pane);
     ~Yaml() override;
 
     void appendDoc(QSharedPointer<MD::Document> doc);
@@ -58,6 +59,8 @@ void createYaml(const Settings &s,
                 Block *parent,
                 QThread *thread,
                 const EditorStuff &editor,
-                QSharedPointer<MD::Document> doc);
+                QSharedPointer<MD::Document> doc,
+                qsizetype &idx,
+                BlocksPane *pane);
 
 } /* namespace MdEditor */

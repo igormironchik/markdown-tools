@@ -62,6 +62,9 @@ struct FindPrivate {
 
         m_textColor = m_ui.findEdit->palette().color(QPalette::Text);
 
+        m_q->setBackgroundRole(QPalette::Window);
+        m_q->setAutoFillBackground(true);
+
         QObject::connect(findPrevAction, &QAction::triggered, m_editor, &Editor::onFindPrev);
         QObject::connect(findNextAction, &QAction::triggered, m_editor, &Editor::onFindNext);
         QObject::connect(replaceAction, &QAction::triggered, m_q, &Find::onReplace);
