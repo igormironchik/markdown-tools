@@ -355,6 +355,7 @@ void MainWindowPrivate::initUi()
                     m_q);
     m_toggleFindAction->setShortcut(MainWindow::tr("Ctrl+F"));
     m_q->addAction(m_toggleFindAction);
+    m_blocksEditMenu->addAction(m_toggleFindAction);
 
     m_toggleFindWebAction =
         new QAction(QIcon::fromTheme(QStringLiteral("edit-find"), QIcon(QStringLiteral(":/res/img/edit-find.png"))),

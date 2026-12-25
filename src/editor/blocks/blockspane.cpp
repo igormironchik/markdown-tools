@@ -107,6 +107,16 @@ void BlocksPane::updateFont(const QFont &f)
     childrenLayout()->setSpacing(spacingBetweenBlocks(f));
 }
 
+Find *BlocksPane::find() const
+{
+    return m_editor.m_find;
+}
+
+Editor *BlocksPane::editor() const
+{
+    return m_editor.m_editor;
+}
+
 void BlocksPane::load(const QString &fileName,
                       const QString &markdown,
                       const QString &wd)
@@ -172,6 +182,11 @@ void BlocksPane::stop()
 
     updateGeometry();
     setUpdatesEnabled(true);
+}
+
+void BlocksPane::hideEditor()
+{
+
 }
 
 } /* namespace MdEditor */

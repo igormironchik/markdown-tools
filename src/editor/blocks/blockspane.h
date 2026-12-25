@@ -39,6 +39,9 @@ public:
     void init() override;
     void updateFont(const QFont &f) override;
 
+    Find *find() const;
+    Editor *editor() const;
+
 public Q_SLOTS:
     //! Load the document.
     void load(const QString &fileName,
@@ -46,6 +49,8 @@ public Q_SLOTS:
               const QString &wd);
     //! Clear pane.
     void stop();
+    //! Hide editor.
+    void hideEditor();
 
 private:
     Q_DISABLE_COPY(BlocksPane)

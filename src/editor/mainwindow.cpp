@@ -527,6 +527,10 @@ bool MainWindow::event(QEvent *event)
                 m_d->m_gotoline->hide();
             } else if (m_d->m_find->isVisible()) {
                 m_d->m_find->hide();
+            } else if (m_d->m_pane->find()->isVisible()) {
+                m_d->m_pane->find()->hide();
+            } else if (m_d->m_pane->editor()->isVisible()) {
+                m_d->m_pane->hideEditor();
             }
 
             onToolHide();
@@ -560,14 +564,16 @@ bool MainWindow::event(QEvent *event)
 
 void MainWindow::onToolHide()
 {
-    if (!m_d->m_find->isVisible() && !m_d->m_gotoline->isVisible()) {
-        m_d->m_editor->setFocus();
-        m_d->m_editor->clearHighlighting();
-    } else if (m_d->m_find->isVisible() && !m_d->m_gotoline->isVisible()) {
-        m_d->m_find->setFocusOnFind();
-    } else if (m_d->m_gotoline->isVisible() && !m_d->m_find->isVisible()) {
-        m_d->m_gotoline->setFocusOnLine();
-        m_d->m_editor->clearHighlighting();
+    if (!m_d->m_pane->isVisible()) {
+        if (!m_d->m_find->isVisible() && !m_d->m_gotoline->isVisible()) {
+            m_d->m_editor->setFocus();
+            m_d->m_editor->clearHighlighting();
+        } else if (m_d->m_find->isVisible() && !m_d->m_gotoline->isVisible()) {
+            m_d->m_find->setFocusOnFind();
+        } else if (m_d->m_gotoline->isVisible() && !m_d->m_find->isVisible()) {
+            m_d->m_gotoline->setFocusOnLine();
+            m_d->m_editor->clearHighlighting();
+        }
     }
 }
 
@@ -1056,7 +1062,6 @@ void MainWindow::enableTextEditingActions(bool on)
     m_d->m_loadAllAction->setEnabled(on);
     m_d->m_editMenuAction->setVisible(on);
     m_d->m_editMenuAction->setEnabled(on);
-    m_d->m_toggleFindAction->setEnabled(on);
     m_d->m_toggleFindWebAction->setEnabled(on);
     m_d->m_toggleGoToLineAction->setEnabled(on);
     m_d->m_formatMenu->menuAction()->setVisible(on);
@@ -1155,14 +1160,17 @@ void MainWindow::onLineNumberContextMenuRequested(int lineNumber,
 
 void MainWindow::onFind(bool)
 {
-    if (!m_d->m_find->isVisible()) {
-        m_d->m_find->show();
+    auto *find = m_d->m_pane->isVisible() ? m_d->m_pane->find() : m_d->m_find;
+    auto editor = m_d->m_pane->isVisible() ? m_d->m_pane->editor() : m_d->m_editor;
+
+    if (!find->isVisible()) {
+        find->show();
     }
 
-    if (!m_d->m_editor->textCursor().selection().isEmpty()) {
-        m_d->m_find->setFindText(replaceLineEndings(m_d->m_editor->textCursor().selection().toRawText()));
+    if (!editor->textCursor().selection().isEmpty()) {
+        find->setFindText(replaceLineEndings(m_d->m_editor->textCursor().selection().toRawText()));
     } else {
-        m_d->m_find->setFocusOnFind();
+        find->setFocusOnFind();
     }
 }
 
