@@ -64,6 +64,11 @@ int TableCell::heightForWidth(int w) const
     return Paragraph::heightForWidth(w - s_margin * 2) + s_margin * 2;
 }
 
+MD::Item *TableCell::mdItem() const
+{
+    return m_tc;
+}
+
 void TableCell::paintEvent(QPaintEvent *e)
 {
     QPainter p(this);

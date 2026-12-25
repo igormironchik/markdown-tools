@@ -47,6 +47,7 @@ public:
 
     int heightForWidth(int w) const override;
     void updateFont(const QFont &f) override;
+    MD::Item *mdItem() const override;
 
     QSize minimumSizeHint() const override;
     QSize sizeHint() const override;

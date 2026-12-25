@@ -74,15 +74,19 @@ void Block::showEditor()
     const auto idx = parentBlock()->blockIndex(this);
 
     if (idx != -1) {
-        parentBlock()->takeBlockAt(idx);
+        auto i = parentBlock()->takeBlockAt(idx);
 
-        parentBlock()->insertEditorAt(idx);
+        QString md;
+        QTextStream stream(&md);
+        stream << *i->mdItem();
+
+        parentBlock()->insertEditorAt(idx, md);
 
         deleteLater();
     }
 }
 
-void Block::insertEditorAt(int idx)
+void Block::insertEditorAt(int idx, const QString &md)
 {
     m_editor.m_editorPane->setParent(parentBlock());
 
@@ -90,6 +94,8 @@ void Block::insertEditorAt(int idx)
         childrenLayout()->insertWidget(idx, m_editor.m_editorPane);
         m_editor.m_editorPane->resize(width(), 150);
         m_editor.m_editorPane->show();
+        m_editor.m_editor->setText(md);
+        m_editor.m_editor->setFocus();
     }
 }
 
@@ -116,6 +122,11 @@ const EditorStuff &Block::editor() const
 QThread *Block::workingThread() const
 {
     return m_thread;
+}
+
+MD::Item *Block::mdItem() const
+{
+    return nullptr;
 }
 
 bool Block::hasHeightForWidth() const

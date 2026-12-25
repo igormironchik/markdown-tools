@@ -46,6 +46,7 @@ public:
     void setMarkerFont(const QFont &f);
 
     void updateFont(const QFont &f) override;
+    MD::Item *mdItem() const override;
 
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;

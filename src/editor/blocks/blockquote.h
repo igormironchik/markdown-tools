@@ -37,6 +37,8 @@ public:
                QWidget *parentWidget);
     ~Blockquote() override;
 
+    MD::Item *mdItem() const override;
+
 protected:
     void paintEvent(QPaintEvent *e) override;
 

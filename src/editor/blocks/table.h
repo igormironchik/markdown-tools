@@ -47,6 +47,8 @@ public:
     QSize minimumSizeHint() const override;
     QSize sizeHint() const override;
 
+    MD::Item *mdItem() const override;
+
     void insertCell(TableCell *c,
                     int row,
                     int column);

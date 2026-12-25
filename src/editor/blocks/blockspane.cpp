@@ -66,6 +66,7 @@ BlocksPane::BlocksPane(const Settings &s,
     m_editor.m_editor->showLineNumbers(false);
     m_editor.m_editor->enableAutoSave(false);
     m_editor.m_editor->applySettings(s);
+    m_editor.m_editor->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
 
     auto sp = QSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
     sp.setHeightForWidth(true);

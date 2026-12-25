@@ -44,6 +44,8 @@ public:
 
     void initDefaultLayout();
 
+    MD::Item *mdItem() const override;
+
 private:
     Q_DISABLE_COPY(Yaml)
 

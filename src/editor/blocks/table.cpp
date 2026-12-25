@@ -54,6 +54,11 @@ QSize Table::sizeHint() const
     return minimumSizeHint();
 }
 
+MD::Item *Table::mdItem() const
+{
+    return m_t;
+}
+
 void Table::insertCell(TableCell *c,
                        int row,
                        int column)

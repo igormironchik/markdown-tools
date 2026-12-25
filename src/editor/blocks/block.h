@@ -86,6 +86,8 @@ public:
     const EditorStuff &editor() const;
     //! \return Working thread.
     QThread *workingThread() const;
+    //! \return Markdown item.
+    virtual MD::Item *mdItem() const;
 
     //! Init.
     virtual void init();
@@ -111,7 +113,7 @@ protected:
     void initLayout();
 
 private:
-    void insertEditorAt(int idx);
+    void insertEditorAt(int idx, const QString &md);
 
 private:
     Q_DISABLE_COPY(Block)

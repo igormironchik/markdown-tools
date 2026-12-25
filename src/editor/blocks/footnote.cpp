@@ -53,6 +53,11 @@ int Footnote::number() const
     return m_number;
 }
 
+MD::Item *Footnote::mdItem() const
+{
+    return m_f;
+}
+
 void Footnote::init()
 {
     Block::init();

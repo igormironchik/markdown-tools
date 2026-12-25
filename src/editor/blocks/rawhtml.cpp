@@ -92,6 +92,11 @@ void InlineRawHtml::draw(QPainter &p)
     p.restore();
 }
 
+MD::Item *InlineRawHtml::mdItem() const
+{
+    return m_h;
+}
+
 void InlineRawHtml::calcGeometry()
 {
     const QFontMetrics fm(font());
@@ -141,6 +146,11 @@ void RawHtml::updateFont(const QFont &f)
     m_widget.updateFont(settings().m_font);
 
     updateGeometry();
+}
+
+MD::Item *RawHtml::mdItem() const
+{
+    return m_widget.mdItem();
 }
 
 QSize RawHtml::minimumSizeHint() const

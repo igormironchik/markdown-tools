@@ -106,6 +106,11 @@ void List::updateFont(const QFont &f)
     childrenLayout()->setSpacing(spacingBetweenBlocks(f));
 }
 
+MD::Item *List::mdItem() const
+{
+    return m_l;
+}
+
 void List::appendBlock(Block *child)
 {
     if (m_width != -1) {

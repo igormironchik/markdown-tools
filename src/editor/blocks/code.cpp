@@ -175,4 +175,9 @@ void Code::updateFont(const QFont &)
     updateGeometry();
 }
 
+MD::Item *Code::mdItem() const
+{
+    return m_c;
+}
+
 } /* namespace MdEditor */

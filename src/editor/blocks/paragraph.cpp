@@ -102,6 +102,11 @@ void Paragraph::updateFont(const QFont &f)
     updateGeometry();
 }
 
+MD::Item *Paragraph::mdItem() const
+{
+    return m_p;
+}
+
 void Paragraph::paintEvent(QPaintEvent *e)
 {
     Block::paintEvent(e);

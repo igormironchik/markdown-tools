@@ -45,6 +45,11 @@ Blockquote::Blockquote(const Settings &s,
 
 Blockquote::~Blockquote() = default;
 
+MD::Item *Blockquote::mdItem() const
+{
+    return m_b;
+}
+
 void Blockquote::paintEvent(QPaintEvent *e)
 {
     Block::paintEvent(e);

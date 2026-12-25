@@ -46,6 +46,11 @@ void Heading::init()
     updateFont(settings().m_blockFont);
 }
 
+MD::Item *Heading::mdItem() const
+{
+    return m_h;
+}
+
 void Heading::updateFont(const QFont &f)
 {
     auto tmp = f;

@@ -246,6 +246,11 @@ void Yaml::initDefaultLayout()
     initLayout();
 }
 
+MD::Item *Yaml::mdItem() const
+{
+    return m_y;
+}
+
 void createYaml(const Settings &s,
                 MD::YAMLHeader *y,
                 Block *parent,

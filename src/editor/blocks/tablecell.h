@@ -43,6 +43,8 @@ public:
     QSize sizeHint() const override;
     int heightForWidth(int w) const override;
 
+    MD::Item *mdItem() const override;
+
 protected:
     void paintEvent(QPaintEvent *) override;
 

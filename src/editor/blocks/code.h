@@ -42,6 +42,7 @@ public:
 
     void init() override;
     void updateFont(const QFont &) override;
+    MD::Item *mdItem() const override;
 
 protected:
     void paintEvent(QPaintEvent *) override;

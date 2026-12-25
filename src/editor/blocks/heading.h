@@ -38,6 +38,7 @@ public:
     ~Heading() override;
 
     void init() override;
+    MD::Item *mdItem() const override;
 
 protected:
     void updateFont(const QFont &f) override;

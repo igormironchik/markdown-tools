@@ -42,6 +42,8 @@ public:
     void init() override;
     int number() const;
 
+    MD::Item *mdItem() const override;
+
 private:
     void calcMarkerWidth();
 

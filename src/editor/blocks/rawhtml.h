@@ -38,6 +38,7 @@ public:
     void updateFont(const QFont &f) override;
     int baseline() const override;
     void draw(QPainter &p) override;
+    MD::Item *mdItem() const;
 
 private:
     void calcGeometry();
@@ -69,6 +70,7 @@ public:
 
     QSize minimumSizeHint() const override;
     void updateFont(const QFont &f) override;
+    MD::Item *mdItem() const override;
 
 protected:
     void paintEvent(QPaintEvent *) override;

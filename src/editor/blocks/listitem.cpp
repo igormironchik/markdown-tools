@@ -66,6 +66,11 @@ void ListItem::updateFont(const QFont &f)
     updateGeometry();
 }
 
+MD::Item *ListItem::mdItem() const
+{
+    return m_li;
+}
+
 void ListItem::setMarkerWidth(int w)
 {
     setContentsMargins(contentsMargins().left() - m_markerWidth + w + s_margin, 0, 0, 0);
