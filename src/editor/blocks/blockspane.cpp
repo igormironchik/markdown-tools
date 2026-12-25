@@ -281,7 +281,9 @@ void BlocksPane::showEditorFor(Block *block)
             totalHeight += doc->documentLayout()->blockBoundingRect(block).height();
         }
 
-        m_editor.m_editor->setMinimumHeight(totalHeight);
+        totalHeight += doc->documentMargin() * 2;
+
+        m_editor.m_editor->setMinimumHeight(qRound(totalHeight));
         block->parentBlock()->updateGeometry();
 
         block->setParent(nullptr);
