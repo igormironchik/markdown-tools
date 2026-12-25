@@ -114,6 +114,11 @@ MD::Item *Block::mdItem() const
     return nullptr;
 }
 
+int Block::availableWidth() const
+{
+    return width() - contentsRect().left();
+}
+
 bool Block::hasHeightForWidth() const
 {
     return sizePolicy().hasHeightForWidth();

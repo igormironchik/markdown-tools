@@ -94,6 +94,8 @@ public:
     QThread *workingThread() const;
     //! \return Markdown item.
     virtual MD::Item *mdItem() const;
+    //! \return Available width.
+    int availableWidth() const;
 
     //! Init.
     virtual void init();

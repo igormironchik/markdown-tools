@@ -23,6 +23,8 @@
 #include <QStackedWidget>
 #include <QThread>
 #include <QVBoxLayout>
+#include <QTextDocument>
+#include <QTextBlock>
 
 namespace MdEditor
 {
@@ -270,6 +272,17 @@ void BlocksPane::showEditorFor(Block *block)
         stream << *i->mdItem();
 
         m_editor.m_editor->setText(md);
+
+        QTextDocument *doc = m_editor.m_editor->document();
+        doc->setTextWidth(block->parentBlock()->availableWidth());
+        qreal totalHeight = 0;
+
+        for (QTextBlock block = doc->begin(); block.isValid(); block = block.next()) {
+            totalHeight += doc->documentLayout()->blockBoundingRect(block).height();
+        }
+
+        m_editor.m_editor->setMinimumHeight(totalHeight);
+        block->parentBlock()->updateGeometry();
 
         block->setParent(nullptr);
         block->hide();
