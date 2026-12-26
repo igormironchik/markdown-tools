@@ -320,30 +320,30 @@ void Block::paintEvent(QPaintEvent *)
 
 void Block::mousePressEvent(QMouseEvent *e)
 {
-    if (e->button() == Qt::LeftButton) {
-        m_pressed = true;
-    }
+    if (mdItem() && isEditingEnabled()) {
+        if (e->button() == Qt::LeftButton) {
+            m_pressed = true;
+        }
 
-    e->accept();
+        e->accept();
+    } else {
+        e->ignore();
+    }
 }
 
 void Block::mouseReleaseEvent(QMouseEvent *e)
 {
-    if (e->button() == Qt::LeftButton && m_pressed) {
-        m_pressed = false;
+    if (mdItem() && isEditingEnabled()) {
+        if (e->button() == Qt::LeftButton && m_pressed) {
+            m_pressed = false;
 
-        if (mdItem() && isEditingEnabled()) {
             m_pane->showEditorFor(this);
 
             e->accept();
-        } else {
-            e->ignore();
-
-            return;
         }
     }
 
-    e->accept();
+    e->ignore();
 }
 
 void Block::updateFont(const QFont &f)
