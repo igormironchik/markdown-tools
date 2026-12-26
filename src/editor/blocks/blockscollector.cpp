@@ -184,6 +184,22 @@ void BlocksCollector::collect(QHash<MD::Item *,
     MD::Visitor::process(collectFrom);
 }
 
+void BlocksCollector::collect(const Settings &settings,
+                              TableCell *parent,
+                              MD::Paragraph *p,
+                              QThread *workingThread)
+{
+    m_pane = nullptr;
+    m_workingThread = workingThread;
+    m_settings = &settings;
+    m_editor = nullptr;
+    m_hash = nullptr;
+    m_stack.push(parent);
+    m_skipTopLevel = true;
+
+    onParagraph(p, false, false);
+}
+
 void BlocksCollector::collect(QHash<MD::Item *,
                                     Block *> &hash,
                               const Settings &settings,

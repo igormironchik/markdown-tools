@@ -54,11 +54,21 @@ public:
                     int row,
                     int column);
 
+protected:
+    void insertEditorAt(int idx) override;
+    void removeEditor() override;
+    QString prepareEdits(QString md) override;
+    void applyEdits(QHash<MD::Item *,
+                          Block *> &hash,
+                    QSharedPointer<MD::Document> collectFrom) override;
+
 private:
     Q_DISABLE_COPY(Table)
 
     MD::Table *m_t = nullptr;
     QGridLayout *m_layout = nullptr;
+    int m_editRow = -1;
+    int m_editColumn = -1;
 }; // class Table
 
 } /* namespace MdEditor */

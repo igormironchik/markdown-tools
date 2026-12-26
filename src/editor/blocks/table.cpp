@@ -6,8 +6,12 @@
 // md-editor include.
 #include "table.h"
 #include "../settings.h"
+#include "blockscollector.h"
 #include "const.h"
 #include "tablecell.h"
+
+// md4qt include.
+#include <md4qt/src/constants.h>
 
 // Qt include.
 #include <QGridLayout>
@@ -68,6 +72,79 @@ void Table::insertCell(TableCell *c,
     m_layout->addWidget(c, row, column);
 
     Block::appendBlock(c);
+}
+
+void Table::insertEditorAt(int idx)
+{
+    int spanR, spanC;
+    m_layout->getItemPosition(idx, &m_editRow, &m_editColumn, &spanR, &spanC);
+
+    if (m_editRow >= 0 && m_editColumn >= 0) {
+        auto item = m_layout->itemAtPosition(m_editRow, m_editColumn);
+
+        if (item) {
+            m_layout->removeItem(item);
+            delete item;
+
+            m_layout->addWidget(editor().m_editorPane, m_editRow, m_editColumn);
+            editor().m_editorPane->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
+            editor().m_editor->show();
+            editor().m_editorPane->show();
+            editor().m_editor->setFocus();
+            editor().m_editorPane->updateGeometry();
+            updateGeometry();
+        }
+    }
+}
+
+void Table::removeEditor()
+{
+}
+
+QString Table::prepareEdits(QString md)
+{
+    return md.replace(MD::s_newLineChar, MD::s_spaceChar);
+}
+
+void Table::applyEdits(QHash<MD::Item *,
+                             Block *> &,
+                       QSharedPointer<MD::Document> collectFrom)
+{
+    if (collectFrom->items().size() == 2 && collectFrom->items().at(1)->type() == MD::ItemType::Paragraph) {
+        if (editor().m_cell) {
+            editor().m_cell->clear();
+
+            auto mdTableCell = static_cast<MD::TableCell *>(editor().m_cell->mdItem());
+            MD::Block::Items items;
+            auto p = static_cast<MD::Paragraph *>(collectFrom->items().at(1).get());
+
+            for (auto it = p->items().cbegin(), last = p->items().cend(); it != last; ++it) {
+                if ((*it)->type() != MD::ItemType::LineBreak) {
+                    items.append(*it);
+                }
+            }
+
+            mdTableCell->setItems(items);
+
+            BlocksCollector c;
+            c.collect(settings(),
+                      editor().m_cell,
+                      p,
+                      workingThread());
+
+            m_layout->removeWidget(editor().m_editorPane);
+            editor().m_editorPane->setContentsMargins(0, 0, 0, 0);
+            editor().m_cell->setParent(this);
+            m_layout->addWidget(editor().m_cell, m_editRow, m_editColumn);
+            editor().m_cell->updateFont(settings().m_blockFont);
+            editor().m_cell->show();
+            editor().m_cell->updateGeometry();
+            m_layout->invalidate();
+            m_layout->activate();
+
+            updateGeometry();
+        }
+    }
 }
 
 } /* namespace MdEditor */

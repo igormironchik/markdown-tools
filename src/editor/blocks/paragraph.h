@@ -45,6 +45,7 @@ public:
     void addBlock(QSharedPointer<InlineBlock> b);
     int count() const;
     InlineBlock *blockAt(int index) const;
+    void clear();
 
     int heightForWidth(int w) const override;
     void updateFont(const QFont &f) override;

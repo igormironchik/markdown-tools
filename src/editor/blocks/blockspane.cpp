@@ -9,8 +9,8 @@
 #include "../find.h"
 #include "blockscollector.h"
 #include "const.h"
-#include "itemreplacer.h"
 #include "utils.h"
+#include "tablecell.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/utils.h>
@@ -21,10 +21,10 @@
 #include <QScopedValueRollback>
 #include <QSpacerItem>
 #include <QStackedWidget>
+#include <QTextBlock>
+#include <QTextDocument>
 #include <QThread>
 #include <QVBoxLayout>
-#include <QTextDocument>
-#include <QTextBlock>
 
 namespace MdEditor
 {
@@ -200,42 +200,23 @@ void BlocksPane::hideEditor()
             childrenLayout()->setEnabled(false);
         }
 
-        QString tmpString = m_editor.m_editor->content();
+        QString tmpString = m_editor.m_parent->prepareEdits(m_editor.m_editor->content());
         QTextStream stream(&tmpString);
 
         QFileInfo info(docName());
 
-        auto doc = m_parser.parse(stream, info.absolutePath(), info.fileName());
+        m_editor.m_parent->applyEdits(m_hash, m_parser.parse(stream, info.absolutePath(), info.fileName()));
 
-        if (doc->items().size() > 1) {
-            auto p = replace(document(), m_editor.m_current, doc->items().at(1));
+        init();
 
-            if (p.first && p.second > -1) {
-                for (auto i = 2; i < doc->items().size(); ++i) {
-                    p.first->insertItem(++p.second, doc->items().at(i));
-                }
-
-                BlocksCollector c;
-                c.collect(m_hash,
-                          settings(),
-                          document(),
-                          this,
-                          m_editor.m_parent,
-                          m_workingThread,
-                          m_editor,
-                          doc,
-                          m_editor.m_idx);
-
-                init();
-            }
-        }
-
-        m_editor.m_parent->childrenLayout()->removeWidget(m_editor.m_editorPane);
+        m_editor.m_parent->removeEditor();
         m_editor.m_find->hide();
         m_editor.m_editorPane->hide();
         m_editor.m_editorPane->setParent(this);
         m_editor.m_parent = nullptr;
         m_editor.m_current = nullptr;
+        m_editor.m_cell = nullptr;
+
         m_editor.m_idx = -1;
 
         if (childrenLayout()) {
@@ -262,19 +243,29 @@ void BlocksPane::showEditorFor(Block *block)
 
     if (idx != -1) {
         block->parentBlock()->insertEditorAt(idx);
-        auto i = block->parentBlock()->takeBlockAt(idx);
-        m_editor.m_current = i->mdItem();
+
+        m_editor.m_current = block->mdItem();
+
+        if (m_editor.m_current->type() != MD::ItemType::TableCell) {
+            block->parentBlock()->takeBlockAt(idx);
+        }
+
         m_editor.m_parent = block->parentBlock();
+
+        if (m_editor.m_current->type() == MD::ItemType::TableCell) {
+            m_editor.m_cell = static_cast<TableCell *>(block);
+        }
+
         m_editor.m_idx = idx;
 
         QString md;
         QTextStream stream(&md);
-        stream << *i->mdItem();
+        stream << *block->mdItem();
 
         m_editor.m_editor->setText(md);
 
         QTextDocument *doc = m_editor.m_editor->document();
-        doc->setTextWidth(block->parentBlock()->availableWidth());
+        doc->setTextWidth(block->availableWidth());
         qreal totalHeight = 0;
 
         for (QTextBlock block = doc->begin(); block.isValid(); block = block.next()) {
@@ -288,7 +279,10 @@ void BlocksPane::showEditorFor(Block *block)
 
         block->setParent(nullptr);
         block->hide();
-        block->deleteLater();
+
+        if (m_editor.m_current->type() != MD::ItemType::TableCell) {
+            block->deleteLater();
+        }
     }
 }
 

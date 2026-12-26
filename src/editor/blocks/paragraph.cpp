@@ -87,6 +87,11 @@ InlineBlock *Paragraph::blockAt(int index) const
     return m_layout.blockAt(index);
 }
 
+void Paragraph::clear()
+{
+    m_layout.clear();
+}
+
 int Paragraph::heightForWidth(int w) const
 {
     w -= contentsMargins().left();

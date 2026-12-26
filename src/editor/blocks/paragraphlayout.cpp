@@ -81,6 +81,13 @@ void ParagraphLayout::setFirstBaselineListener(std::function<void(void)> f)
     m_baselineListener = f;
 }
 
+void ParagraphLayout::clear()
+{
+    m_items.clear();
+
+    invalidate();
+}
+
 QSize ParagraphLayout::optimalSize(qreal aspectRatio) const
 {
     if (m_items.isEmpty()) {

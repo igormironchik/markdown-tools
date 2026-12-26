@@ -6,8 +6,10 @@
 // md-editor include.
 #include "block.h"
 #include "../settings.h"
+#include "blockscollector.h"
 #include "blockspane.h"
 #include "const.h"
+#include "itemreplacer.h"
 #include "utils.h"
 
 // Qt include.
@@ -81,6 +83,44 @@ void Block::insertEditorAt(int idx)
         m_editor.m_editor->setFocus();
         m_editor.m_editorPane->updateGeometry();
         updateGeometry();
+    }
+}
+
+void Block::removeEditor()
+{
+    if (childrenLayout()) {
+        childrenLayout()->removeWidget(m_editor.m_editorPane);
+    }
+}
+
+QString Block::prepareEdits(QString md)
+{
+    return md;
+}
+
+void Block::applyEdits(QHash<MD::Item *,
+                             Block *> &hash,
+                       QSharedPointer<MD::Document> collectFrom)
+{
+    if (collectFrom->items().size() > 1) {
+        auto p = replace(document(), editor().m_current, collectFrom->items().at(1));
+
+        if (p.first && p.second > -1) {
+            for (auto i = 2; i < collectFrom->items().size(); ++i) {
+                p.first->insertItem(++p.second, collectFrom->items().at(i));
+            }
+
+            BlocksCollector c;
+            c.collect(hash,
+                      settings(),
+                      document(),
+                      m_pane,
+                      editor().m_parent,
+                      workingThread(),
+                      m_editor,
+                      collectFrom,
+                      editor().m_idx);
+        }
     }
 }
 

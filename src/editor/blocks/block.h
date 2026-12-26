@@ -26,6 +26,7 @@ class Editor;
 class Find;
 class Block;
 class BlocksPane;
+class TableCell;
 
 struct EditorStuff {
     QWidget *m_editorPane = nullptr;
@@ -33,6 +34,7 @@ struct EditorStuff {
     Find *m_find = nullptr;
     MD::Item *m_current = nullptr;
     Block *m_parent = nullptr;
+    TableCell *m_cell = nullptr;
     qsizetype m_idx = -1;
 };
 
@@ -114,12 +116,16 @@ protected:
     void mouseReleaseEvent(QMouseEvent *e) override;
 
 protected:
-    void initLayout();
-
-private:
     friend class BlocksPane;
 
-    void insertEditorAt(int idx);
+    void initLayout();
+
+    virtual void insertEditorAt(int idx);
+    virtual void removeEditor();
+    virtual QString prepareEdits(QString md);
+    virtual void applyEdits(QHash<MD::Item *,
+                                  Block *> &hash,
+                            QSharedPointer<MD::Document> collectFrom);
 
 private:
     Q_DISABLE_COPY(Block)

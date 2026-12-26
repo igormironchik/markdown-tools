@@ -22,6 +22,7 @@ class BlocksPane;
 class Block;
 class Settings;
 struct EditorStuff;
+class TableCell;
 
 //
 // BlocksCollector
@@ -66,6 +67,12 @@ public:
                  bool useHandle,
                  const EditorStuff &editor,
                  QSharedPointer<MD::Document> doc);
+
+    //! Collect blocks.
+    void collect(const Settings &settings,
+                 TableCell *parent,
+                 MD::Paragraph *p,
+                 QThread *workingThread);
 
 protected:
     void onAddLineEnding() override;
