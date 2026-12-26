@@ -96,6 +96,18 @@ void ListItem::setMarkerText(const QString &t)
     update();
 }
 
+int ListItem::firstBaseline() const
+{
+    const auto inBlock = Block::firstBaseline();
+
+    if (inBlock >= 0) {
+        auto that = const_cast<ListItem *>(this);
+        that->m_cachedBaseLine = inBlock;
+    }
+
+    return (inBlock >= 0 ? inBlock : m_cachedBaseLine);
+}
+
 void ListItem::paintEvent(QPaintEvent *e)
 {
     Block::paintEvent(e);

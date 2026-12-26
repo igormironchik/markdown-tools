@@ -48,6 +48,7 @@ public:
 
     void updateFont(const QFont &f) override;
     MD::Item *mdItem() const override;
+    int firstBaseline() const override;
 
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
@@ -64,6 +65,7 @@ private:
     MD::ListItem *m_li = nullptr;
     int m_markerWidth = s_radius * 2 + s_margin;
     int m_markerHeight = s_radius * 2;
+    int m_cachedBaseLine = -1;
     QString m_text;
 }; // class ListItem
 
