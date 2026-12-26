@@ -164,6 +164,11 @@ int Block::availableWidth() const
     return width() - contentsRect().left();
 }
 
+bool Block::isEditingEnabled() const
+{
+    return true;
+}
+
 bool Block::hasHeightForWidth() const
 {
     return sizePolicy().hasHeightForWidth();
@@ -327,7 +332,7 @@ void Block::mouseReleaseEvent(QMouseEvent *e)
     if (e->button() == Qt::LeftButton && m_pressed) {
         m_pressed = false;
 
-        if (mdItem()) {
+        if (mdItem() && isEditingEnabled()) {
             m_pane->showEditorFor(this);
 
             e->accept();

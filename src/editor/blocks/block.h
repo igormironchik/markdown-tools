@@ -127,6 +127,7 @@ protected:
     virtual void applyEdits(QHash<MD::Item *,
                                   Block *> &hash,
                             QSharedPointer<MD::Document> collectFrom);
+    virtual bool isEditingEnabled() const;
 
 private:
     Q_DISABLE_COPY(Block)

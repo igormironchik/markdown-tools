@@ -55,6 +55,9 @@ public:
 protected:
     void paintEvent(QPaintEvent *) override;
 
+protected:
+    bool isEditingEnabled() const override;
+
 private:
     Q_DISABLE_COPY(ListItem)
 

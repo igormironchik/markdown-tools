@@ -6,6 +6,7 @@
 // md-editor include.
 #include "listitem.h"
 #include "utils.h"
+#include "itemreplacer.h"
 
 // Qt include.
 #include <QHBoxLayout>
@@ -57,6 +58,11 @@ QSize ListItem::minimumSizeHint() const
 {
     const auto s = Block::sizeHint();
     return QSize(s.width() + m_markerWidth, s.height());
+}
+
+bool ListItem::isEditingEnabled() const
+{
+    return false;
 }
 
 void ListItem::updateFont(const QFont &f)
