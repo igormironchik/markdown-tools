@@ -74,6 +74,11 @@ Block::Block(const Settings &s,
 
 Block::~Block() = default;
 
+bool Block::insertEditorFor(QWidget *)
+{
+    return false;
+}
+
 void Block::insertEditorAt(int idx)
 {
     if (childrenLayout()) {

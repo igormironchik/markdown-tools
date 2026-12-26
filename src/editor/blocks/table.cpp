@@ -16,9 +16,64 @@
 // Qt include.
 #include <QGridLayout>
 #include <QPainter>
+#include <QPainter>
 
 namespace MdEditor
 {
+
+class Overlay : public QWidget
+{
+public:
+    Overlay(const Settings &s,
+            QWidget *parent)
+        : QWidget(parent)
+        , m_layout(new QVBoxLayout(this))
+        , m_s(s)
+    {
+        m_layout->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
+    }
+
+    ~Overlay() override = default;
+
+    void setEdges(bool right, bool bottom)
+    {
+        m_right = right;
+        m_bottom = bottom;
+    }
+
+    void setWidget(QWidget *w)
+    {
+        m_layout->addWidget(w);
+    }
+
+    void clearWidget(QWidget *w)
+    {
+        m_layout->removeWidget(w);
+        w->setParent(nullptr);
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        QPainter p(this);
+
+        if (m_s.m_colors.m_enabled) {
+            p.setPen(m_s.m_colors.m_tableColor);
+        } else {
+            p.setPen(palette().color(QPalette::Text));
+        }
+
+        p.setBrush(palette().color(QPalette::Base));
+
+        p.drawRect(rect().adjusted(0, 0, m_right ? -1 : 0, m_bottom ? -1 : 0));
+    }
+
+private:
+    QVBoxLayout *m_layout = nullptr;
+    const Settings &m_s;
+    bool m_right = false;
+    bool m_bottom = false;
+};
 
 //
 // Table
@@ -43,9 +98,11 @@ Table::Table(const Settings &s,
             pane)
     , m_t(t)
     , m_layout(new QGridLayout(this))
+    , m_overlay(new Overlay(s, this))
 {
     m_layout->setContentsMargins(0, 0, 0, 0);
     m_layout->setSpacing(0);
+    m_overlay->hide();
 }
 
 Table::~Table() = default;
@@ -74,6 +131,19 @@ void Table::insertCell(TableCell *c,
     Block::appendBlock(c);
 }
 
+bool Table::insertEditorFor(QWidget *w)
+{
+    const auto idx = m_layout->indexOf(w);
+
+    if (idx != -1) {
+        insertEditorAt(idx);
+
+        return true;
+    }
+
+    return false;
+}
+
 void Table::insertEditorAt(int idx)
 {
     int spanR, spanC;
@@ -86,7 +156,12 @@ void Table::insertEditorAt(int idx)
             m_layout->removeItem(item);
             delete item;
 
-            m_layout->addWidget(editor().m_editorPane, m_editRow, m_editColumn);
+            auto adjustRight = m_editColumn == m_layout->columnCount() - 1;
+            auto adjustBottom = m_editRow == m_layout->rowCount() - 1;
+            m_overlay->setWidget(editor().m_editorPane);
+            m_overlay->setEdges(adjustRight, adjustBottom);
+            m_layout->addWidget(m_overlay, m_editRow, m_editColumn);
+            m_overlay->show();
             editor().m_editorPane->setContentsMargins(s_margin, s_margin, s_margin, s_margin);
             editor().m_editor->show();
             editor().m_editorPane->show();
@@ -132,7 +207,8 @@ void Table::applyEdits(QHash<MD::Item *,
                       p,
                       workingThread());
 
-            m_layout->removeWidget(editor().m_editorPane);
+            m_layout->removeWidget(m_overlay);
+            m_overlay->clearWidget(editor().m_editorPane);
             editor().m_editorPane->setContentsMargins(0, 0, 0, 0);
             editor().m_cell->setParent(this);
             m_layout->addWidget(editor().m_cell, m_editRow, m_editColumn);

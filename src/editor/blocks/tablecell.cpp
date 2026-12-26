@@ -14,6 +14,7 @@
 #include <QGridLayout>
 #include <QPainter>
 #include <QPalette>
+#include <QVBoxLayout>
 
 namespace MdEditor
 {

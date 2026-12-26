@@ -23,6 +23,7 @@ namespace MdEditor
 {
 
 class TableCell;
+class Overlay;
 
 //
 // Table
@@ -55,6 +56,7 @@ public:
                     int column);
 
 protected:
+    bool insertEditorFor(QWidget *w) override;
     void insertEditorAt(int idx) override;
     void removeEditor() override;
     QString prepareEdits(QString md) override;
@@ -67,6 +69,7 @@ private:
 
     MD::Table *m_t = nullptr;
     QGridLayout *m_layout = nullptr;
+    Overlay *m_overlay = nullptr;
     int m_editRow = -1;
     int m_editColumn = -1;
 }; // class Table

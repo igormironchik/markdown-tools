@@ -120,6 +120,7 @@ protected:
 
     void initLayout();
 
+    virtual bool insertEditorFor(QWidget *w);
     virtual void insertEditorAt(int idx);
     virtual void removeEditor();
     virtual QString prepareEdits(QString md);

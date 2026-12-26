@@ -242,7 +242,9 @@ void BlocksPane::showEditorFor(Block *block)
     const auto idx = block->parentBlock()->blockIndex(block);
 
     if (idx != -1) {
-        block->parentBlock()->insertEditorAt(idx);
+        if (!block->parentBlock()->insertEditorFor(block)) {
+            block->parentBlock()->insertEditorAt(idx);
+        }
 
         m_editor.m_current = block->mdItem();
 
