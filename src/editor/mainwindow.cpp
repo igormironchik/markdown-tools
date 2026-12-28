@@ -2568,4 +2568,9 @@ QAction *MainWindow::refreshAction() const
     return m_d->m_refreshAction;
 }
 
+MainWindowPrivate *MainWindow::pimpl() const
+{
+    return m_d.get();
+}
+
 } /* namespace MdEditor */

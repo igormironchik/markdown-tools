@@ -11,6 +11,8 @@
 #include "const.h"
 #include "utils.h"
 #include "tablecell.h"
+#include "../mainwindow.h"
+#include "../mainwindow_p.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/utils.h>
@@ -25,6 +27,7 @@
 #include <QTextDocument>
 #include <QThread>
 #include <QVBoxLayout>
+#include <QMenu>
 
 namespace MdEditor
 {
@@ -46,6 +49,7 @@ BlocksPane::BlocksPane(const Settings &s,
             parent,
             this)
     , m_workingThread(new QThread(this))
+    , m_mainWindow(mainWindow)
 {
     setContentsMargins(s_margin, s_margin, s_margin, s_margin);
 
@@ -82,6 +86,10 @@ BlocksPane::BlocksPane(const Settings &s,
 
 BlocksPane::~BlocksPane()
 {
+    if (m_standardEditMenu) {
+        m_standardEditMenu->deleteLater();
+    }
+
     m_workingThread->quit();
     m_workingThread->wait();
 }
@@ -221,6 +229,8 @@ void BlocksPane::hideEditor()
 
         m_editor.m_idx = -1;
 
+        deinitEditMenu();
+
         if (childrenLayout()) {
             childrenLayout()->setEnabled(true);
             childrenLayout()->activate();
@@ -228,6 +238,65 @@ void BlocksPane::hideEditor()
 
         updateGeometry();
         setUpdatesEnabled(true);
+    }
+}
+
+void BlocksPane::initEditMenu()
+{
+    if (m_standardEditMenu) {
+        m_standardEditMenu->deleteLater();
+        m_standardEditMenu = nullptr;
+    }
+
+    m_standardEditMenu = m_editor.m_editor->createStandardContextMenu(m_editor.m_editor->cursorRect().center());
+
+    m_standardEditMenu->addSeparator();
+
+    m_standardEditMenu->addAction(m_mainWindow->pimpl()->m_toggleFindAction);
+    m_standardEditMenu->addSeparator();
+    m_standardEditMenu->addAction(m_mainWindow->pimpl()->m_nextMisspelled);
+    m_standardEditMenu->addSeparator();
+    m_standardEditMenu->addAction(m_mainWindow->pimpl()->m_addTOCAction);
+
+    m_mainWindow->pimpl()->m_editBlocksMenuAction->setMenu(m_standardEditMenu);
+
+    connect(m_standardEditMenu, &QMenu::triggered, this, &BlocksPane::onEditMenuActionTriggered);
+
+    const auto c = m_editor.m_editor->textCursor();
+
+    m_mainWindow->pimpl()->m_formatMenu->menuAction()->setVisible(true);
+    m_mainWindow->pimpl()->m_formatMenu->menuAction()->setEnabled(true);
+    m_mainWindow->pimpl()->m_tabAction->setEnabled(c.hasSelection());
+    m_mainWindow->pimpl()->m_backtabAction->setEnabled(c.hasSelection());
+
+    connect(m_editor.m_editor, &Editor::cursorPositionChanged, this, &BlocksPane::initEditMenu);
+}
+
+void BlocksPane::deinitEditMenu()
+{
+    if (m_standardEditMenu) {
+        m_standardEditMenu->deleteLater();
+        m_standardEditMenu = nullptr;
+    }
+
+    m_standardEditMenu = new QMenu(this);
+
+    m_standardEditMenu->addAction(m_mainWindow->pimpl()->m_toggleFindAction);
+    m_standardEditMenu->addSeparator();
+    m_standardEditMenu->addAction(m_mainWindow->pimpl()->m_nextMisspelled);
+
+    m_mainWindow->pimpl()->m_editBlocksMenuAction->setMenu(m_standardEditMenu);
+
+    m_mainWindow->pimpl()->m_formatMenu->menuAction()->setVisible(false);
+    m_mainWindow->pimpl()->m_formatMenu->menuAction()->setEnabled(false);
+
+    disconnect(m_editor.m_editor, &Editor::cursorPositionChanged, this, &BlocksPane::initEditMenu);
+}
+
+void BlocksPane::onEditMenuActionTriggered(QAction *action)
+{
+    if (action != m_mainWindow->pimpl()->m_toggleFindAction) {
+        m_editor.m_editor->setFocus();
     }
 }
 
@@ -267,6 +336,8 @@ void BlocksPane::showEditorFor(Block *block)
         stream << *block->mdItem();
 
         m_editor.m_editor->setText(md);
+
+        initEditMenu();
 
         QTextDocument *doc = m_editor.m_editor->document();
         doc->setTextWidth(block->availableWidth());

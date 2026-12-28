@@ -53,12 +53,18 @@ public Q_SLOTS:
     void hideEditor();
     //! Show editor.
     void showEditorFor(Block *block);
+    void onEditMenuActionTriggered(QAction *action);
+    void initEditMenu();
+    void deinitEditMenu();
 
 private:
     Q_DISABLE_COPY(BlocksPane)
 
     QString m_docName;
     QThread *m_workingThread = nullptr;
+    QAction *m_blocksEditMenuAction = nullptr;
+    QMenu *m_standardEditMenu = nullptr;
+    MainWindow *m_mainWindow;
     EditorStuff m_editor;
     QHash<MD::Item *, Block *> m_hash;
     MD::Parser m_parser;

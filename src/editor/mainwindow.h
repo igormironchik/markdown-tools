@@ -216,7 +216,10 @@ protected:
     void dropEvent(QDropEvent *event) override;
 
 protected:
+    friend class BlocksPane;
+
     QAction *refreshAction() const;
+    MainWindowPrivate *pimpl() const;
 
 private:
     Q_DISABLE_COPY(MainWindow)
