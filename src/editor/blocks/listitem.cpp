@@ -5,8 +5,8 @@
 
 // md-editor include.
 #include "listitem.h"
-#include "utils.h"
 #include "itemreplacer.h"
+#include "utils.h"
 
 // Qt include.
 #include <QHBoxLayout>

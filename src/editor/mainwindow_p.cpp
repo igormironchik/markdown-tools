@@ -381,7 +381,8 @@ void MainWindowPrivate::initUi()
     m_tabAction->setShortcut(MainWindow::tr("Tab"));
     m_tabAction->setShortcutContext(Qt::WidgetShortcut);
     QObject::connect(m_tabAction, &QAction::triggered, m_q, [this]() {
-        qApp->postEvent(this->m_editor, new QKeyEvent(QEvent::KeyPress, Qt::Key_Tab, Qt::NoModifier));
+        qApp->postEvent(this->m_q->isTextEditingMode() ? this->m_editor : this->m_pane->editor(),
+                        new QKeyEvent(QEvent::KeyPress, Qt::Key_Tab, Qt::NoModifier));
     });
     m_formatMenu->addAction(m_tabAction);
 
@@ -389,7 +390,8 @@ void MainWindowPrivate::initUi()
     m_backtabAction->setShortcut(MainWindow::tr("Shift+Tab"));
     m_backtabAction->setShortcutContext(Qt::WidgetShortcut);
     QObject::connect(m_backtabAction, &QAction::triggered, m_q, [this]() {
-        qApp->postEvent(this->m_editor, new QKeyEvent(QEvent::KeyPress, Qt::Key_Backtab, Qt::NoModifier));
+        qApp->postEvent(this->m_q->isTextEditingMode() ? this->m_editor : this->m_pane->editor(),
+                        new QKeyEvent(QEvent::KeyPress, Qt::Key_Backtab, Qt::NoModifier));
     });
     m_formatMenu->addAction(m_backtabAction);
 

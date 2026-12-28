@@ -7,12 +7,12 @@
 #include "blockspane.h"
 #include "../editor.h"
 #include "../find.h"
-#include "blockscollector.h"
-#include "const.h"
-#include "utils.h"
-#include "tablecell.h"
 #include "../mainwindow.h"
 #include "../mainwindow_p.h"
+#include "blockscollector.h"
+#include "const.h"
+#include "tablecell.h"
+#include "utils.h"
 
 // md-pdf-lib include.
 #include <md-pdf-lib/src/utils.h>
@@ -20,6 +20,7 @@
 // Qt include.
 #include <QApplication>
 #include <QDir>
+#include <QMenu>
 #include <QScopedValueRollback>
 #include <QSpacerItem>
 #include <QStackedWidget>
@@ -27,7 +28,6 @@
 #include <QTextDocument>
 #include <QThread>
 #include <QVBoxLayout>
-#include <QMenu>
 
 namespace MdEditor
 {

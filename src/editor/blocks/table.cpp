@@ -16,7 +16,6 @@
 // Qt include.
 #include <QGridLayout>
 #include <QPainter>
-#include <QPainter>
 
 namespace MdEditor
 {
@@ -35,7 +34,8 @@ public:
 
     ~Overlay() override = default;
 
-    void setEdges(bool right, bool bottom)
+    void setEdges(bool right,
+                  bool bottom)
     {
         m_right = right;
         m_bottom = bottom;
@@ -98,7 +98,8 @@ Table::Table(const Settings &s,
             pane)
     , m_t(t)
     , m_layout(new QGridLayout(this))
-    , m_overlay(new Overlay(s, this))
+    , m_overlay(new Overlay(s,
+                            this))
 {
     m_layout->setContentsMargins(0, 0, 0, 0);
     m_layout->setSpacing(0);
@@ -202,10 +203,7 @@ void Table::applyEdits(QHash<MD::Item *,
             mdTableCell->setItems(items);
 
             BlocksCollector c;
-            c.collect(settings(),
-                      editor().m_cell,
-                      p,
-                      workingThread());
+            c.collect(settings(), editor().m_cell, p, workingThread());
 
             m_layout->removeWidget(m_overlay);
             m_overlay->clearWidget(editor().m_editorPane);
