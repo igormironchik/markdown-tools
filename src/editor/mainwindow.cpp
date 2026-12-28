@@ -787,11 +787,13 @@ void MainWindow::onPinPreviewEditor(bool checked)
     m_d->m_editor->setPreviewFollowEditor(checked);
 }
 
-void MainWindow::showMarkdownStandard(QTextCursor c)
+void MainWindow::showMarkdownStandard()
 {
+    auto editor = (isTextEditingMode() ? m_d->m_editor : m_d->m_pane->editor());
+    auto c = editor->textCursor();
     auto b = c.block();
 
-    const auto items = m_d->m_editor->syntaxHighlighter().findFirstInCache(
+    const auto items = editor->syntaxHighlighter().findFirstInCache(
         {c.positionInBlock(), b.blockNumber(), c.positionInBlock(), b.blockNumber()});
 
     bool inlineSpan = false;
@@ -942,11 +944,6 @@ void MainWindow::showMarkdownStandard(QTextCursor c)
     dlg.exec();
 }
 
-void MainWindow::onMarkdownStandardHelp()
-{
-    showMarkdownStandard(m_d->m_editor->textCursor());
-}
-
 void checkForUpdates(QPromise<Update> &promise,
                      const QString &currentVersion)
 {
@@ -1077,6 +1074,7 @@ void MainWindow::enableTextEditingActions(bool on)
     m_d->m_cursorPosLabel->setVisible(on);
     m_d->m_editBlocksMenuAction->setVisible(!on);
     m_d->m_editBlocksMenuAction->setEnabled(!on);
+    m_d->m_mdStandardAction->setEnabled(on);
 }
 
 void MainWindow::onModeChange()

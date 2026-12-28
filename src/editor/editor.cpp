@@ -1308,8 +1308,7 @@ void Editor::contextMenuEvent(QContextMenuEvent *event)
 {
     auto menu = createStandardContextMenu(event->pos());
 
-    auto posCursor = cursorForPosition(event->pos());
-    auto c = posCursor;
+    auto c = cursorForPosition(event->pos());
     const auto line = c.block().blockNumber();
     const auto pos = c.position() - c.block().position();
 
@@ -1357,8 +1356,8 @@ void Editor::contextMenuEvent(QContextMenuEvent *event)
                                                   : QStringLiteral(":/pics/icon_24x24.png"))),
                     MainWindow::tr("Extract from the standard"),
                     this,
-                    [posCursor, this]() {
-                        this->m_d->m_mainWindow->showMarkdownStandard(posCursor);
+                    [this]() {
+                        this->m_d->m_mainWindow->showMarkdownStandard();
                     });
 
     menu->addSeparator();

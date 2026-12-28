@@ -240,14 +240,18 @@ void BlocksPane::hideEditor()
 
         updateGeometry();
         setUpdatesEnabled(true);
+
+        m_mainWindow->pimpl()->m_mdStandardAction->setEnabled(false);
     }
 }
 
 void BlocksPane::initEditMenu()
 {
-    if (m_editor.m_editorPane->parent() == this) {
+    if (!m_editor.m_editorPane->isVisible()) {
         return;
     }
+
+    m_mainWindow->pimpl()->m_mdStandardAction->setEnabled(true);
 
     if (m_standardEditMenu) {
         m_standardEditMenu->deleteLater();

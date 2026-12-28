@@ -56,7 +56,7 @@ public Q_SLOTS:
     //! Set startup state.
     void setStartupState(const MdEditor::StartupState &st);
     //! Show the extract from Markdown Standard for the cursor.
-    void showMarkdownStandard(QTextCursor c);
+    void showMarkdownStandard();
     //! Read configuration.
     void readCfg();
 
@@ -120,7 +120,6 @@ private Q_SLOTS:
     void onEditorScrolled(int);
     void scrollToCursor();
     void onPinPreviewEditor(bool checked);
-    void onMarkdownStandardHelp();
     void onCheckForUpdates();
     void onCheckForUpdatesFinished();
     void onAddUpdatesButton();
