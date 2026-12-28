@@ -367,7 +367,8 @@ private:
 struct EditorPrivate {
     explicit EditorPrivate(Editor *parent,
                            MainWindow *mainWindow,
-                           QStringListModel *tocModel)
+                           QStringListModel *tocModel,
+                           Editor::Mode mode)
         : m_q(parent)
         , m_mainWindow(mainWindow)
         , m_tocModel(tocModel)
@@ -386,6 +387,7 @@ struct EditorPrivate {
                                        16,
                                        m_q))
         , m_parser(new DataParser(m_diagram))
+        , m_mode(mode)
     {
         m_parser->moveToThread(m_parsingThread);
         m_q->setMouseTracking(true);
@@ -696,6 +698,8 @@ struct EditorPrivate {
     qsizetype m_startEmoji = -1;
     //! End emoji pos.
     qsizetype m_endEmoji = -1;
+    //! Editor mode.
+    Editor::Mode m_mode;
 }; // struct EditorPrivate
 
 //
@@ -704,11 +708,13 @@ struct EditorPrivate {
 
 Editor::Editor(QWidget *parent,
                MainWindow *mainWindow,
-               QStringListModel *tocModel)
+               QStringListModel *tocModel,
+               Mode mode)
     : QPlainTextEdit(parent)
     , m_d(new EditorPrivate(this,
                             mainWindow,
-                            tocModel))
+                            tocModel,
+                            mode))
 {
     m_d->initUi();
 }
@@ -1360,8 +1366,10 @@ void Editor::contextMenuEvent(QContextMenuEvent *event)
                         this->m_d->m_mainWindow->showMarkdownStandard();
                     });
 
-    menu->addSeparator();
-    menu->addAction(m_d->m_mainWindow->refreshAction());
+    if (m_d->m_mode == Mode::WithWebPreview) {
+        menu->addSeparator();
+        menu->addAction(m_d->m_mainWindow->refreshAction());
+    }
 
     auto action = menu->exec(event->globalPos());
 

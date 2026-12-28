@@ -105,9 +105,18 @@ Q_SIGNALS:
                             QString>);
 
 public:
+    //! Mode of the editor.
+    enum class Mode {
+        //! Standalone.
+        Alone,
+        //! In a bundle with Web preview.
+        WithWebPreview
+    };
+
     Editor(QWidget *parent,
            MainWindow *mainWindow,
-           QStringListModel *tocModel);
+           QStringListModel *tocModel,
+           Mode mode = Mode::WithWebPreview);
     ~Editor() override;
 
     //! Set document file name.

@@ -56,7 +56,7 @@ BlocksPane::BlocksPane(const Settings &s,
     m_workingThread->start();
 
     m_editor.m_editorPane = new QWidget(this);
-    m_editor.m_editor = new Editor(m_editor.m_editorPane, mainWindow, tocModel);
+    m_editor.m_editor = new Editor(m_editor.m_editorPane, mainWindow, tocModel, Editor::Mode::Alone);
     m_editor.m_editor->setMinimumHeight(150);
     m_editor.m_find = new Find(mainWindow, m_editor.m_editor, m_editor.m_editorPane);
 
