@@ -112,6 +112,8 @@ void BlocksPane::updateFont(const QFont &f)
     Block::updateFont(f);
 
     childrenLayout()->setSpacing(spacingBetweenBlocks(f));
+
+    setFont(f);
 }
 
 Find *BlocksPane::find() const
