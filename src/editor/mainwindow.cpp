@@ -1194,7 +1194,11 @@ void MainWindow::onGoToLine(bool)
 
 void MainWindow::onNextMisspelled()
 {
-    m_d->m_editor->onNextMisspelled();
+    if (isTextEditingMode()) {
+        m_d->m_editor->onNextMisspelled();
+    } else {
+        m_d->m_pane->editor()->onNextMisspelled();
+    }
 }
 
 void MainWindow::onMisspelledFount(bool found)
@@ -1576,6 +1580,7 @@ void MainWindow::readCfg()
 
     s.beginGroup(s_spelling);
     m_d->m_editor->enableSpellingCheck(s.value(s_enabled, m_d->m_editor->settings().m_enableSpelling).toBool());
+    m_d->m_pane->editor()->enableSpellingCheck(m_d->m_editor->settings().m_enableSpelling);
     s.endGroup();
 
     MdPdf::PluginsCfg pluginsCfg;

@@ -77,6 +77,8 @@ BlocksPane::BlocksPane(const Settings &s,
     m_editor.m_editor->applySettings(s);
     m_editor.m_editor->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Maximum);
 
+    connect(m_editor.m_editor, &Editor::cursorPositionChanged, this, &BlocksPane::initEditMenu);
+
     auto sp = QSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
     sp.setHeightForWidth(true);
     setSizePolicy(sp);
@@ -110,7 +112,7 @@ void BlocksPane::init()
 
     Block::init();
 
-    m_editor.m_editor->applySettings(settings());
+    m_editor.m_editor->applySettings(settings(), true);
 
     update();
 }
@@ -243,6 +245,10 @@ void BlocksPane::hideEditor()
 
 void BlocksPane::initEditMenu()
 {
+    if (m_editor.m_editorPane->parent() == this) {
+        return;
+    }
+
     if (m_standardEditMenu) {
         m_standardEditMenu->deleteLater();
         m_standardEditMenu = nullptr;
@@ -268,8 +274,6 @@ void BlocksPane::initEditMenu()
     m_mainWindow->pimpl()->m_formatMenu->menuAction()->setEnabled(true);
     m_mainWindow->pimpl()->m_tabAction->setEnabled(c.hasSelection());
     m_mainWindow->pimpl()->m_backtabAction->setEnabled(c.hasSelection());
-
-    connect(m_editor.m_editor, &Editor::cursorPositionChanged, this, &BlocksPane::initEditMenu);
 }
 
 void BlocksPane::deinitEditMenu()
@@ -289,8 +293,6 @@ void BlocksPane::deinitEditMenu()
 
     m_mainWindow->pimpl()->m_formatMenu->menuAction()->setVisible(false);
     m_mainWindow->pimpl()->m_formatMenu->menuAction()->setEnabled(false);
-
-    disconnect(m_editor.m_editor, &Editor::cursorPositionChanged, this, &BlocksPane::initEditMenu);
 }
 
 void BlocksPane::onEditMenuActionTriggered(QAction *action)

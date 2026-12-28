@@ -344,8 +344,6 @@ void MainWindowPrivate::initUi()
     m_editMenuAction = m_q->menuBar()->addAction(MainWindow::tr("&Edit"));
 
     m_editBlocksMenuAction = m_q->menuBar()->addAction(MainWindow::tr("&Edit"));
-    m_blocksEditMenu = new QMenu(m_q->menuBar());
-    m_editBlocksMenuAction->setMenu(m_blocksEditMenu);
     m_editBlocksMenuAction->setVisible(false);
     m_editBlocksMenuAction->setEnabled(false);
 
@@ -355,7 +353,6 @@ void MainWindowPrivate::initUi()
                     m_q);
     m_toggleFindAction->setShortcut(MainWindow::tr("Ctrl+F"));
     m_q->addAction(m_toggleFindAction);
-    m_blocksEditMenu->addAction(m_toggleFindAction);
 
     m_toggleFindWebAction =
         new QAction(QIcon::fromTheme(QStringLiteral("edit-find"), QIcon(QStringLiteral(":/res/img/edit-find.png"))),
@@ -607,6 +604,7 @@ void MainWindowPrivate::initUi()
     QObject::connect(m_editor, &Editor::ready, m_q, &MainWindow::onTextChanged);
     QObject::connect(m_editor, &Editor::mermaidReady, m_q, &MainWindow::onMermaidReady);
     QObject::connect(m_editor, &Editor::misspelled, m_q, &MainWindow::onMisspelledFount);
+    QObject::connect(m_pane->editor(), &Editor::misspelled, m_q, &MainWindow::onMisspelledFount);
     QObject::connect(m_editor, &Editor::lineHovered, m_q, &MainWindow::onLineHovered);
     QObject::connect(m_editor,
                      &Editor::lineNumberContextMenuRequested,
@@ -647,6 +645,8 @@ void MainWindowPrivate::initUi()
     m_updateWatcher = new QFutureWatcher<Update>(m_q);
 
     QObject::connect(m_updateWatcher, &QFutureWatcher<Update>::finished, m_q, &MainWindow::onCheckForUpdatesFinished);
+
+    m_pane->deinitEditMenu();
 
     m_q->updateWindowTitle();
 }
