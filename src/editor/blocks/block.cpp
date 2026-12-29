@@ -103,6 +103,22 @@ QString Block::prepareEdits(QString md)
     return md;
 }
 
+void processHeading(QSharedPointer<MD::Document> doc,
+                    QSharedPointer<MD::Item> item)
+{
+    if (item->type() == MD::ItemType::Heading) {
+        auto headings = doc->labeledHeadings();
+
+        const auto h = item.staticCast<MD::Heading>();
+
+        for (const auto &l : std::as_const(h->labelVariants())) {
+            headings.insert(l, h);
+        }
+
+        doc->setLabeledHeadings(headings);
+    }
+}
+
 void Block::applyEdits(QHash<MD::Item *,
                              Block *> &hash,
                        QSharedPointer<MD::Document> collectFrom,
@@ -113,6 +129,7 @@ void Block::applyEdits(QHash<MD::Item *,
 
         if (p.first && p.second > -1) {
             for (auto i = 2; i < collectFrom->items().size(); ++i) {
+                processHeading(document(), collectFrom->items().at(i));
                 p.first->insertItem(++p.second, collectFrom->items().at(i));
             }
 

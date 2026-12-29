@@ -88,7 +88,7 @@ struct MainWindowPrivate {
                                       bool skipRtl = false);
 
     //! Populate ToC tree view.
-    void initMarkdownMenu();
+    void initMarkdownMenu(bool necessarily = false);
 
     //! Run function when editor will be ready.
     template<class Func>

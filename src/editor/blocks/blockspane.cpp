@@ -337,7 +337,7 @@ void BlocksPane::hideEditor()
         setUpdatesEnabled(true);
 
         m_mainWindow->pimpl()->m_mdStandardAction->setEnabled(false);
-        m_mainWindow->pimpl()->initMarkdownMenu();
+        m_mainWindow->pimpl()->initMarkdownMenu(true);
     }
 }
 

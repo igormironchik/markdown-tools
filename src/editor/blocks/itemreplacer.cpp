@@ -24,9 +24,39 @@ inline bool isBlock(MD::Item *item)
     }
 }
 
+void processHeading(QSharedPointer<MD::Document> doc,
+                    MD::Item *oldItem,
+                    QSharedPointer<MD::Item> item)
+{
+    if (oldItem->type() == MD::ItemType::Heading) {
+        const auto h = static_cast<MD::Heading *>(oldItem);
+
+        auto headings = doc->labeledHeadings();
+
+        for (const auto &l : std::as_const(h->labelVariants())) {
+            const auto it = headings.find(l);
+
+            if (it != headings.end()) {
+                headings.remove(it.key());
+            }
+        }
+
+        if (item->type() == MD::ItemType::Heading) {
+            const auto h = item.staticCast<MD::Heading>();
+
+            for (const auto &l : std::as_const(h->labelVariants())) {
+                headings.insert(l, h);
+            }
+        }
+
+        doc->setLabeledHeadings(headings);
+    }
+}
+
 std::pair<MD::Block *,
           qsizetype>
-replace(QSharedPointer<MD::Item> item,
+replace(QSharedPointer<MD::Document> doc,
+        QSharedPointer<MD::Item> item,
         MD::Item *oldItem,
         QSharedPointer<MD::Item> newItem)
 {
@@ -39,6 +69,8 @@ replace(QSharedPointer<MD::Item> item,
 
         for (auto it = items.begin(), last = items.end(); it != last; ++it) {
             if (it->get() == oldItem) {
+                processHeading(doc, oldItem, newItem);
+
                 *it = newItem;
 
                 block->setItems(items);
@@ -46,7 +78,7 @@ replace(QSharedPointer<MD::Item> item,
                 return std::make_pair(block.get(), i);
             }
 
-            auto p = replace(*it, oldItem, newItem);
+            auto p = replace(doc, *it, oldItem, newItem);
 
             if (p.first) {
                 return p;
@@ -71,6 +103,8 @@ replace(QSharedPointer<MD::Document> doc,
 
     for (auto it = items.begin(), last = items.end(); it != last; ++it) {
         if (it->get() == oldItem) {
+            processHeading(doc, oldItem, newItem);
+
             *it = newItem;
 
             doc->setItems(items);
@@ -78,7 +112,7 @@ replace(QSharedPointer<MD::Document> doc,
             return std::make_pair(doc.get(), i);
         }
 
-        auto p = replace(*it, oldItem, newItem);
+        auto p = replace(doc, *it, oldItem, newItem);
 
         if (p.first) {
             return p;
@@ -88,7 +122,7 @@ replace(QSharedPointer<MD::Document> doc,
     }
 
     for (auto it = doc->footnotesMap().begin(), last = doc->footnotesMap().end(); it != last; ++it) {
-        auto p = replace(it.value().footnote(), oldItem, newItem);
+        auto p = replace(doc, it.value().footnote(), oldItem, newItem);
 
         if (p.first) {
             return p;
