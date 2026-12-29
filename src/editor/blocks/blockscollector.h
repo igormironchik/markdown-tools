@@ -81,7 +81,8 @@ public:
 private:
     void processFootnotes();
     void processRefs(QSharedPointer<MD::Document> doc,
-                     const QString &wd);
+                     const QString &wd,
+                     bool excludeDupl);
 
 protected:
     void onAddLineEnding() override;

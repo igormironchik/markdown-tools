@@ -188,7 +188,7 @@ void BlocksCollector::collect(QHash<MD::Item *,
 
     processFootnotes();
 
-    processRefs(collectFrom, wd);
+    processRefs(collectFrom, wd, true);
 }
 
 void BlocksCollector::collect(const Settings &settings,
@@ -245,31 +245,44 @@ void BlocksCollector::processFootnotes()
 }
 
 void BlocksCollector::processRefs(QSharedPointer<MD::Document> doc,
-                                  const QString &wd)
+                                  const QString &wd,
+                                  bool excludeDupl)
 {
     if (!doc->labeledLinks().isEmpty()) {
+        QSet<QString> ids;
+
         if (m_pane->linkRefsCount() == 0) {
             m_pane->appendBlock(
                 new FootnotesLine(*m_settings, m_workingThread, false, *m_editor, m_pane, m_doc, m_pane, m_pane));
         }
 
         for (auto it = doc->labeledLinks().cbegin(), last = doc->labeledLinks().cend(); it != last; ++it) {
-            auto ref = new LinkRef(wd,
-                                   *m_settings,
-                                   it.value().get(),
-                                   m_workingThread,
-                                   *m_editor,
-                                   m_pane,
-                                   m_doc,
-                                   m_pane,
-                                   m_pane);
+            if (!ids.contains(it.key())) {
+                ids.insert(it.key());
 
-            m_hash->insert(it.value().get(), ref);
+                auto lit = m_doc->labeledLinks().find(it.key());
 
-            m_pane->appendLinkRef(ref);
+                if (excludeDupl && lit != m_doc->labeledLinks().cend()) {
+                    continue;
+                }
 
-            if (m_doc->labeledLinks().find(it.key()) == m_doc->labeledLinks().cend()) {
-                m_doc->insertLabeledLink(it.key(), it.value());
+                if (lit == m_doc->labeledLinks().cend()) {
+                    m_doc->insertLabeledLink(it.key(), it.value());
+                }
+
+                auto ref = new LinkRef(wd,
+                                       *m_settings,
+                                       it.value().get(),
+                                       m_workingThread,
+                                       *m_editor,
+                                       m_pane,
+                                       m_doc,
+                                       m_pane,
+                                       m_pane);
+
+                m_hash->insert(it.value().get(), ref);
+
+                m_pane->appendLinkRef(ref);
             }
         }
     }
@@ -297,7 +310,7 @@ void BlocksCollector::collect(QHash<MD::Item *,
 
     processFootnotes();
 
-    processRefs(m_doc, wd);
+    processRefs(m_doc, wd, false);
 }
 
 void BlocksCollector::collect(QHash<MD::Item *,
