@@ -9,6 +9,10 @@
 #include "../settings.h"
 #include "block.h"
 
+QT_BEGIN_NAMESPACE
+class QScrollArea;
+QT_END_NAMESPACE
+
 namespace MdEditor
 {
 
@@ -28,7 +32,7 @@ public:
     BlocksPane(const Settings &s,
                MainWindow *mainWindow,
                QStringListModel *tocModel,
-               QWidget *parent);
+               QScrollArea *parent);
     ~BlocksPane() override;
 
     //! \return Current file name.
@@ -62,6 +66,7 @@ public Q_SLOTS:
     void onEditMenuActionTriggered(QAction *action);
     void initEditMenu();
     void deinitEditMenu();
+    void scrollTo(const QString &label);
 
 private:
     Q_DISABLE_COPY(BlocksPane)
@@ -73,6 +78,7 @@ private:
     MainWindow *m_mainWindow = nullptr;
     Block *m_lastFootnote = nullptr;
     Block *m_lastLinkRef = nullptr;
+    QScrollArea *m_scroll = nullptr;
     EditorStuff m_editor;
     QHash<MD::Item *, Block *> m_hash;
     MD::Parser m_parser;

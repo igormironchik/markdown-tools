@@ -23,6 +23,8 @@
 #include <QDir>
 #include <QMenu>
 #include <QScopedValueRollback>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSpacerItem>
 #include <QStackedWidget>
 #include <QTextBlock>
@@ -40,7 +42,7 @@ namespace MdEditor
 BlocksPane::BlocksPane(const Settings &s,
                        MainWindow *mainWindow,
                        QStringListModel *tocModel,
-                       QWidget *parent)
+                       QScrollArea *parent)
     : Block(s,
             false,
             nullptr,
@@ -51,6 +53,7 @@ BlocksPane::BlocksPane(const Settings &s,
             this)
     , m_workingThread(new QThread(this))
     , m_mainWindow(mainWindow)
+    , m_scroll(parent)
 {
     setContentsMargins(s_margin, s_margin, s_margin, s_margin);
 
@@ -334,6 +337,7 @@ void BlocksPane::hideEditor()
         setUpdatesEnabled(true);
 
         m_mainWindow->pimpl()->m_mdStandardAction->setEnabled(false);
+        m_mainWindow->pimpl()->initMarkdownMenu();
     }
 }
 
@@ -389,6 +393,23 @@ void BlocksPane::deinitEditMenu()
 
     m_mainWindow->pimpl()->m_formatMenu->menuAction()->setVisible(false);
     m_mainWindow->pimpl()->m_formatMenu->menuAction()->setEnabled(false);
+}
+
+void BlocksPane::scrollTo(const QString &label)
+{
+    const auto it = m_doc->labeledHeadings().find(label);
+
+    if (it != m_doc->labeledHeadings().cend()) {
+        if(m_hash.contains(it.value().get())) {
+            const auto w = m_hash[it.value().get()];
+            const auto pos = w->mapTo(m_scroll->widget(), w->rect().topLeft());
+
+            if (QScrollBar* vBar = m_scroll->verticalScrollBar()) {
+                const auto v = pos.y() - m_scroll->viewport()->height() / 2;
+                vBar->setValue(v);
+            }
+        }
+    }
 }
 
 void BlocksPane::onEditMenuActionTriggered(QAction *action)

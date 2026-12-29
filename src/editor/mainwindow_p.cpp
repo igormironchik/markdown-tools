@@ -712,8 +712,10 @@ StringDataVec MainWindowPrivate::paragraphToMenuText(MD::Paragraph *p,
 
 void MainWindowPrivate::initMarkdownMenu()
 {
-    if (m_tocDoc != m_editor->currentDoc()) {
-        m_tocDoc = m_editor->currentDoc();
+    const auto doc = (m_q->isTextEditingMode() ? m_editor->currentDoc() : m_pane->document());
+
+    if (m_tocDoc != doc) {
+        m_tocDoc = doc;
 
         TocStringLevelVec newToc;
 

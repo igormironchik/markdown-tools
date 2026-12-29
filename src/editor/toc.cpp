@@ -78,10 +78,12 @@ TocData::TocData(const StringDataVec &t,
                  int v,
                  const QString &shortId,
                  const QString &id,
+                 const QString &label,
                  TocData *p)
     : m_text(t)
     , m_id(id)
     , m_shortId(shortId)
+    , m_label(label)
     , m_line(l)
     , m_level(v)
     , m_parent(p)
@@ -175,7 +177,7 @@ void TocModel::addTopLevelItem(const StringDataVec &text,
 {
     beginInsertRows(QModelIndex(), m_d->m_data.size(), m_d->m_data.size());
     m_d->m_data.push_back(
-        std::make_shared<TocData>(text, line, level, m_d->labelToShortId(label), m_d->labelToId(label)));
+        std::make_shared<TocData>(text, line, level, m_d->labelToShortId(label), m_d->labelToId(label), label));
     endInsertRows();
 }
 
@@ -189,7 +191,7 @@ void TocModel::addChildItem(const QModelIndex &parent,
 
     beginInsertRows(parent, data->m_children.size(), data->m_children.size());
     data->m_children.push_back(
-        std::make_shared<TocData>(text, line, level, m_d->labelToShortId(label), m_d->labelToId(label), data));
+        std::make_shared<TocData>(text, line, level, m_d->labelToShortId(label), m_d->labelToId(label), label, data));
     endInsertRows();
 }
 
@@ -248,6 +250,11 @@ int TocModel::level(const QModelIndex &index) const
 int TocModel::lineNumber(const QModelIndex &index) const
 {
     return static_cast<TocData *>(index.internalPointer())->m_line;
+}
+
+const QString &TocModel::label(const QModelIndex &index) const
+{
+    return static_cast<TocData *>(index.internalPointer())->m_label;
 }
 
 StringDataVec &TocModel::stringData(const QModelIndex &index) const

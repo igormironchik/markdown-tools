@@ -2470,17 +2470,23 @@ void MainWindow::onChangeColors()
 
 void MainWindow::onTocClicked(const QModelIndex &index)
 {
-    auto c = m_d->m_editor->textCursor();
+    if (isTextEditingMode()) {
+        auto c = m_d->m_editor->textCursor();
 
-    c.setPosition(m_d->m_editor->document()
-                      ->findBlockByNumber(m_d->m_tocModel->lineNumber(m_d->m_filterTocModel->mapToSource(index)))
-                      .position());
+        c.setPosition(m_d->m_editor->document()
+                          ->findBlockByNumber(m_d->m_tocModel->lineNumber(m_d->m_filterTocModel->mapToSource(index)))
+                          .position());
 
-    m_d->m_editor->setTextCursor(c);
+        m_d->m_editor->setTextCursor(c);
 
-    m_d->m_editor->ensureCursorVisible();
+        m_d->m_editor->ensureCursorVisible();
 
-    m_d->m_editor->setFocus();
+        m_d->m_editor->setFocus();
+    } else {
+        const auto l = m_d->m_tocModel->label(m_d->m_filterTocModel->mapToSource(index));
+
+        m_d->m_pane->scrollTo(l);
+    }
 }
 
 void MainWindow::showOrHideTabs()

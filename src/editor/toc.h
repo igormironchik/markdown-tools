@@ -101,6 +101,7 @@ struct TocData {
             int v,
             const QString &shortId,
             const QString &id,
+            const QString &label,
             TocData *p = nullptr);
 
     //! \return COncatenated text.
@@ -112,6 +113,8 @@ struct TocData {
     QString m_id;
     //! Short ID.
     QString m_shortId;
+    //! Original label.
+    QString m_label;
     //! Line number.
     long long int m_line = -1;
     //! Heading level.
@@ -162,6 +165,8 @@ public:
     int level(const QModelIndex &index) const;
     //! \return Line number.
     int lineNumber(const QModelIndex &index) const;
+    //! \return Original label.
+    const QString &label(const QModelIndex &index) const;
     //! \return String data.
     StringDataVec &stringData(const QModelIndex &index) const;
     //! \return ID.
