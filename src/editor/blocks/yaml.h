@@ -61,6 +61,7 @@ void createYaml(const Settings &s,
                 const EditorStuff &editor,
                 QSharedPointer<MD::Document> doc,
                 qsizetype &idx,
-                BlocksPane *pane);
+                BlocksPane *pane,
+                const QString &wd);
 
 } /* namespace MdEditor */

@@ -42,7 +42,8 @@ public:
                  QSharedPointer<MD::Document> doc,
                  BlocksPane *pane,
                  QThread *workingThread,
-                 const EditorStuff &editor);
+                 const EditorStuff &editor,
+                 const QString &wd);
 
     //! Collect blocks.
     void collect(QHash<MD::Item *,
@@ -54,7 +55,8 @@ public:
                  QThread *workingThread,
                  const EditorStuff &editor,
                  QSharedPointer<MD::Document> collectFrom,
-                 qsizetype idx);
+                 qsizetype idx,
+                 const QString &wd);
 
     //! Collect blocks.
     void collect(QHash<MD::Item *,
@@ -66,17 +68,20 @@ public:
                  bool skipTopLevel,
                  bool useHandle,
                  const EditorStuff &editor,
-                 QSharedPointer<MD::Document> doc);
+                 QSharedPointer<MD::Document> doc,
+                 const QString &wd);
 
     //! Collect blocks.
     void collect(const Settings &settings,
                  TableCell *parent,
                  MD::Paragraph *p,
-                 QThread *workingThread);
+                 QThread *workingThread,
+                 const QString &wd);
 
 private:
     void processFootnotes();
-    void processRefs(QSharedPointer<MD::Document> doc);
+    void processRefs(QSharedPointer<MD::Document> doc,
+                     const QString &wd);
 
 protected:
     void onAddLineEnding() override;
@@ -122,6 +127,7 @@ private:
     QHash<MD::Item *, Block *> *m_hash = nullptr;
     QSharedPointer<MD::Document> m_doc;
     qsizetype m_idx = -1;
+    QString m_wd;
 }; // class BlocksCollector
 
 } /* namespace MdEditor */

@@ -184,7 +184,8 @@ QString Table::prepareEdits(QString md)
 
 void Table::applyEdits(QHash<MD::Item *,
                              Block *> &,
-                       QSharedPointer<MD::Document> collectFrom)
+                       QSharedPointer<MD::Document> collectFrom,
+                       const QString &wd)
 {
     if (collectFrom->items().size() == 2 && collectFrom->items().at(1)->type() == MD::ItemType::Paragraph) {
         if (editor().m_cell) {
@@ -203,7 +204,7 @@ void Table::applyEdits(QHash<MD::Item *,
             mdTableCell->setItems(items);
 
             BlocksCollector c;
-            c.collect(settings(), editor().m_cell, p, workingThread());
+            c.collect(settings(), editor().m_cell, p, workingThread(), wd);
 
             m_layout->removeWidget(m_overlay);
             m_overlay->clearWidget(editor().m_editorPane);

@@ -62,7 +62,8 @@ protected:
     QString prepareEdits(QString md) override;
     void applyEdits(QHash<MD::Item *,
                           Block *> &hash,
-                    QSharedPointer<MD::Document> collectFrom) override;
+                    QSharedPointer<MD::Document> collectFrom,
+                    const QString &wd) override;
 
 private:
     Q_DISABLE_COPY(Table)

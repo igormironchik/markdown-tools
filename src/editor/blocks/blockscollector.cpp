@@ -171,7 +171,8 @@ void BlocksCollector::collect(QHash<MD::Item *,
                               QThread *workingThread,
                               const EditorStuff &editor,
                               QSharedPointer<MD::Document> collectFrom,
-                              qsizetype idx)
+                              qsizetype idx,
+                              const QString &wd)
 {
     m_pane = pane;
     m_workingThread = workingThread;
@@ -181,18 +182,20 @@ void BlocksCollector::collect(QHash<MD::Item *,
     m_hash = &hash;
     m_stack.push(parent);
     m_idx = idx;
+    m_wd = wd;
 
     MD::Visitor::process(collectFrom);
 
     processFootnotes();
 
-    processRefs(collectFrom);
+    processRefs(collectFrom, wd);
 }
 
 void BlocksCollector::collect(const Settings &settings,
                               TableCell *parent,
                               MD::Paragraph *p,
-                              QThread *workingThread)
+                              QThread *workingThread,
+                              const QString &wd)
 {
     m_pane = nullptr;
     m_workingThread = workingThread;
@@ -201,6 +204,7 @@ void BlocksCollector::collect(const Settings &settings,
     m_hash = nullptr;
     m_stack.push(parent);
     m_skipTopLevel = true;
+    m_wd = wd;
 
     onParagraph(p, false, false);
 }
@@ -240,7 +244,8 @@ void BlocksCollector::processFootnotes()
     }
 }
 
-void BlocksCollector::processRefs(QSharedPointer<MD::Document> doc)
+void BlocksCollector::processRefs(QSharedPointer<MD::Document> doc,
+                                  const QString &wd)
 {
     if (!doc->labeledLinks().isEmpty()) {
         if (m_pane->linkRefsCount() == 0) {
@@ -249,7 +254,8 @@ void BlocksCollector::processRefs(QSharedPointer<MD::Document> doc)
         }
 
         for (auto it = doc->labeledLinks().cbegin(), last = doc->labeledLinks().cend(); it != last; ++it) {
-            auto ref = new LinkRef(*m_settings,
+            auto ref = new LinkRef(wd,
+                                   *m_settings,
                                    it.value().get(),
                                    m_workingThread,
                                    *m_editor,
@@ -275,7 +281,8 @@ void BlocksCollector::collect(QHash<MD::Item *,
                               QSharedPointer<MD::Document> doc,
                               BlocksPane *pane,
                               QThread *workingThread,
-                              const EditorStuff &editor)
+                              const EditorStuff &editor,
+                              const QString &wd)
 {
     m_pane = pane;
     m_workingThread = workingThread;
@@ -284,12 +291,13 @@ void BlocksCollector::collect(QHash<MD::Item *,
     m_editor = &editor;
     m_hash = &hash;
     m_hash->clear();
+    m_wd = wd;
 
     MD::Visitor::process(m_doc);
 
     processFootnotes();
 
-    processRefs(m_doc);
+    processRefs(m_doc, wd);
 }
 
 void BlocksCollector::collect(QHash<MD::Item *,
@@ -301,7 +309,8 @@ void BlocksCollector::collect(QHash<MD::Item *,
                               bool skipTopLevel,
                               bool useHandle,
                               const EditorStuff &editor,
-                              QSharedPointer<MD::Document> doc)
+                              QSharedPointer<MD::Document> doc,
+                              const QString &wd)
 {
     m_settings = &settings;
     m_doc = doc;
@@ -313,6 +322,7 @@ void BlocksCollector::collect(QHash<MD::Item *,
     m_hash->clear();
     m_skipTopLevel = skipTopLevel;
     m_useHandle = useHandle;
+    m_wd = wd;
 
     if (static_cast<int>(block->type()) >= static_cast<int>(MD::ItemType::UserDefined)) {
         onUserDefined(block);
@@ -700,7 +710,7 @@ void BlocksCollector::onYamlHeader(MD::YAMLHeader *h)
 
     auto parent = m_stack.isEmpty() ? m_pane : m_stack.top();
 
-    createYaml(*m_settings, h, parent, m_workingThread, *m_editor, m_doc, m_idx, m_pane);
+    createYaml(*m_settings, h, parent, m_workingThread, *m_editor, m_doc, m_idx, m_pane, m_wd);
 
     m_hash->insert(h, parent->childrenBlocks().back());
 }

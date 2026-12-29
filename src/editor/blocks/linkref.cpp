@@ -16,11 +16,26 @@
 namespace MdEditor
 {
 
+inline QString linkId(QString id,
+                      const QString &wd)
+{
+    auto i = id.indexOf(wd);
+    --i;
+
+    if (i > 0) {
+        id.remove(i, id.length() - i);
+        id.removeFirst();
+    }
+
+    return id;
+}
+
 //
 // LinkRef
 //
 
-LinkRef::LinkRef(const Settings &s,
+LinkRef::LinkRef(const QString &wd,
+                 const Settings &s,
                  MD::Link *l,
                  QThread *thread,
                  const EditorStuff &editor,
@@ -41,7 +56,7 @@ LinkRef::LinkRef(const Settings &s,
     setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
 
     if (m_l) {
-        m_text = QStringLiteral("[%1]: %2").arg(m_l->text(), m_l->url());
+        m_text = QStringLiteral("[%1]: %2").arg(linkId(m_l->text(), wd), m_l->url());
     }
 }
 

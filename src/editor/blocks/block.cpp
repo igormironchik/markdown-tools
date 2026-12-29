@@ -105,7 +105,8 @@ QString Block::prepareEdits(QString md)
 
 void Block::applyEdits(QHash<MD::Item *,
                              Block *> &hash,
-                       QSharedPointer<MD::Document> collectFrom)
+                       QSharedPointer<MD::Document> collectFrom,
+                       const QString &wd)
 {
     if (collectFrom->items().size() > 1) {
         auto p = replace(document(), editor().m_current, collectFrom->items().at(1));
@@ -124,7 +125,8 @@ void Block::applyEdits(QHash<MD::Item *,
                       workingThread(),
                       m_editor,
                       collectFrom,
-                      editor().m_idx);
+                      editor().m_idx,
+                      wd);
         }
     }
 }

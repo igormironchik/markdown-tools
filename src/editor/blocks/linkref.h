@@ -28,7 +28,8 @@ class LinkRef : public Block
     Q_OBJECT
 
 public:
-    LinkRef(const Settings &s,
+    LinkRef(const QString &wd,
+            const Settings &s,
             MD::Link *l,
             QThread *thread,
             const EditorStuff &editor,

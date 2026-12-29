@@ -126,7 +126,8 @@ protected:
     virtual QString prepareEdits(QString md);
     virtual void applyEdits(QHash<MD::Item *,
                                   Block *> &hash,
-                            QSharedPointer<MD::Document> collectFrom);
+                            QSharedPointer<MD::Document> collectFrom,
+                            const QString &wd);
     virtual bool isEditingEnabled() const;
 
 private:

@@ -11,6 +11,7 @@
 #include "../mainwindow_p.h"
 #include "blockscollector.h"
 #include "const.h"
+#include "linkref.h"
 #include "tablecell.h"
 #include "utils.h"
 
@@ -192,7 +193,7 @@ void BlocksPane::load(const QString &fileName,
     setDocument(m_parser.parse(stream, wd, fileName));
 
     BlocksCollector c;
-    c.collect(m_hash, settings(), document(), this, m_workingThread, m_editor);
+    c.collect(m_hash, settings(), document(), this, m_workingThread, m_editor, wd);
 
     childrenLayout()->addStretch();
 
@@ -239,6 +240,14 @@ void BlocksPane::stop()
     setUpdatesEnabled(true);
 }
 
+inline void copyLink(MD::Link &l1,
+                     MD::Link &l2,
+                     QSharedPointer<MD::Document> doc)
+{
+    l1.setImg(l2.img());
+    l1.applyLinkBase(l2, doc.get());
+}
+
 void BlocksPane::hideEditor()
 {
     if (m_editor.m_current && m_editor.m_parent && m_editor.m_idx != -1) {
@@ -253,13 +262,52 @@ void BlocksPane::hideEditor()
 
         QFileInfo info(docName());
 
+        auto restoreRefLink = [this, &info]() {
+            m_editor.m_parent->insertBlockAt(m_editor.m_idx,
+                                             new LinkRef(info.absolutePath(),
+                                                         settings(),
+                                                         static_cast<MD::Link *>(m_editor.m_current),
+                                                         m_workingThread,
+                                                         m_editor,
+                                                         this,
+                                                         m_doc,
+                                                         this,
+                                                         this));
+        };
+
         switch (m_editor.m_current->type()) {
         case MD::ItemType::Link: {
+            const auto doc = m_parser.parse(stream, info.absolutePath(), info.fileName());
 
+            if (doc->items().size() == 1 && doc->labeledLinks().size() == 1) {
+                auto it = doc->labeledLinks().cbegin();
+
+                auto l = static_cast<MD::Link *>(m_editor.m_current);
+
+                if (it.key() == l->text()) {
+                    copyLink(*l, *it.value().get(), m_doc);
+                    m_editor.m_parent->insertBlockAt(m_editor.m_idx,
+                                                     new LinkRef(info.absolutePath(),
+                                                                 settings(),
+                                                                 l,
+                                                                 m_workingThread,
+                                                                 m_editor,
+                                                                 this,
+                                                                 m_doc,
+                                                                 this,
+                                                                 this));
+                } else {
+                    restoreRefLink();
+                }
+            } else {
+                restoreRefLink();
+            }
         } break;
 
         default: {
-            m_editor.m_parent->applyEdits(m_hash, m_parser.parse(stream, info.absolutePath(), info.fileName()));
+            m_editor.m_parent->applyEdits(m_hash,
+                                          m_parser.parse(stream, info.absolutePath(), info.fileName()),
+                                          info.absolutePath());
         } break;
         }
 
