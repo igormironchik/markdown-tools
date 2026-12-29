@@ -19,6 +19,7 @@
 #include "image.h"
 #include "inlinecode.h"
 #include "link.h"
+#include "linkref.h"
 #include "list.h"
 #include "listitem.h"
 #include "math.h"
@@ -182,6 +183,10 @@ void BlocksCollector::collect(QHash<MD::Item *,
     m_idx = idx;
 
     MD::Visitor::process(collectFrom);
+
+    processFootnotes();
+
+    processRefs(collectFrom);
 }
 
 void BlocksCollector::collect(const Settings &settings,
@@ -198,6 +203,70 @@ void BlocksCollector::collect(const Settings &settings,
     m_skipTopLevel = true;
 
     onParagraph(p, false, false);
+}
+
+void BlocksCollector::processFootnotes()
+{
+    if (!m_fns.isEmpty()) {
+        if (m_pane->footnotesCount() == 0) {
+            m_pane->appendBlock(
+                new FootnotesLine(*m_settings, m_workingThread, false, *m_editor, m_pane, m_doc, m_pane, m_pane));
+        }
+
+        int i = m_pane->footnotesCount() + 1;
+
+        for (auto it = m_fns.cbegin(), last = m_fns.cend(); it != last; ++it) {
+            m_stack.push(new Footnote(*m_settings,
+                                      i++,
+                                      m_fns.size(),
+                                      *it,
+                                      m_workingThread,
+                                      *m_editor,
+                                      m_pane,
+                                      m_doc,
+                                      m_pane,
+                                      m_pane));
+
+            m_hash->insert(*it, m_stack.top());
+
+            m_pane->appendFootnote(m_stack.top());
+
+            onFootnote(*it);
+
+            m_stack.pop();
+        }
+
+        m_fns.clear();
+    }
+}
+
+void BlocksCollector::processRefs(QSharedPointer<MD::Document> doc)
+{
+    if (!doc->labeledLinks().isEmpty()) {
+        if (m_pane->linkRefsCount() == 0) {
+            m_pane->appendBlock(
+                new FootnotesLine(*m_settings, m_workingThread, false, *m_editor, m_pane, m_doc, m_pane, m_pane));
+        }
+
+        for (auto it = doc->labeledLinks().cbegin(), last = doc->labeledLinks().cend(); it != last; ++it) {
+            auto ref = new LinkRef(*m_settings,
+                                   it.value().get(),
+                                   m_workingThread,
+                                   *m_editor,
+                                   m_pane,
+                                   m_doc,
+                                   m_pane,
+                                   m_pane);
+
+            m_hash->insert(it.value().get(), ref);
+
+            m_pane->appendLinkRef(ref);
+
+            if (m_doc->labeledLinks().find(it.key()) == m_doc->labeledLinks().cend()) {
+                m_doc->insertLabeledLink(it.key(), it.value());
+            }
+        }
+    }
 }
 
 void BlocksCollector::collect(QHash<MD::Item *,
@@ -218,35 +287,9 @@ void BlocksCollector::collect(QHash<MD::Item *,
 
     MD::Visitor::process(m_doc);
 
-    if (!m_fns.isEmpty()) {
-        m_pane->appendBlock(
-            new FootnotesLine(*m_settings, m_workingThread, false, *m_editor, m_pane, m_doc, m_pane, m_pane));
+    processFootnotes();
 
-        int i = 1;
-
-        for (auto it = m_fns.cbegin(), last = m_fns.cend(); it != last; ++it) {
-            m_stack.push(new Footnote(*m_settings,
-                                      i++,
-                                      m_fns.size(),
-                                      *it,
-                                      m_workingThread,
-                                      *m_editor,
-                                      m_pane,
-                                      m_doc,
-                                      m_pane,
-                                      m_pane));
-
-            m_hash->insert(*it, m_stack.top());
-
-            m_pane->appendBlock(m_stack.top());
-
-            onFootnote(*it);
-
-            m_stack.pop();
-        }
-
-        m_fns.clear();
-    }
+    processRefs(m_doc);
 }
 
 void BlocksCollector::collect(QHash<MD::Item *,

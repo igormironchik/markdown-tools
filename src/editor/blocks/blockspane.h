@@ -42,6 +42,12 @@ public:
     Find *find() const;
     Editor *editor() const;
 
+    qsizetype footnotesCount() const;
+    void appendFootnote(Block *child);
+
+    qsizetype linkRefsCount() const;
+    void appendLinkRef(Block *child);
+
 public Q_SLOTS:
     //! Load the document.
     void load(const QString &fileName,
@@ -64,10 +70,14 @@ private:
     QThread *m_workingThread = nullptr;
     QAction *m_blocksEditMenuAction = nullptr;
     QMenu *m_standardEditMenu = nullptr;
-    MainWindow *m_mainWindow;
+    MainWindow *m_mainWindow = nullptr;
+    Block *m_lastFootnote = nullptr;
+    Block *m_lastLinkRef = nullptr;
     EditorStuff m_editor;
     QHash<MD::Item *, Block *> m_hash;
     MD::Parser m_parser;
+    qsizetype m_footnotesCount = 0;
+    qsizetype m_linkRefsCount = 0;
 }; // class BlocksPane
 
 } /* namespace MdEditor */

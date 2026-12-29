@@ -74,6 +74,10 @@ public:
                  MD::Paragraph *p,
                  QThread *workingThread);
 
+private:
+    void processFootnotes();
+    void processRefs(QSharedPointer<MD::Document> doc);
+
 protected:
     void onAddLineEnding() override;
     void onUserDefined(MD::Item *item) override;

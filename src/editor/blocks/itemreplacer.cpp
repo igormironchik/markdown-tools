@@ -87,6 +87,14 @@ replace(QSharedPointer<MD::Document> doc,
         ++i;
     }
 
+    for (auto it = doc->footnotesMap().begin(), last = doc->footnotesMap().end(); it != last; ++it) {
+        auto p = replace(it.value().footnote(), oldItem, newItem);
+
+        if (p.first) {
+            return p;
+        }
+    }
+
     return std::make_pair(nullptr, -1);
 }
 

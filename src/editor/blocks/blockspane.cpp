@@ -136,6 +136,42 @@ Editor *BlocksPane::editor() const
     return m_editor.m_editor;
 }
 
+qsizetype BlocksPane::footnotesCount() const
+{
+    return m_footnotesCount;
+}
+
+void BlocksPane::appendFootnote(Block *child)
+{
+    ++m_footnotesCount;
+
+    if (m_lastFootnote) {
+        insertBlockAt(blockIndex(m_lastFootnote) + 1, child);
+    } else {
+        appendBlock(child);
+    }
+
+    m_lastFootnote = child;
+}
+
+qsizetype BlocksPane::linkRefsCount() const
+{
+    return m_linkRefsCount;
+}
+
+void BlocksPane::appendLinkRef(Block *child)
+{
+    ++m_linkRefsCount;
+
+    if (m_lastLinkRef) {
+        insertBlockAt(blockIndex(m_lastLinkRef) + 1, child);
+    } else {
+        appendBlock(child);
+    }
+
+    m_lastLinkRef = child;
+}
+
 void BlocksPane::load(const QString &fileName,
                       const QString &markdown,
                       const QString &wd)
@@ -217,7 +253,15 @@ void BlocksPane::hideEditor()
 
         QFileInfo info(docName());
 
-        m_editor.m_parent->applyEdits(m_hash, m_parser.parse(stream, info.absolutePath(), info.fileName()));
+        switch (m_editor.m_current->type()) {
+        case MD::ItemType::Link: {
+
+        } break;
+
+        default: {
+            m_editor.m_parent->applyEdits(m_hash, m_parser.parse(stream, info.absolutePath(), info.fileName()));
+        } break;
+        }
 
         init();
 
