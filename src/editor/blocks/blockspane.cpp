@@ -399,7 +399,7 @@ void BlocksPane::showEditorFor(Block *block)
 
         totalHeight += doc->documentMargin() * 2;
 
-        m_editor.m_editor->setMinimumHeight(qRound(totalHeight));
+        m_editor.m_editor->setMinimumHeight(std::max(150, qRound(totalHeight)));
         block->parentBlock()->updateGeometry();
 
         block->setParent(nullptr);
