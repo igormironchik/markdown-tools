@@ -805,4 +805,13 @@ void MainWindowPrivate::initMarkdownMenu(bool necessarily)
     }
 }
 
+void MainWindowPrivate::showStatusMessage(const QString &msg)
+{
+    if (!msg.isEmpty()) {
+        m_q->statusBar()->showMessage(msg);
+    } else {
+        m_q->statusBar()->clearMessage();
+    }
+}
+
 } /* namespace MdEditor */

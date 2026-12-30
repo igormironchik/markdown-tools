@@ -20,6 +20,7 @@
 
 // Qt include.
 #include <QApplication>
+#include <QDesktopServices>
 #include <QDir>
 #include <QMenu>
 #include <QScopedValueRollback>
@@ -174,6 +175,11 @@ void BlocksPane::appendLinkRef(Block *child)
     }
 
     m_lastLinkRef = child;
+}
+
+MainWindow *BlocksPane::mainWindow() const
+{
+    return m_mainWindow;
 }
 
 void BlocksPane::load(const QString &fileName,
@@ -409,6 +415,15 @@ void BlocksPane::scrollTo(const QString &label)
                 vBar->setValue(v);
             }
         }
+    }
+}
+
+void BlocksPane::openUrl(const QString &url)
+{
+    if (url.startsWith(MD::s_numberSignChar)) {
+        scrollTo(url);
+    } else {
+        QDesktopServices::openUrl(QUrl(url));
     }
 }
 

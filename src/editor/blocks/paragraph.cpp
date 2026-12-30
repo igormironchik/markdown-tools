@@ -7,8 +7,12 @@
 #include "paragraph.h"
 #include "const.h"
 #include "paragraphlayout.h"
+#include "blockspane.h"
+#include "../mainwindow.h"
 
 // Qt include.
+#include <QApplication>
+#include <QCursor>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QResizeEvent>
@@ -159,10 +163,36 @@ void Paragraph::mouseMoveEvent(QMouseEvent *e)
     if (e->modifiers() & Qt::ControlModifier) {
         auto item = m_layout.itemUnder(e->pos());
         m_layout.setLinkCursorUnder(item ? item->link() : nullptr);
+
+        if (item && item->isLink()) {
+            if (item->link()->type() == MD::ItemType::Link) {
+                const auto url = static_cast<MD::Link *>(item->link())->url();
+
+                blocksPane()->mainWindow()->pimpl()->showStatusMessage(url);
+            } else {
+
+            }
+
+            if (!QApplication::overrideCursor()) {
+                QApplication::setOverrideCursor(Qt::PointingHandCursor);
+            }
+        } else {
+            blocksPane()->mainWindow()->pimpl()->showStatusMessage({});
+
+            if (QApplication::overrideCursor()) {
+                QApplication::restoreOverrideCursor();
+            }
+        }
     } else {
         m_layout.setLinkCursorUnder(nullptr);
 
+        blocksPane()->mainWindow()->pimpl()->showStatusMessage({});
+
         e->ignore();
+
+        if (QApplication::overrideCursor()) {
+            QApplication::restoreOverrideCursor();
+        }
     }
 
     update();
@@ -173,6 +203,14 @@ void Paragraph::mouseReleaseEvent(QMouseEvent *e)
     if (e->modifiers() & Qt::ControlModifier && m_linkPressed) {
         m_linkPressed = false;
 
+        auto item = m_layout.itemUnder(e->pos());
+
+        if (item && item->isLink()) {
+            if (item->link()->type() == MD::ItemType::Link) {
+                blocksPane()->openUrl(static_cast<MD::Link *>(item->link())->url());
+            }
+        }
+
         e->accept();
     } else {
         Block::mouseReleaseEvent(e);
@@ -182,6 +220,10 @@ void Paragraph::mouseReleaseEvent(QMouseEvent *e)
 void Paragraph::leaveEvent(QEvent *e)
 {
     m_layout.setLinkCursorUnder(nullptr);
+
+    if (QApplication::overrideCursor()) {
+        QApplication::restoreOverrideCursor();
+    }
 
     update();
 

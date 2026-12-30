@@ -101,6 +101,9 @@ struct MainWindowPrivate {
         }
     }
 
+    //! Show status message.
+    void showStatusMessage(const QString &msg);
+
     MainWindow *m_q = nullptr;
     Editor *m_editor = nullptr;
     WebView *m_preview = nullptr;

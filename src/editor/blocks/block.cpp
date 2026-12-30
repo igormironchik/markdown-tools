@@ -183,6 +183,11 @@ int Block::availableWidth() const
     return width() - contentsRect().left();
 }
 
+BlocksPane *Block::blocksPane() const
+{
+    return m_pane;
+}
+
 bool Block::isEditingEnabled() const
 {
     return true;

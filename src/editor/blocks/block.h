@@ -98,6 +98,8 @@ public:
     virtual MD::Item *mdItem() const;
     //! \return Available width.
     int availableWidth() const;
+    //! \return Pane.
+    BlocksPane *blocksPane() const;
 
     //! Init.
     virtual void init();

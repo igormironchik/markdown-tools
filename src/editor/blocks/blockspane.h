@@ -52,6 +52,8 @@ public:
     qsizetype linkRefsCount() const;
     void appendLinkRef(Block *child);
 
+    MainWindow *mainWindow() const;
+
 public Q_SLOTS:
     //! Load the document.
     void load(const QString &fileName,
@@ -67,6 +69,7 @@ public Q_SLOTS:
     void initEditMenu();
     void deinitEditMenu();
     void scrollTo(const QString &label);
+    void openUrl(const QString &url);
 
 private:
     Q_DISABLE_COPY(BlocksPane)

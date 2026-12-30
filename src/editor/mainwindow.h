@@ -216,6 +216,7 @@ protected:
 
 protected:
     friend class BlocksPane;
+    friend class Paragraph;
 
     QAction *refreshAction() const;
     MainWindowPrivate *pimpl() const;
