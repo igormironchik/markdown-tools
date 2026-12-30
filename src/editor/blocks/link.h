@@ -41,6 +41,12 @@ public:
 
     //! \return Whether this is a link?
     bool isLink() const;
+    //! \return Is this block a part of link?
+    bool isPartOfLink(MD::Link *l) const;
+    //! \return Link.
+    MD::Link *link() const;
+    //! \return Link color.
+    QColor linkColor() const;
     //! \return Baseline offset from top (positive number).
     virtual int baseline() const;
     //! \return Current settings.
@@ -52,7 +58,8 @@ public:
     //! \return Size.
     virtual QSize size() const;
     //! Draw element.
-    virtual void draw(QPainter &p);
+    virtual void draw(QPainter &p,
+                      bool highlightLink);
     //! \return Current font.
     const QFont &font() const;
     //! \return Rectangle.
@@ -69,6 +76,9 @@ public:
     QThread *workingThread() const;
     //! Try to resize.
     virtual void tryResize(int width);
+    //! Draw underline.
+    virtual void drawUnderline(QPainter &p,
+                               bool draw) const;
 
 private:
     QFont m_font;

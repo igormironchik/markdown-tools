@@ -35,7 +35,8 @@ public:
 
     void updateFont(const QFont &font) override;
     int baseline() const override;
-    void draw(QPainter &p) override;
+    void draw(QPainter &p,
+              bool highlightLink) override;
     QSize size() const override;
 
 private:

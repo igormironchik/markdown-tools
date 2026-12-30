@@ -36,7 +36,8 @@ public:
     int baseline() const override;
     QSize size() const override;
     void updateFont(const QFont &font) override;
-    void draw(QPainter &p) override;
+    void draw(QPainter &p,
+              bool highlightLink) override;
 
 private:
     MdPdf::EmojiItem *m_i = nullptr;

@@ -9,6 +9,7 @@
 #include "paragraphlayout.h"
 
 // Qt include.
+#include <QMouseEvent>
 #include <QPainter>
 #include <QResizeEvent>
 
@@ -47,6 +48,8 @@ Paragraph::Paragraph(const Settings &s,
     QSizePolicy sp(QSizePolicy::Preferred, QSizePolicy::Preferred);
     sp.setHeightForWidth(true);
     setSizePolicy(sp);
+
+    setMouseTracking(true);
 }
 
 Paragraph::~Paragraph() = default;
@@ -138,6 +141,51 @@ void Paragraph::onUpdateLayout()
     m_layout.setGeometry(contentsRect());
 
     updateGeometry();
+}
+
+void Paragraph::mousePressEvent(QMouseEvent *e)
+{
+    if (e->modifiers() & Qt::ControlModifier) {
+        m_linkPressed = true;
+
+        e->accept();
+    } else {
+        Block::mousePressEvent(e);
+    }
+}
+
+void Paragraph::mouseMoveEvent(QMouseEvent *e)
+{
+    if (e->modifiers() & Qt::ControlModifier) {
+        auto item = m_layout.itemUnder(e->pos());
+        m_layout.setLinkCursorUnder(item ? item->link() : nullptr);
+    } else {
+        m_layout.setLinkCursorUnder(nullptr);
+
+        e->ignore();
+    }
+
+    update();
+}
+
+void Paragraph::mouseReleaseEvent(QMouseEvent *e)
+{
+    if (e->modifiers() & Qt::ControlModifier && m_linkPressed) {
+        m_linkPressed = false;
+
+        e->accept();
+    } else {
+        Block::mouseReleaseEvent(e);
+    }
+}
+
+void Paragraph::leaveEvent(QEvent *e)
+{
+    m_layout.setLinkCursorUnder(nullptr);
+
+    update();
+
+    Block::leaveEvent(e);
 }
 
 } /* namespace MdEditor */

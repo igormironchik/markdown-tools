@@ -57,6 +57,10 @@ public:
 protected:
     void paintEvent(QPaintEvent *) override;
     void resizeEvent(QResizeEvent *e) override;
+    void mousePressEvent(QMouseEvent *e) override;
+    void mouseReleaseEvent(QMouseEvent *e) override;
+    void mouseMoveEvent(QMouseEvent *e) override;
+    void leaveEvent(QEvent *e) override;
 
 private Q_SLOTS:
     void onUpdateLayout();
@@ -69,6 +73,7 @@ private:
 
     MD::Paragraph *m_p = nullptr;
     ParagraphLayout m_layout;
+    bool m_linkPressed = false;
 }; // class Paragraph
 
 } /* namespace MdEditor */

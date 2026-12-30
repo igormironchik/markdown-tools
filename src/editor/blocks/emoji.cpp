@@ -53,11 +53,13 @@ void Emoji::updateFont(const QFont &f)
     m_size = QFontMetrics(font()).boundingRect(s_emojiMap[m_i->emojiName()]).size();
 }
 
-void Emoji::draw(QPainter &p)
+void Emoji::draw(QPainter &p,
+                 bool highlightLink)
 {
     p.save();
     p.setFont(font());
     p.drawText(rect().x(), rect().y() + baseline(), s_emojiMap[m_i->emojiName()]);
+    drawUnderline(p, highlightLink);
     p.restore();
 }
 

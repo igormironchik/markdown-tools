@@ -94,7 +94,8 @@ QColor blendColors(const QColor &c1,
     return QColor(r, g, b, a);
 }
 
-void InlineCode::draw(QPainter &p)
+void InlineCode::draw(QPainter &p,
+                      bool highlightLink)
 {
     p.save();
     p.setFont(font());
@@ -109,14 +110,9 @@ void InlineCode::draw(QPainter &p)
     }
 
     p.drawRoundedRect(rect().adjusted(0, 1, 0, -1), s_margin, s_margin);
-
-    if (isLink() && settings().m_colors.m_enabled) {
-        p.setPen(settings().m_colors.m_linkColor);
-    } else {
-        p.setPen(parentWidget()->palette().color(QPalette::Text));
-    }
-
+    p.setPen(linkColor());
     p.drawText(rect(), Qt::AlignCenter, m_c->text());
+    drawUnderline(p, highlightLink);
     p.restore();
 }
 

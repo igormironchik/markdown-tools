@@ -37,7 +37,8 @@ public:
     QSize size() const override;
     void updateFont(const QFont &font) override;
     int baseline() const override;
-    void draw(QPainter &p) override;
+    void draw(QPainter &p,
+              bool highlightLink) override;
 
 protected:
     friend class BlocksCollector;

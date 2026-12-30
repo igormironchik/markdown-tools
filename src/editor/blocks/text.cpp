@@ -61,18 +61,14 @@ void Text::appendSpace()
     m_word.append(MD::s_spaceChar);
 }
 
-void Text::draw(QPainter &p)
+void Text::draw(QPainter &p,
+                bool highlightLink)
 {
     p.save();
     p.setFont(font());
-
-    if (isLink()) {
-        if (settings().m_colors.m_enabled) {
-            p.setPen(settings().m_colors.m_linkColor);
-        }
-    }
-
+    p.setPen(linkColor());
     p.drawText(rect(), Qt::AlignCenter, m_word);
+    drawUnderline(p, highlightLink);
     p.restore();
 }
 

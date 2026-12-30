@@ -44,7 +44,8 @@ public:
     int baseline() const override;
     void updateFont(const QFont &f) override;
     QSize size() const override;
-    void draw(QPainter &p) override;
+    void draw(QPainter &p,
+              bool highlightLink) override;
 
 private:
     void calcGeometry();

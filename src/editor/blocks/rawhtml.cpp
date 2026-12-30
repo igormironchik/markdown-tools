@@ -69,7 +69,8 @@ QSize InlineRawHtml::size() const
     return m_size;
 }
 
-void InlineRawHtml::draw(QPainter &p)
+void InlineRawHtml::draw(QPainter &p,
+                         bool highlightLink)
 {
     p.save();
     p.setBrush(Qt::NoBrush);
@@ -89,6 +90,7 @@ void InlineRawHtml::draw(QPainter &p)
         y += lh;
     }
 
+    drawUnderline(p, highlightLink);
     p.restore();
 }
 
@@ -169,7 +171,7 @@ void RawHtml::paintEvent(QPaintEvent *e)
     auto r = m_widget.rect();
     r.moveLeft(contentsMargins().left());
     m_widget.setRect(r);
-    m_widget.draw(p);
+    m_widget.draw(p, false);
 }
 
 } /* namespace MdEditor */

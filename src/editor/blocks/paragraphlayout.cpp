@@ -67,7 +67,7 @@ int ParagraphLayout::firstBaseline() const
 void ParagraphLayout::draw(QPainter &p)
 {
     for (const auto &item : std::as_const(m_items)) {
-        item->draw(p);
+        item->draw(p, item->isPartOfLink(m_linkCursorUnder));
     }
 }
 
@@ -86,6 +86,22 @@ void ParagraphLayout::clear()
     m_items.clear();
 
     invalidate();
+}
+
+void ParagraphLayout::setLinkCursorUnder(MD::Link *link)
+{
+    m_linkCursorUnder = link;
+}
+
+InlineBlock *ParagraphLayout::itemUnder(const QPoint &p) const
+{
+    for (const auto &item : std::as_const(m_items)) {
+        if (item->rect().contains(p)) {
+            return item.get();
+        }
+    }
+
+    return nullptr;
 }
 
 QSize ParagraphLayout::optimalSize(qreal aspectRatio) const

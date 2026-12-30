@@ -37,7 +37,8 @@ public:
     QSize size() const override;
     void updateFont(const QFont &f) override;
     int baseline() const override;
-    void draw(QPainter &p) override;
+    void draw(QPainter &p,
+              bool highlightLink) override;
     MD::Item *mdItem() const;
 
 private:

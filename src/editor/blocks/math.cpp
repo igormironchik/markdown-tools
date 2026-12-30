@@ -86,9 +86,13 @@ QSize Math::size() const
     return m_expr.size();
 }
 
-void Math::draw(QPainter &p)
+void Math::draw(QPainter &p,
+                bool highlightLink)
 {
+    p.save();
     p.drawPixmap(rect().x() + (rect().width() - m_expr.width()) / 2, rect().y(), m_expr);
+    drawUnderline(p, highlightLink);
+    p.restore();
 }
 
 } /* namespace MdEditor */

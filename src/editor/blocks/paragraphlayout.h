@@ -42,6 +42,8 @@ public:
     void setFirstBaselineListener(std::function<void(void)> f);
     QSize optimalSize(qreal aspectRatio = 1.0) const;
     void clear();
+    void setLinkCursorUnder(MD::Link *link);
+    InlineBlock *itemUnder(const QPoint &p) const;
 
 private:
     int doLayout(const QRect &rect,
@@ -53,6 +55,7 @@ private:
     int m_cachedHeight = -1;
     int m_firstBaseline = -1;
     std::function<void(void)> m_baselineListener;
+    MD::Link *m_linkCursorUnder = nullptr;
 }; // class ParagraphLayout
 
 } /* namespace MdEditor */

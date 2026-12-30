@@ -49,11 +49,12 @@ QSize FootnoteRef::size() const
     return m_size;
 }
 
-void FootnoteRef::draw(QPainter &p)
+void FootnoteRef::draw(QPainter &p,
+                       bool highlightLink)
 {
     p.save();
     if (settings().m_colors.m_enabled) {
-        p.setPen(settings().m_colors.m_linkColor);
+        p.setPen(linkColor());
     } else {
         p.setPen(parentWidget()->palette().color(QPalette::Highlight));
     }
@@ -64,6 +65,8 @@ void FootnoteRef::draw(QPainter &p)
         rect(),
         Qt::AlignHCenter | Qt::AlignTop,
         QString::number(static_cast<Footnote *>(m_hash[m_doc->footnotesMap()[m_t->id()].footnote().get()])->number()));
+
+    drawUnderline(p, highlightLink);
     p.restore();
 }
 

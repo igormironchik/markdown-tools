@@ -7,6 +7,10 @@
 #include "link.h"
 #include "../settings.h"
 
+// Qt include.
+#include <QPainter>
+#include <QPalette>
+
 namespace MdEditor
 {
 
@@ -30,6 +34,27 @@ InlineBlock::~InlineBlock() = default;
 bool InlineBlock::isLink() const
 {
     return m_l != nullptr;
+}
+
+MD::Link *InlineBlock::link() const
+{
+    return m_l;
+}
+
+bool InlineBlock::isPartOfLink(MD::Link *l) const
+{
+    return (isLink() && m_l == l);
+}
+
+QColor InlineBlock::linkColor() const
+{
+    if (isLink()) {
+        if (settings().m_colors.m_enabled) {
+            return settings().m_colors.m_linkColor;
+        }
+    }
+
+    return parentWidget()->palette().color(QPalette::Text);
 }
 
 int InlineBlock::baseline() const
@@ -57,7 +82,8 @@ QSize InlineBlock::size() const
     return QSize(0, 0);
 }
 
-void InlineBlock::draw(QPainter &)
+void InlineBlock::draw(QPainter &,
+                       bool)
 {
 }
 
@@ -97,6 +123,20 @@ QThread *InlineBlock::workingThread() const
 
 void InlineBlock::tryResize(int)
 {
+}
+
+void InlineBlock::drawUnderline(QPainter &p,
+                                bool draw) const
+{
+    if (draw) {
+        p.save();
+        p.setPen(linkColor());
+        p.drawLine(rect().x(),
+                   rect().y() + baseline() + 1,
+                   rect().x() + rect().width() + 1,
+                   rect().y() + baseline() + 1);
+        p.restore();
+    }
 }
 
 } /* namespace MdEditor */

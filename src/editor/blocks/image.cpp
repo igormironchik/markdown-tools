@@ -125,7 +125,8 @@ Image::Image(const Settings &s,
 
 Image::~Image() = default;
 
-void Image::draw(QPainter &p)
+void Image::draw(QPainter &p,
+                 bool)
 {
     p.drawImage(rect().x() + (rect().width() - m_scaled.width()) / 2, rect().y(), m_scaled);
 }

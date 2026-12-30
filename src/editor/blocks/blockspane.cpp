@@ -400,11 +400,11 @@ void BlocksPane::scrollTo(const QString &label)
     const auto it = m_doc->labeledHeadings().find(label);
 
     if (it != m_doc->labeledHeadings().cend()) {
-        if(m_hash.contains(it.value().get())) {
+        if (m_hash.contains(it.value().get())) {
             const auto w = m_hash[it.value().get()];
             const auto pos = w->mapTo(m_scroll->widget(), w->rect().topLeft());
 
-            if (QScrollBar* vBar = m_scroll->verticalScrollBar()) {
+            if (QScrollBar *vBar = m_scroll->verticalScrollBar()) {
                 const auto v = pos.y() - m_scroll->viewport()->height() / 2;
                 vBar->setValue(v);
             }
