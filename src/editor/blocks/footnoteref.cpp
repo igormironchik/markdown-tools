@@ -49,6 +49,16 @@ QSize FootnoteRef::size() const
     return m_size;
 }
 
+bool FootnoteRef::isPartOfLink(MD::Item *l) const
+{
+    return (isLink() ? InlineBlock::isPartOfLink(l) : (m_t ? m_t == l : false));
+}
+
+MD::Item *FootnoteRef::link() const
+{
+    return (isLink() ? InlineBlock::link() : m_t);
+}
+
 void FootnoteRef::draw(QPainter &p,
                        bool highlightLink)
 {

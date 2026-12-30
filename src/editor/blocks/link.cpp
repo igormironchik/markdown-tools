@@ -36,12 +36,12 @@ bool InlineBlock::isLink() const
     return m_l != nullptr;
 }
 
-MD::Link *InlineBlock::link() const
+MD::Item *InlineBlock::link() const
 {
     return m_l;
 }
 
-bool InlineBlock::isPartOfLink(MD::Link *l) const
+bool InlineBlock::isPartOfLink(MD::Item *l) const
 {
     return (isLink() && m_l == l);
 }

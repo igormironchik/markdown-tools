@@ -46,6 +46,8 @@ public:
     QSize size() const override;
     void draw(QPainter &p,
               bool highlightLink) override;
+    bool isPartOfLink(MD::Item *l) const override;
+    MD::Item *link() const override;
 
 private:
     void calcGeometry();

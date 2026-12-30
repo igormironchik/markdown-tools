@@ -88,7 +88,7 @@ void ParagraphLayout::clear()
     invalidate();
 }
 
-void ParagraphLayout::setLinkCursorUnder(MD::Link *link)
+void ParagraphLayout::setLinkCursorUnder(MD::Item *link)
 {
     m_linkCursorUnder = link;
 }

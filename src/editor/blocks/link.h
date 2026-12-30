@@ -16,6 +16,7 @@ QT_END_NAMESPACE
 namespace MD
 {
 
+class Item;
 class Link;
 
 }
@@ -42,9 +43,9 @@ public:
     //! \return Whether this is a link?
     bool isLink() const;
     //! \return Is this block a part of link?
-    bool isPartOfLink(MD::Link *l) const;
+    virtual bool isPartOfLink(MD::Item *l) const;
     //! \return Link.
-    MD::Link *link() const;
+    virtual MD::Item *link() const;
     //! \return Link color.
     QColor linkColor() const;
     //! \return Baseline offset from top (positive number).
