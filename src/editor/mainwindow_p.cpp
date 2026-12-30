@@ -717,6 +717,12 @@ void MainWindowPrivate::initMarkdownMenu(bool necessarily)
     if (m_tocDoc != doc || necessarily) {
         m_tocDoc = doc;
 
+        if (!m_tocDoc) {
+            m_tocModel->clear();
+            m_urlAutoCompleteModel->setStringList({});
+            return;
+        }
+
         TocStringLevelVec newToc;
 
         MD::forEach(
