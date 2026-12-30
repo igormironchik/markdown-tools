@@ -2344,30 +2344,12 @@ void MainWindow::onChangeOrient()
 namespace /* anonymous */
 {
 
-inline QString paragraphToMD(MD::Paragraph *p,
-                             QPlainTextEdit *editor)
+inline QString paragraphToMD(MD::Paragraph *p)
 {
-    QTextCursor c = editor->textCursor();
+    QString res;
+    QTextStream stream(&res);
+    stream << *p;
 
-    c.movePosition(QTextCursor::Start);
-
-    for (long long int i = 0; i < p->startLine(); ++i) {
-        c.movePosition(QTextCursor::NextBlock);
-    }
-
-    for (long long int i = 0; i < p->startColumn(); ++i) {
-        c.movePosition(QTextCursor::Right);
-    }
-
-    for (long long int i = p->startLine(); i < p->endLine(); ++i) {
-        c.movePosition(QTextCursor::NextBlock, QTextCursor::KeepAnchor);
-    }
-
-    for (long long int i = (p->startLine() == p->endLine() ? p->startColumn() : 0); i <= p->endColumn(); ++i) {
-        c.movePosition(QTextCursor::Right, QTextCursor::KeepAnchor);
-    }
-
-    auto res = c.selectedText();
     res.replace(QChar('\n'), QChar(' '));
     res.replace(QChar(0x2029), QChar(' '));
 
@@ -2391,7 +2373,7 @@ void MainWindow::onAddTOC()
 
     MD::forEach(
         {MD::ItemType::Anchor, MD::ItemType::Heading},
-        m_d->m_editor->currentDoc(),
+        (isTextEditingMode() ? m_d->m_editor->currentDoc() : m_d->m_pane->document()),
         [&](MD::Item *item) {
             if (item->type() == MD::ItemType::Anchor) {
                 auto a = static_cast<MD::Anchor *>(item);
@@ -2417,7 +2399,7 @@ void MainWindow::onAddTOC()
 
                 toc.append(QString(offset, QChar(' ')));
                 toc.append(QStringLiteral("* ["));
-                toc.append(paragraphToMD(h->text().get(), m_d->m_editor));
+                toc.append(paragraphToMD(h->text().get()));
                 toc.append(QStringLiteral("]("));
                 toc.append(simplifyLabel(h->label(), fileName));
                 toc.append(QStringLiteral(")\n"));
@@ -2425,7 +2407,11 @@ void MainWindow::onAddTOC()
         },
         1);
 
-    m_d->m_editor->insertPlainText(toc);
+    if (isTextEditingMode()) {
+        m_d->m_editor->insertPlainText(toc);
+    } else {
+        m_d->m_pane->editor()->insertPlainText(toc);
+    }
 }
 
 void MainWindow::onShowLicenses()

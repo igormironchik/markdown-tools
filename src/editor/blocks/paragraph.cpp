@@ -5,10 +5,10 @@
 
 // md-editor include.
 #include "paragraph.h"
+#include "../mainwindow.h"
+#include "blockspane.h"
 #include "const.h"
 #include "paragraphlayout.h"
-#include "blockspane.h"
-#include "../mainwindow.h"
 
 // Qt include.
 #include <QApplication>
@@ -170,7 +170,6 @@ void Paragraph::mouseMoveEvent(QMouseEvent *e)
 
                 blocksPane()->mainWindow()->pimpl()->showStatusMessage(url);
             } else {
-
             }
 
             if (!QApplication::overrideCursor()) {
