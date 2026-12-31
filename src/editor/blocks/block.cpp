@@ -113,8 +113,20 @@ void Block::applyEdits(QHash<MD::Item *,
         const auto modified =
             collectFrom->items().size() > 2 || *collectFrom->items().at(1).get() != *editor().m_current;
 
-        blocksPane()->undoStack()->push(
-            new UndoEditBlock(hash, blocksPane(), document(), editor(), settings(), workingThread(), collectFrom, wd));
+        if (modified) {
+            blocksPane()->undoStack()->push(new UndoEditBlock(hash,
+                                                              blocksPane(),
+                                                              document(),
+                                                              editor(),
+                                                              settings(),
+                                                              workingThread(),
+                                                              collectFrom,
+                                                              wd));
+        } else {
+            UndoEditBlock
+                command(hash, blocksPane(), document(), editor(), settings(), workingThread(), collectFrom, wd);
+            command.redo();
+        }
 
         blocksPane()->mainWindow()->setWindowModified(modified);
     }
