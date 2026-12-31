@@ -11,6 +11,7 @@
 
 QT_BEGIN_NAMESPACE
 class QScrollArea;
+class QUndoStack;
 QT_END_NAMESPACE
 
 namespace MdEditor
@@ -53,6 +54,7 @@ public:
     void appendLinkRef(Block *child);
 
     MainWindow *mainWindow() const;
+    QUndoStack *undoStack() const;
 
 public Q_SLOTS:
     //! Load the document.
@@ -75,6 +77,8 @@ private:
     Q_DISABLE_COPY(BlocksPane)
 
     QString m_docName;
+    QAction *m_undoAction = nullptr;
+    QAction *m_redoAction = nullptr;
     QThread *m_workingThread = nullptr;
     QAction *m_blocksEditMenuAction = nullptr;
     QMenu *m_standardEditMenu = nullptr;
@@ -82,6 +86,7 @@ private:
     Block *m_lastFootnote = nullptr;
     Block *m_lastLinkRef = nullptr;
     QScrollArea *m_scroll = nullptr;
+    QUndoStack *m_undo = nullptr;
     EditorStuff m_editor;
     QHash<MD::Item *, Block *> m_hash;
     MD::Parser m_parser;

@@ -31,6 +31,7 @@
 #include <QTextBlock>
 #include <QTextDocument>
 #include <QThread>
+#include <QUndoStack>
 #include <QVBoxLayout>
 
 namespace MdEditor
@@ -52,10 +53,27 @@ BlocksPane::BlocksPane(const Settings &s,
             nullptr,
             parent,
             this)
+    , m_undoAction(new QAction(QIcon::fromTheme(QStringLiteral("edit-undo"),
+                                                QIcon(QStringLiteral(":/res/img/edit-undo.png"))),
+                               tr("Undo"),
+                               mainWindow))
+    , m_redoAction(new QAction(QIcon::fromTheme(QStringLiteral("edit-redo"),
+                                                QIcon(QStringLiteral(":/res/img/edit-redo.png"))),
+                               tr("Redo"),
+                               mainWindow))
     , m_workingThread(new QThread(this))
     , m_mainWindow(mainWindow)
     , m_scroll(parent)
+    , m_undo(new QUndoStack(this))
 {
+    m_undoAction->setShortcut(tr("Ctrl+Z"));
+    m_undoAction->setEnabled(false);
+    m_mainWindow->addAction(m_undoAction);
+
+    m_redoAction->setShortcut(tr("Ctrl+Shift+Z"));
+    m_redoAction->setEnabled(false);
+    m_mainWindow->addAction(m_redoAction);
+
     setContentsMargins(s_margin, s_margin, s_margin, s_margin);
 
     m_workingThread->start();
@@ -89,6 +107,9 @@ BlocksPane::BlocksPane(const Settings &s,
     setSizePolicy(sp);
 
     initLayout();
+
+    connect(m_undo, &QUndoStack::canUndoChanged, m_undoAction, &QAction::setEnabled);
+    connect(m_undo, &QUndoStack::canRedoChanged, m_redoAction, &QAction::setEnabled);
 }
 
 BlocksPane::~BlocksPane()
@@ -182,6 +203,11 @@ MainWindow *BlocksPane::mainWindow() const
     return m_mainWindow;
 }
 
+QUndoStack *BlocksPane::undoStack() const
+{
+    return m_undo;
+}
+
 void BlocksPane::load(const QString &fileName,
                       const QString &markdown,
                       const QString &wd)
@@ -215,6 +241,8 @@ void BlocksPane::load(const QString &fileName,
 
     updateGeometry();
     setUpdatesEnabled(true);
+
+    m_undo->clear();
 }
 
 void BlocksPane::stop()
@@ -247,6 +275,8 @@ void BlocksPane::stop()
 
     updateGeometry();
     setUpdatesEnabled(true);
+
+    m_undo->clear();
 }
 
 inline void copyLink(MD::Link &l1,
@@ -380,6 +410,9 @@ void BlocksPane::initEditMenu()
     m_mainWindow->pimpl()->m_formatMenu->menuAction()->setEnabled(true);
     m_mainWindow->pimpl()->m_tabAction->setEnabled(c.hasSelection());
     m_mainWindow->pimpl()->m_backtabAction->setEnabled(c.hasSelection());
+
+    m_undoAction->setEnabled(false);
+    m_redoAction->setEnabled(false);
 }
 
 void BlocksPane::deinitEditMenu()
@@ -390,6 +423,12 @@ void BlocksPane::deinitEditMenu()
     }
 
     m_standardEditMenu = new QMenu(this);
+
+    m_standardEditMenu->addAction(m_undoAction);
+    m_undoAction->setEnabled(m_undo->canUndo());
+    m_standardEditMenu->addAction(m_redoAction);
+    m_redoAction->setEnabled(m_undo->canRedo());
+    m_standardEditMenu->addSeparator();
 
     m_standardEditMenu->addAction(m_mainWindow->pimpl()->m_toggleFindAction);
     m_standardEditMenu->addSeparator();

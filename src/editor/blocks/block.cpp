@@ -6,10 +6,9 @@
 // md-editor include.
 #include "block.h"
 #include "../settings.h"
-#include "blockscollector.h"
 #include "blockspane.h"
 #include "const.h"
-#include "itemreplacer.h"
+#include "undoeditblock.h"
 #include "utils.h"
 
 // Qt include.
@@ -103,48 +102,14 @@ QString Block::prepareEdits(QString md)
     return md;
 }
 
-void processHeading(QSharedPointer<MD::Document> doc,
-                    QSharedPointer<MD::Item> item)
-{
-    if (item->type() == MD::ItemType::Heading) {
-        auto headings = doc->labeledHeadings();
-
-        const auto h = item.staticCast<MD::Heading>();
-
-        for (const auto &l : std::as_const(h->labelVariants())) {
-            headings.insert(l, h);
-        }
-
-        doc->setLabeledHeadings(headings);
-    }
-}
-
 void Block::applyEdits(QHash<MD::Item *,
                              Block *> &hash,
                        QSharedPointer<MD::Document> collectFrom,
                        const QString &wd)
 {
     if (collectFrom->items().size() > 1) {
-        auto p = replace(document(), editor().m_current, collectFrom->items().at(1));
-
-        if (p.first && p.second > -1) {
-            for (auto i = 2; i < collectFrom->items().size(); ++i) {
-                processHeading(document(), collectFrom->items().at(i));
-                p.first->insertItem(++p.second, collectFrom->items().at(i));
-            }
-
-            BlocksCollector c;
-            c.collect(hash,
-                      settings(),
-                      document(),
-                      m_pane,
-                      editor().m_parent,
-                      workingThread(),
-                      m_editor,
-                      collectFrom,
-                      editor().m_idx,
-                      wd);
-        }
+        blocksPane()->undoStack()->push(
+            new UndoEditBlock(hash, blocksPane(), document(), editor(), settings(), workingThread(), collectFrom, wd));
     }
 }
 
