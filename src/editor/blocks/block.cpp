@@ -5,9 +5,11 @@
 
 // md-editor include.
 #include "block.h"
+#include "../mainwindow.h"
 #include "../settings.h"
 #include "blockspane.h"
 #include "const.h"
+#include "md.h"
 #include "undoeditblock.h"
 #include "utils.h"
 
@@ -108,8 +110,13 @@ void Block::applyEdits(QHash<MD::Item *,
                        const QString &wd)
 {
     if (collectFrom->items().size() > 1) {
+        const auto modified =
+            collectFrom->items().size() > 2 || *collectFrom->items().at(1).get() != *editor().m_current;
+
         blocksPane()->undoStack()->push(
             new UndoEditBlock(hash, blocksPane(), document(), editor(), settings(), workingThread(), collectFrom, wd));
+
+        blocksPane()->mainWindow()->setWindowModified(modified);
     }
 }
 

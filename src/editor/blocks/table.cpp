@@ -5,9 +5,12 @@
 
 // md-editor include.
 #include "table.h"
+#include "../mainwindow.h"
 #include "../settings.h"
 #include "blockscollector.h"
+#include "blockspane.h"
 #include "const.h"
+#include "md.h"
 #include "tablecell.h"
 
 // md4qt include.
@@ -189,6 +192,9 @@ void Table::applyEdits(QHash<MD::Item *,
 {
     if (collectFrom->items().size() == 2 && collectFrom->items().at(1)->type() == MD::ItemType::Paragraph) {
         if (editor().m_cell) {
+            const auto modified =
+                *static_cast<MD::Paragraph *>(collectFrom->items().at(1).get()) != *editor().m_cell->mdItem();
+
             editor().m_cell->clear();
 
             auto mdTableCell = static_cast<MD::TableCell *>(editor().m_cell->mdItem());
@@ -218,6 +224,8 @@ void Table::applyEdits(QHash<MD::Item *,
             m_layout->activate();
 
             updateGeometry();
+
+            blocksPane()->mainWindow()->setWindowModified(modified);
         }
     }
 }
