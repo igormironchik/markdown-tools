@@ -110,6 +110,9 @@ BlocksPane::BlocksPane(const Settings &s,
 
     connect(m_undo, &QUndoStack::canUndoChanged, m_undoAction, &QAction::setEnabled);
     connect(m_undo, &QUndoStack::canRedoChanged, m_redoAction, &QAction::setEnabled);
+    connect(m_undoAction, &QAction::triggered, m_undo, &QUndoStack::undo);
+    connect(m_redoAction, &QAction::triggered, m_undo, &QUndoStack::redo);
+    connect(m_undo, &QUndoStack::canUndoChanged, mainWindow, &MainWindow::setWindowModified);
 }
 
 BlocksPane::~BlocksPane()

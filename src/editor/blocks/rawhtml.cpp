@@ -168,9 +168,7 @@ void RawHtml::paintEvent(QPaintEvent *e)
 
     QPainter p(this);
 
-    auto r = m_widget.rect();
-    r.moveLeft(contentsMargins().left());
-    m_widget.setRect(r);
+    m_widget.setRect(rect().adjusted(contentsMargins().left(), 0, 0, 0));
     m_widget.draw(p, false);
 }
 
