@@ -256,29 +256,42 @@
 <context>
     <name>FontPage</name>
     <message>
-        <location filename="../src/editor/font.ui" line="14"/>
+        <location filename="../src/editor/font.ui" line="20"/>
         <source>Form</source>
         <translation>Form</translation>
     </message>
     <message>
-        <location filename="../src/editor/font.ui" line="47"/>
+        <location filename="../src/editor/font.ui" line="45"/>
+        <source>Fonts</source>
+        <translation>Шрифты</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/font.ui" line="53"/>
+        <source>Editor Font:</source>
+        <translation>Шрифт редактора:</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/font.ui" line="84"/>
+        <source>Block Font:</source>
+        <translation>Шрифт блоков:</translation>
+    </message>
+    <message>
         <source>Editor&apos;s font</source>
-        <translation>Шрифт редактора</translation>
+        <translation type="vanished">Шрифт редактора</translation>
     </message>
     <message>
-        <location filename="../src/editor/font.ui" line="55"/>
         <source>Font:</source>
-        <translation>Шрифт:</translation>
+        <translation type="vanished">Шрифт:</translation>
     </message>
     <message>
-        <location filename="../src/editor/font.ui" line="65"/>
+        <location filename="../src/editor/font.ui" line="67"/>
+        <location filename="../src/editor/font.ui" line="98"/>
         <source>Size:</source>
         <translation>Размер:</translation>
     </message>
     <message>
-        <location filename="../src/editor/font.ui" line="84"/>
         <source>Show only monospaced fonts</source>
-        <translation>Показывать только моноширинные шрифты</translation>
+        <translation type="vanished">Показывать только моноширинные шрифты</translation>
     </message>
 </context>
 <context>
@@ -433,7 +446,7 @@
         <translation>Запуск</translation>
     </message>
     <message>
-        <location filename="../src/editor/html.cpp" line="753"/>
+        <location filename="../src/editor/html.cpp" line="205"/>
         <source>Copy To Clipboard</source>
         <translation>Скопировать в буфер обмена</translation>
     </message>
@@ -882,6 +895,29 @@ a _ b&lt;/code&gt;&lt;/pre&gt;
     </message>
 </context>
 <context>
+    <name>MdEditor::BlocksPane</name>
+    <message>
+        <location filename="../src/editor/blocks/blockspane.cpp" line="58"/>
+        <source>Undo</source>
+        <translation>Отменить</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/blocks/blockspane.cpp" line="62"/>
+        <source>Redo</source>
+        <translation>Переделать</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/blocks/blockspane.cpp" line="69"/>
+        <source>Ctrl+Z</source>
+        <translation>Ctrl+Z</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/blocks/blockspane.cpp" line="73"/>
+        <source>Ctrl+Shift+Z</source>
+        <translation>Ctrl+Shift+Z</translation>
+    </message>
+</context>
+<context>
     <name>MdEditor::ColorsDialog</name>
     <message>
         <location filename="../src/editor/colorsdlg.cpp" line="41"/>
@@ -892,12 +928,12 @@ a _ b&lt;/code&gt;&lt;/pre&gt;
 <context>
     <name>MdEditor::Editor</name>
     <message>
-        <location filename="../src/editor/editor.cpp" line="1235"/>
+        <location filename="../src/editor/editor.cpp" line="1333"/>
         <source>Spelling</source>
         <translation>Орфография</translation>
     </message>
     <message>
-        <location filename="../src/editor/editor.cpp" line="1247"/>
+        <location filename="../src/editor/editor.cpp" line="1345"/>
         <source>Skip Word</source>
         <translation>Пропустить слово</translation>
     </message>
@@ -987,7 +1023,7 @@ a _ b&lt;/code&gt;&lt;/pre&gt;
 <context>
     <name>MdEditor::FontDlg</name>
     <message>
-        <location filename="../src/editor/fontdlg.cpp" line="24"/>
+        <location filename="../src/editor/fontdlg.cpp" line="25"/>
         <source>Font</source>
         <translation>Шрифт</translation>
     </message>
@@ -995,493 +1031,498 @@ a _ b&lt;/code&gt;&lt;/pre&gt;
 <context>
     <name>MdEditor::MainWindow</name>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="82"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="98"/>
         <source>Error loading res/index.html</source>
         <translation>Не удалось загрузить res/index.html</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="120"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="136"/>
         <source>Filter ToC (Ctrl+Alt+F)</source>
         <translation>Фильтровать содержание</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="123"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="139"/>
         <source>Ctrl+Alt+F</source>
         <translation>Ctrl+Alt+F</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="145"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="161"/>
         <source>To&amp;C</source>
         <translation>&amp;Содержание</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="156"/>
-        <location filename="../src/editor/mainwindow_p.cpp" line="357"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="172"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="401"/>
         <source>Go Back</source>
         <translation>Назад</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="159"/>
-        <location filename="../src/editor/mainwindow_p.cpp" line="365"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="175"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="409"/>
         <source>Go Forward</source>
         <translation>Вперед</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="258"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="295"/>
         <source>&amp;File</source>
         <translation>&amp;Файл</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="261"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="298"/>
         <source>New</source>
         <translation>Новый</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="262"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="299"/>
         <source>Ctrl+N</source>
         <translation>Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="267"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="304"/>
         <source>Open</source>
         <translation>Открыть</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="268"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="305"/>
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="274"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="311"/>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="275"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="312"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="280"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="317"/>
         <source>Save As</source>
         <translation>Сохранить как</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="1999"/>
-        <location filename="../src/editor/mainwindow_p.cpp" line="284"/>
+        <location filename="../src/editor/mainwindow.cpp" line="2207"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="321"/>
         <source>Load All Linked Files...</source>
         <translation>Загрузить все присоединенные файлы...</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="285"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="322"/>
         <source>Ctrl+R</source>
         <translation>Ctrl+R</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="294"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="331"/>
         <source>Convert To PDF...</source>
         <translation>Преобразовать в PDF...</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="302"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="339"/>
         <source>Quit</source>
         <translation>Выход</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="303"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="340"/>
         <source>Ctrl+Q</source>
         <translation>Ctrl+Q</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="307"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="344"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="346"/>
         <source>&amp;Edit</source>
         <translation>&amp;Редактирование</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="310"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="352"/>
         <source>Find/Replace</source>
         <translation>Найти/заменить</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="312"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="354"/>
         <source>Ctrl+F</source>
         <translation>Ctrl+F</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="317"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="359"/>
         <source>Find In Preview</source>
         <translation>Найти в предпросмотре</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="319"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="361"/>
         <source>Ctrl+W</source>
         <translation>Ctrl+W</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="324"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="366"/>
         <source>Go to Line</source>
         <translation>Перейти на линию</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="326"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="368"/>
         <source>Ctrl+L</source>
         <translation>Ctrl+L</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="329"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="371"/>
         <source>Add ToC</source>
         <translation>Добавить содержание</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="331"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="373"/>
         <source>Next Misspelled</source>
         <translation>Следющее неправильно написанное</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="332"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="374"/>
         <source>F6</source>
         <translation>F6</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="336"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="378"/>
         <source>F&amp;ormat</source>
         <translation>Ф&amp;орматировние</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="338"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="380"/>
         <source>Indent</source>
         <translation>Сделать отступ</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="339"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="381"/>
         <source>Tab</source>
         <translation>Tab</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="346"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="389"/>
         <source>Unindent</source>
         <translation>Убрать отступ</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="347"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="390"/>
         <source>Shift+Tab</source>
         <translation>Shift+Tab</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="354"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="398"/>
         <source>&amp;Action</source>
         <translation>&amp;Действия</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="376"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="420"/>
         <source>&amp;View</source>
         <translation>&amp;Вид</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="379"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="423"/>
         <source>Toggle Preview Mode</source>
         <translation>Переключить режим предпросмотра</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="380"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="424"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="386"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="430"/>
         <source>Live Preview</source>
         <translation>Предпросмотр в реальном времени</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="387"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="431"/>
         <source>Ctrl+Alt+P</source>
         <translation>Ctrl+Alt+P</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="523"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="447"/>
+        <source>Ctrl+B</source>
+        <translation>Ctrl+B</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/mainwindow_p.cpp" line="574"/>
         <source>Refresh</source>
         <translation>Обновить</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="524"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="575"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="2136"/>
-        <location filename="../src/editor/mainwindow_p.cpp" line="394"/>
+        <location filename="../src/editor/mainwindow.cpp" line="2330"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="438"/>
         <source>Split Vertically</source>
         <translation>Расположить вертикально</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="396"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="440"/>
         <source>Ctrl+Alt+S</source>
         <translation>Ctrl+Alt+S</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="401"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="452"/>
         <source>&amp;Settings</source>
         <translation>&amp;Настройки</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="405"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="456"/>
         <source>Show Line Numbers</source>
         <translation>Показывать номера строк</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="408"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="459"/>
         <source>Alt+L</source>
         <translation>Alt+L</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="414"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="465"/>
         <source>Show Tabs/Spaces</source>
         <translation>Показывать табуляторы/пробелы</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="417"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="468"/>
         <source>Alt+T</source>
         <translation>Alt+T</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="425"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="476"/>
         <source>Decrease Font Size</source>
         <translation>Уменьшить размер шрифта</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="426"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="477"/>
         <source>Ctrl+-</source>
         <translation>Ctrl+-</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="431"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="482"/>
         <source>Increase Font Size</source>
         <translation>Увеличить размер шрифта</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="432"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="483"/>
         <source>Ctrl+=</source>
         <translation>Ctrl+=</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="440"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="491"/>
         <source>Font...</source>
         <translation>Шрифт...</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="446"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="497"/>
         <source>Colors...</source>
         <translation>Цвета...</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="468"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="519"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="472"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="523"/>
         <source>&amp;Help</source>
         <translation>С&amp;правка</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="476"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="527"/>
         <source>About</source>
         <translation>О приложении</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="480"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="531"/>
         <source>About Qt</source>
         <translation>О Qt</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="498"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="549"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="501"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="552"/>
         <source>Licenses</source>
         <translation>Лицензии</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="506"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="557"/>
         <source>Tips &amp;&amp; Tricks</source>
         <translation>Советы и рекомендации</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="486"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="537"/>
         <source>About Markdown</source>
         <translation>О Markdown</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="2142"/>
+        <location filename="../src/editor/mainwindow.cpp" line="2336"/>
         <source>Split Horizontally</source>
         <translation>Расположить горизонтально</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="215"/>
+        <location filename="../src/editor/mainwindow.cpp" line="209"/>
         <source>Could not open file %1: %2</source>
         <translation>Не удалось открыть файл %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="283"/>
+        <location filename="../src/editor/mainwindow.cpp" line="296"/>
         <source>You have unsaved changes. Do you want to create a new document anyway?</source>
         <translation>У вас есть несохраненные изменения. Вы действительно хотите создать новый документ?</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="326"/>
+        <location filename="../src/editor/mainwindow.cpp" line="355"/>
         <source>You have unsaved changes. Do you want to open a new document anyway?</source>
         <translation>У вас есть несохраненные изменения. Вы действительно хотите открыть новый документ?</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="350"/>
+        <location filename="../src/editor/mainwindow.cpp" line="380"/>
         <source>Open Markdown File</source>
         <translation>Открыть Markdown файл</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="370"/>
+        <location filename="../src/editor/mainwindow.cpp" line="400"/>
         <source>Could not write to file %1: %2</source>
         <translation>Не удалось сохранить файл %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="392"/>
+        <location filename="../src/editor/mainwindow.cpp" line="425"/>
         <source>Save Markdown File</source>
         <translation>Сохранить Markdown файл</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="432"/>
+        <location filename="../src/editor/mainwindow.cpp" line="471"/>
         <source>You have unsaved changes. Do you want to exit anyway?</source>
         <translation>У вас есть несохраненные изменения. Вы действительно хотите выйти?</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="556"/>
+        <location filename="../src/editor/mainwindow.cpp" line="610"/>
         <source>About Markdown Editor</source>
         <translation>О редакторе Markdown</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="557"/>
         <source>Markdown Editor.&lt;br /&gt;&lt;br /&gt;Version &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt version %2&lt;br /&gt;&lt;br /&gt;Author - Igor Mironchik (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2026 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Licensed under GNU GPL 3.0.</source>
-        <translation>Редактор Markdown.&lt;br /&gt;&lt;br /&gt;Версия &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt версия %2&lt;br /&gt;&lt;br /&gt;Автор - Игорь Мирончик (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2026 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Лицензировано под GNU GPL 3.0.</translation>
+        <translation type="vanished">Редактор Markdown.&lt;br /&gt;&lt;br /&gt;Версия &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt версия %2&lt;br /&gt;&lt;br /&gt;Автор - Игорь Мирончик (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2026 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Лицензировано под GNU GPL 3.0.</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="587"/>
+        <location filename="../src/editor/mainwindow.cpp" line="641"/>
         <source>Heading</source>
         <translation>Заголовок</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="589"/>
+        <location filename="../src/editor/mainwindow.cpp" line="643"/>
         <source>Text</source>
         <translation>Текст</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="598"/>
+        <location filename="../src/editor/mainwindow.cpp" line="652"/>
         <source>Paragraph</source>
         <translation>Параграф</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="602"/>
+        <location filename="../src/editor/mainwindow.cpp" line="656"/>
         <source>Line Break</source>
         <translation>Перенос строки</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="604"/>
+        <location filename="../src/editor/mainwindow.cpp" line="658"/>
         <source>Blockquote</source>
         <translation>Цитата</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="606"/>
+        <location filename="../src/editor/mainwindow.cpp" line="660"/>
         <source>List Item</source>
         <translation>Элемент списка</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="608"/>
+        <location filename="../src/editor/mainwindow.cpp" line="662"/>
         <source>List</source>
         <translation>Список</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="611"/>
+        <location filename="../src/editor/mainwindow.cpp" line="665"/>
         <source>Reference Link</source>
         <translation>Ссылка</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="613"/>
+        <location filename="../src/editor/mainwindow.cpp" line="667"/>
         <source>Link</source>
         <translation>Ссылка</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="617"/>
+        <location filename="../src/editor/mainwindow.cpp" line="671"/>
         <source>Image</source>
         <translation>Картинка</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="619"/>
+        <location filename="../src/editor/mainwindow.cpp" line="673"/>
         <source>Code</source>
         <translation>Код</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="621"/>
+        <location filename="../src/editor/mainwindow.cpp" line="675"/>
         <source>Table Cell</source>
         <translation>Ячейка таблицы</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="623"/>
+        <location filename="../src/editor/mainwindow.cpp" line="677"/>
         <source>Table Row</source>
         <translation>Строка таблицы</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="625"/>
+        <location filename="../src/editor/mainwindow.cpp" line="679"/>
         <source>Table</source>
         <translation>Таблица</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="627"/>
+        <location filename="../src/editor/mainwindow.cpp" line="681"/>
         <source>Footnote Reference</source>
         <translation>Сноска</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="629"/>
+        <location filename="../src/editor/mainwindow.cpp" line="683"/>
         <source>Footnote</source>
         <translation>Сноска</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="631"/>
+        <location filename="../src/editor/mainwindow.cpp" line="685"/>
         <source>Document</source>
         <translation>Документ</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="633"/>
+        <location filename="../src/editor/mainwindow.cpp" line="687"/>
         <source>Page Break</source>
         <translation>Перенос страницы</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="635"/>
+        <location filename="../src/editor/mainwindow.cpp" line="689"/>
         <source>Anchor</source>
         <translation>Якорь</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="637"/>
+        <location filename="../src/editor/mainwindow.cpp" line="691"/>
         <source>Horizontal Line</source>
         <translation>Горизонтальная линия</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="639"/>
-        <location filename="../src/editor/mainwindow.cpp" line="863"/>
+        <location filename="../src/editor/mainwindow.cpp" line="693"/>
+        <location filename="../src/editor/mainwindow.cpp" line="919"/>
         <source>Raw HTML</source>
         <translation>Вставка HTML</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="596"/>
-        <location filename="../src/editor/mainwindow.cpp" line="641"/>
+        <location filename="../src/editor/mainwindow.cpp" line="650"/>
+        <location filename="../src/editor/mainwindow.cpp" line="695"/>
         <source>LaTeX Math Expression</source>
         <translation>LaTeX математическое выражение</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow_p.cpp" line="515"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="566"/>
         <source>Report Bug</source>
         <translation>Сообщить об ошибке</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="201"/>
+        <location filename="../src/editor/mainwindow.cpp" line="195"/>
         <source>Would you like to open auto saved content of this file?
 
 File: &quot;%1&quot;</source>
@@ -1490,199 +1531,220 @@ File: &quot;%1&quot;</source>
 Файл: &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="644"/>
+        <location filename="../src/editor/mainwindow.cpp" line="611"/>
+        <source>Markdown Editor.&lt;br /&gt;&lt;br /&gt;Version &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt version %2&lt;br /&gt;&lt;br /&gt;Author - Igor Mironchik (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2027 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Licensed under GNU GPL 3.0.</source>
+        <translation>Редактор Markdown.&lt;br /&gt;&lt;br /&gt;Версия &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt версия %2&lt;br /&gt;&lt;br /&gt;Автор - Игорь Мирончик (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2027 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Лицензировано под GNU GPL 3.0.</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/mainwindow.cpp" line="697"/>
         <source>YAML Header</source>
         <translation>YAML заголовок</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="666"/>
+        <location filename="../src/editor/mainwindow.cpp" line="719"/>
         <source>%1 in %2</source>
         <translation>%1 в %2</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="724"/>
+        <location filename="../src/editor/mainwindow.cpp" line="778"/>
         <source>Unpin Web preview scrolling to editor</source>
         <translation>Открепить скроллирование Web предпросмотра от редактора</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="729"/>
+        <location filename="../src/editor/mainwindow.cpp" line="783"/>
         <source>Pin Web preview scrolling to editor</source>
         <translation>Закрепить скроллирование Web предпросмотра к редактору</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="747"/>
+        <location filename="../src/editor/mainwindow.cpp" line="803"/>
         <source>Emphasis and strong emphasis</source>
         <translation>Выделение и жирное выделение</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="752"/>
+        <location filename="../src/editor/mainwindow.cpp" line="808"/>
         <source>Strikethrough</source>
         <translation>Зачеркивание</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="757"/>
+        <location filename="../src/editor/mainwindow.cpp" line="813"/>
         <source>Extract from the Markdown Standard</source>
         <translation>Выжимка из стандарта Markdown</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="771"/>
+        <location filename="../src/editor/mainwindow.cpp" line="827"/>
         <source>ATX headings</source>
         <translation>ATX заголовок</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="773"/>
+        <location filename="../src/editor/mainwindow.cpp" line="829"/>
         <source>Setext headings</source>
         <translation>Setext заголовок</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="785"/>
+        <location filename="../src/editor/mainwindow.cpp" line="841"/>
         <source>Paragraphs</source>
         <translation>Параграфы</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="790"/>
+        <location filename="../src/editor/mainwindow.cpp" line="846"/>
         <source>Hard line breaks</source>
         <translation>Жесткие переносы строк</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="794"/>
+        <location filename="../src/editor/mainwindow.cpp" line="850"/>
         <source>Block quotes</source>
         <translation>Цитаты</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="800"/>
+        <location filename="../src/editor/mainwindow.cpp" line="856"/>
         <source>List items</source>
         <translation>Элементы списка</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="803"/>
+        <location filename="../src/editor/mainwindow.cpp" line="859"/>
         <source>Task list items</source>
         <translation>Элементы списка задач</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="809"/>
+        <location filename="../src/editor/mainwindow.cpp" line="865"/>
         <source>Lists</source>
         <translation>Списки</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="813"/>
-        <location filename="../src/editor/mainwindow.cpp" line="824"/>
+        <location filename="../src/editor/mainwindow.cpp" line="869"/>
+        <location filename="../src/editor/mainwindow.cpp" line="880"/>
         <source>Links</source>
         <translation>Ссылки</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="814"/>
-        <location filename="../src/editor/mainwindow.cpp" line="825"/>
+        <location filename="../src/editor/mainwindow.cpp" line="870"/>
+        <location filename="../src/editor/mainwindow.cpp" line="881"/>
         <source>Reference links</source>
         <translation>Ссылки по сноскам</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="816"/>
-        <location filename="../src/editor/mainwindow.cpp" line="827"/>
+        <location filename="../src/editor/mainwindow.cpp" line="872"/>
+        <location filename="../src/editor/mainwindow.cpp" line="883"/>
         <source>Autolinks</source>
         <translation>Автоматические ссылки</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="828"/>
+        <location filename="../src/editor/mainwindow.cpp" line="884"/>
         <source>Images</source>
         <translation>Картинки</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="839"/>
+        <location filename="../src/editor/mainwindow.cpp" line="895"/>
         <source>Code spans</source>
         <translation>Внутристрочные фрагменты кода</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="844"/>
+        <location filename="../src/editor/mainwindow.cpp" line="900"/>
         <source>Fenced code blocks</source>
         <translation>Огороженные блоки кода</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="847"/>
+        <location filename="../src/editor/mainwindow.cpp" line="903"/>
         <source>Indented code blocks</source>
         <translation>Блоки кода с отступами</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="858"/>
+        <location filename="../src/editor/mainwindow.cpp" line="914"/>
         <source>Thematic breaks</source>
         <translation>Тематические разрывы</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="869"/>
+        <location filename="../src/editor/mainwindow.cpp" line="925"/>
         <source>HTML blocks</source>
         <translation>HTML блоки</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="877"/>
+        <location filename="../src/editor/mainwindow.cpp" line="933"/>
         <source>Tables</source>
         <translation>Таблицы</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="885"/>
+        <location filename="../src/editor/mainwindow.cpp" line="941"/>
         <source>Blank lines</source>
         <translation>Пустые строки</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="968"/>
-        <location filename="../src/editor/mainwindow_p.cpp" line="459"/>
+        <location filename="../src/editor/mainwindow.cpp" line="1019"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="510"/>
         <source>Dark Mode</source>
         <translation>Ночной режим</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="972"/>
-        <location filename="../src/editor/mainwindow_p.cpp" line="459"/>
+        <location filename="../src/editor/mainwindow.cpp" line="1023"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="510"/>
         <source>Light Mode</source>
         <translation>Дневной режим</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="992"/>
+        <location filename="../src/editor/mainwindow.cpp" line="1086"/>
+        <source>You have unsaved changes. Save the document? Otherwise, all changes will be lost.</source>
+        <translation>У вас есть несохраненные изменения. Сохранить документ? В противном случае все изменения будут утеряны.</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/mainwindow.cpp" line="1101"/>
+        <source>Switch To Text Editor</source>
+        <translation>Переключиться в режим редактирования текста</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/mainwindow.cpp" line="1113"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="445"/>
+        <source>Switch To Block Editor</source>
+        <translation>Переключиться в режим редактирования блоков</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/mainwindow.cpp" line="1150"/>
         <source>Scroll Web Preview To</source>
         <translation>Прокрутить предпросмотр к</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="1480"/>
+        <location filename="../src/editor/mainwindow.cpp" line="1682"/>
         <source>&lt;b&gt;Line:&lt;/b&gt; %1, &lt;b&gt;Col:&lt;/b&gt; %2</source>
         <translation>&lt;b&gt;Строка:&lt;/b&gt; %1, &lt;b&gt;Колонка:&lt;/b&gt; %2</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="1541"/>
-        <location filename="../src/editor/mainwindow.cpp" line="1810"/>
+        <location filename="../src/editor/mainwindow.cpp" line="1743"/>
+        <location filename="../src/editor/mainwindow.cpp" line="2016"/>
         <source>You have unsaved changes. Please save document first.</source>
         <translation>У вас есть несохраненные изменения. Пожалуйста, сохраните документ.</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="1557"/>
+        <location filename="../src/editor/mainwindow.cpp" line="1759"/>
         <source>&amp;Navigation</source>
         <translation>Файл&amp;ы</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="1634"/>
+        <location filename="../src/editor/mainwindow.cpp" line="1836"/>
         <source>HTML preview is ready. Modifications in files will not update HTML preview till you save changes.</source>
         <translation>Предпросмотр HTML готов. Изменения в файлах не будут обновлять предпросмотр HTML, пока вы не сохраните изменения.</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="1646"/>
+        <location filename="../src/editor/mainwindow.cpp" line="1848"/>
         <source>This document doesn&apos;t have linked documents.</source>
         <translation>В этом документе нет других подключенных Markdown документов.</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="1986"/>
+        <location filename="../src/editor/mainwindow.cpp" line="2192"/>
         <source>%1[*] - Markdown Editor%2</source>
         <translation>%1[*] - Markdown редактор%2</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="1988"/>
+        <location filename="../src/editor/mainwindow.cpp" line="2196"/>
         <source> [Preview Mode]</source>
         <translation> [Режим просмотра]</translation>
     </message>
     <message>
-        <location filename="../src/editor/mainwindow.cpp" line="1994"/>
+        <location filename="../src/editor/mainwindow.cpp" line="2202"/>
         <source>Show Only Current File...</source>
         <translation>Показать только текущий файл...</translation>
     </message>
     <message>
-        <location filename="../src/editor/editor.cpp" line="1265"/>
-        <location filename="../src/editor/mainwindow_p.cpp" line="495"/>
+        <location filename="../src/editor/editor.cpp" line="1363"/>
+        <location filename="../src/editor/mainwindow_p.cpp" line="546"/>
         <source>Extract from the standard</source>
         <translation>Выжимка из стандарта Markdown</translation>
     </message>
@@ -1690,27 +1752,27 @@ File: &quot;%1&quot;</source>
 <context>
     <name>MdEditor::SettingsDlg</name>
     <message>
-        <location filename="../src/editor/settings.cpp" line="88"/>
+        <location filename="../src/editor/settings.cpp" line="89"/>
         <source>Colors</source>
         <translation>Цвета</translation>
     </message>
     <message>
-        <location filename="../src/editor/settings.cpp" line="89"/>
+        <location filename="../src/editor/settings.cpp" line="90"/>
         <source>Font</source>
         <translation>Шрифт</translation>
     </message>
     <message>
-        <location filename="../src/editor/settings.cpp" line="90"/>
+        <location filename="../src/editor/settings.cpp" line="91"/>
         <source>Editor</source>
         <translation>Редктор</translation>
     </message>
     <message>
-        <location filename="../src/editor/settings.cpp" line="91"/>
+        <location filename="../src/editor/settings.cpp" line="92"/>
         <source>Preview</source>
         <translation>Предпросмотр</translation>
     </message>
     <message>
-        <location filename="../src/editor/settings.cpp" line="92"/>
+        <location filename="../src/editor/settings.cpp" line="93"/>
         <source>Plugins</source>
         <translation>Плагины</translation>
     </message>
@@ -1782,22 +1844,22 @@ File: &quot;%1&quot;</source>
         <translation>PDF (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="481"/>
+        <location filename="../src/converter/main_window.cpp" line="484"/>
         <source>Markdown processed...</source>
         <translation>Markdown документ обработан...</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="482"/>
+        <location filename="../src/converter/main_window.cpp" line="485"/>
         <source>PDF generated. Have a look at the result. Thank you.</source>
         <translation>Документ преобразован в PDF. Посмотрите на результат. Спасибо.</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="486"/>
+        <location filename="../src/converter/main_window.cpp" line="489"/>
         <source>Error during rendering PDF...</source>
         <translation>Ошибка преобразования в PDF...</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="487"/>
+        <location filename="../src/converter/main_window.cpp" line="490"/>
         <source>%1
 
 Output PDF is broken. Sorry.</source>
@@ -1806,22 +1868,22 @@ Output PDF is broken. Sorry.</source>
 Выходной PDF документ некорректен. Извините.</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="489"/>
+        <location filename="../src/converter/main_window.cpp" line="492"/>
         <source>Canceled...</source>
         <translation>Отменено...</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="489"/>
+        <location filename="../src/converter/main_window.cpp" line="492"/>
         <source>PDF generation is canceled.</source>
         <translation>Преобразование в PDF отмененно.</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="493"/>
+        <location filename="../src/converter/main_window.cpp" line="496"/>
         <source>Markdown is empty...</source>
         <translation>Markdown документ пуст...</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="493"/>
+        <location filename="../src/converter/main_window.cpp" line="496"/>
         <source>Input Markdown file is empty. Nothing saved.</source>
         <translation>Входной Markdown документ пуст. Ничего не сохранено.</translation>
     </message>
@@ -1829,116 +1891,120 @@ Output PDF is broken. Sorry.</source>
 <context>
     <name>MdPdf::MainWindow</name>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="543"/>
+        <location filename="../src/converter/main_window.cpp" line="546"/>
         <source>MD-PDF Converter</source>
         <translation>Конвертер в PDF</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="545"/>
+        <location filename="../src/converter/main_window.cpp" line="548"/>
         <source>&amp;File</source>
         <translation>&amp;Файл</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="548"/>
+        <location filename="../src/converter/main_window.cpp" line="551"/>
         <source>&amp;Quit</source>
         <translation>&amp;Выход</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="552"/>
+        <location filename="../src/converter/main_window.cpp" line="555"/>
         <source>&amp;Settings</source>
         <translation>&amp;Настройки</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="561"/>
-        <location filename="../src/converter/main_window.cpp" line="770"/>
+        <location filename="../src/converter/main_window.cpp" line="564"/>
+        <location filename="../src/converter/main_window.cpp" line="775"/>
         <source>Light Mode</source>
         <translation>Дневной режим</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="561"/>
-        <location filename="../src/converter/main_window.cpp" line="766"/>
+        <location filename="../src/converter/main_window.cpp" line="564"/>
+        <location filename="../src/converter/main_window.cpp" line="771"/>
         <source>Dark Mode</source>
         <translation>Ночной режим</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="569"/>
+        <location filename="../src/converter/main_window.cpp" line="572"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="573"/>
+        <location filename="../src/converter/main_window.cpp" line="576"/>
         <source>&amp;Help</source>
         <translation>С&amp;правка</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="577"/>
+        <location filename="../src/converter/main_window.cpp" line="580"/>
         <source>About</source>
         <translation>О приложении</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="581"/>
+        <location filename="../src/converter/main_window.cpp" line="584"/>
         <source>About Qt</source>
         <translation>О Qt</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="586"/>
+        <location filename="../src/converter/main_window.cpp" line="589"/>
         <source>Licenses</source>
         <translation>Лицензии</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="592"/>
+        <location filename="../src/converter/main_window.cpp" line="595"/>
         <source>Report Bug</source>
         <translation>Сообщить об ошибке</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="696"/>
+        <location filename="../src/converter/main_window.cpp" line="699"/>
         <source>About MD-PDF Converter</source>
         <translation>О конвертере в PDF</translation>
     </message>
     <message>
-        <location filename="../src/converter/main_window.cpp" line="697"/>
+        <location filename="../src/converter/main_window.cpp" line="700"/>
+        <source>MD-PDF Converter.&lt;br /&gt;&lt;br /&gt;Version &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt version %2&lt;br /&gt;&lt;br /&gt;md-pdf-lib version %4&lt;br /&gt;&lt;br /&gt;Author - Igor Mironchik (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2027 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Licensed under GNU GPL 3.0.</source>
+        <translation>MD-PDF конвертер.&lt;br /&gt;&lt;br /&gt;Версия &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt версия %2&lt;br /&gt;&lt;br /&gt;md-pdf-lib версия %4&lt;br /&gt;&lt;br /&gt;Автор - Игорь Мирончик (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2027 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Лицензировано под GNU GPL 3.0.</translation>
+    </message>
+    <message>
         <source>MD-PDF Converter.&lt;br /&gt;&lt;br /&gt;Version &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt version %2&lt;br /&gt;&lt;br /&gt;md-pdf-lib version %4&lt;br /&gt;&lt;br /&gt;Author - Igor Mironchik (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2026 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Licensed under GNU GPL 3.0.</source>
-        <translation>MD-PDF конвертер.&lt;br /&gt;&lt;br /&gt;Версия &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt версия %2&lt;br /&gt;&lt;br /&gt;md-pdf-lib версия %4&lt;br /&gt;&lt;br /&gt;Автор - Игорь Мирончик (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2026 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Лицензировано под GNU GPL 3.0.</translation>
+        <translation type="vanished">MD-PDF конвертер.&lt;br /&gt;&lt;br /&gt;Версия &lt;a href=&quot;https://github.com/igormironchik/markdown-tools/commit/%3&quot;&gt;%1&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;md4qt версия %2&lt;br /&gt;&lt;br /&gt;md-pdf-lib версия %4&lt;br /&gt;&lt;br /&gt;Автор - Игорь Мирончик (&lt;a href=&quot;mailto:igor.mironchik@gmail.com&quot;&gt;igor.mironchik at gmail dot com&lt;/a&gt;).&lt;br /&gt;&lt;br /&gt;Copyright (c) 2026 Igor Mironchik.&lt;br /&gt;&lt;br /&gt;Лицензировано под GNU GPL 3.0.</translation>
     </message>
 </context>
 <context>
     <name>MdPdf::PdfRenderer</name>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="148"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="152"/>
         <source>Unable to create font manager.</source>
         <translation>Не удалось создать менеджер шрифтов.</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="160"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="164"/>
         <source>Rendering PDF...</source>
         <translation>Преобразование в PDF...</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="488"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="494"/>
         <source>Saving PDF...</source>
         <translation>Сохранение PDF...</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="2338"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="2347"/>
         <source>Drawing paragraph.</source>
         <translation>Рисую параграф.</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="2919"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="2928"/>
         <source>The author did a mistake with justified alignment. Please send a bug report.</source>
         <translation>Автор допустил ошибку в выравнивании по ширине. Создайте отчет об ошибке, пожалуйста.</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3697"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3926"/>
         <source>Loading image.</source>
         <translation>Загружаю картинку.</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3721"/>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3760"/>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3767"/>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3916"/>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4028"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3950"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3997"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4004"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4153"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4265"/>
         <source>Unable to load image: %1.
 
 If this image is in Web, please be sure you are connected to the Internet. I&apos;m sorry for the inconvenience.</source>
@@ -1947,9 +2013,9 @@ If this image is in Web, please be sure you are connected to the Internet. I&apo
 Если эта картинка в сети Интернет, убедитесь, что вы подключены к сети. Прошу прощения за неудобства.</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3957"/>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="3978"/>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4022"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4194"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4215"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4259"/>
         <source>Hmm, I don&apos;t know how to load this image: %1.
 
 This image is not a local existing file, and not in the Web. Check your Markdown.</source>
@@ -1958,22 +2024,22 @@ This image is not a local existing file, and not in the Web. Check your Markdown
 Эта картинка не локальный файл и не в сети Интернет. Проверьте Markdown документ.</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4081"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4359"/>
         <source>Drawing code.</source>
         <translation>Рисую код.</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4284"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4562"/>
         <source>Drawing blockquote.</source>
         <translation>Рисую цитату.</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4510"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4788"/>
         <source>Drawing list.</source>
         <translation>Рисую список.</translation>
     </message>
     <message>
-        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="4909"/>
+        <location filename="../3rdparty/md-pdf-lib/src/renderer.cpp" line="5187"/>
         <source>Drawing table.</source>
         <translation>Рисую таблицу.</translation>
     </message>
@@ -2098,6 +2164,24 @@ This image is not a local existing file, and not in the Web. Check your Markdown
         <location filename="../src/converter/progress.ui" line="62"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <location filename="../src/editor/blocks/undoeditblock.cpp" line="28"/>
+        <source>Edit Block</source>
+        <translation>Редактировать блок</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/blocks/undoeditcell.cpp" line="17"/>
+        <source>Edit Cell</source>
+        <translation>Редактировать ячейку</translation>
+    </message>
+    <message>
+        <location filename="../src/editor/blocks/yaml.cpp" line="313"/>
+        <source>Syntax Error in YAML</source>
+        <translation>Синтаксическая ошибка в YAML</translation>
     </message>
 </context>
 <context>

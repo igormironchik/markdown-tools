@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Igor Mironchik <igor.mironchik@gmail.com>
+    SPDX-FileCopyrightText: 2027 Igor Mironchik <igor.mironchik@gmail.com>
     SPDX-License-Identifier: GPL-3.0-or-later
 */
 
@@ -703,7 +703,7 @@ void MainWindow::about()
            "md-pdf-lib version %4<br /><br />"
            "Author - Igor Mironchik (<a href=\"mailto:igor.mironchik@gmail.com\">igor.mironchik at gmail dot "
            "com</a>).<br /><br />"
-           "Copyright (c) 2026 Igor Mironchik.<br /><br />"
+           "Copyright (c) 2027 Igor Mironchik.<br /><br />"
            "Licensed under GNU GPL 3.0.")
             .arg(MdUtils::c_version, MdUtils::c_md4qtVersion, MdUtils::c_commit, MdUtils::c_mdPdfLibVersion),
         QMessageBox::NoButton,
