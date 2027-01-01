@@ -113,7 +113,7 @@ void Paragraph::updateFont(const QFont &f)
     }
 
     m_layout.invalidate();
-    updateGeometry();
+    onUpdateLayout();
     update();
 }
 

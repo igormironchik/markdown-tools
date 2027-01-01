@@ -110,8 +110,8 @@ BlocksPane::BlocksPane(const Settings &s,
 
     connect(m_undo, &QUndoStack::canUndoChanged, m_undoAction, &QAction::setEnabled);
     connect(m_undo, &QUndoStack::canRedoChanged, m_redoAction, &QAction::setEnabled);
-    connect(m_undoAction, &QAction::triggered, m_undo, &QUndoStack::undo);
-    connect(m_redoAction, &QAction::triggered, m_undo, &QUndoStack::redo);
+    connect(m_undoAction, &QAction::triggered, this, &BlocksPane::undo);
+    connect(m_redoAction, &QAction::triggered, this, &BlocksPane::redo);
     connect(m_undo, &QUndoStack::canUndoChanged, mainWindow, &MainWindow::setWindowModified);
 }
 
@@ -123,6 +123,48 @@ BlocksPane::~BlocksPane()
 
     m_workingThread->quit();
     m_workingThread->wait();
+}
+
+void BlocksPane::undo()
+{
+    setUpdatesEnabled(false);
+
+    if (childrenLayout()) {
+        childrenLayout()->setEnabled(false);
+    }
+
+    m_undo->undo();
+
+    init();
+
+    if (childrenLayout()) {
+        childrenLayout()->setEnabled(true);
+        childrenLayout()->activate();
+    }
+
+    updateGeometry();
+    setUpdatesEnabled(true);
+}
+
+void BlocksPane::redo()
+{
+    setUpdatesEnabled(false);
+
+    if (childrenLayout()) {
+        childrenLayout()->setEnabled(false);
+    }
+
+    m_undo->redo();
+
+    init();
+
+    if (childrenLayout()) {
+        childrenLayout()->setEnabled(true);
+        childrenLayout()->activate();
+    }
+
+    updateGeometry();
+    setUpdatesEnabled(true);
 }
 
 const QString &BlocksPane::docName() const
@@ -172,6 +214,10 @@ qsizetype BlocksPane::footnotesCount() const
 
 void BlocksPane::appendFootnote(Block *child)
 {
+    if (!m_firstFootnote) {
+        m_firstFootnote = child;
+    }
+
     ++m_footnotesCount;
 
     if (m_lastFootnote) {
@@ -181,6 +227,11 @@ void BlocksPane::appendFootnote(Block *child)
     }
 
     m_lastFootnote = child;
+}
+
+Block *BlocksPane::firstFootnote() const
+{
+    return m_firstFootnote;
 }
 
 qsizetype BlocksPane::linkRefsCount() const

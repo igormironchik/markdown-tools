@@ -6,6 +6,7 @@
 // md-editor include.
 #include "undoeditblock.h"
 #include "blockscollector.h"
+#include "blockspane.h"
 #include "itemreplacer.h"
 
 namespace MdEditor
@@ -56,32 +57,96 @@ void processHeading(QSharedPointer<MD::Document> doc,
     }
 }
 
-void UndoEditBlock::redo()
+void undoHeading(QSharedPointer<MD::Document> doc,
+                    QSharedPointer<MD::Item> item)
 {
-    auto p = replace(m_doc, m_editor.m_current, m_collectFrom->items().at(1));
+    if (item->type() == MD::ItemType::Heading) {
+        auto headings = doc->labeledHeadings();
 
-    if (p.first && p.second > -1) {
-        for (auto i = 2; i < m_collectFrom->items().size(); ++i) {
-            processHeading(m_doc, m_collectFrom->items().at(i));
-            p.first->insertItem(++p.second, m_collectFrom->items().at(i));
+        const auto h = item.staticCast<MD::Heading>();
+
+        for (const auto &l : std::as_const(h->labelVariants())) {
+            headings.remove(l);
         }
 
-        BlocksCollector c;
-        c.collect(m_hash,
-                  m_settings,
-                  m_doc,
-                  m_blocksPane,
-                  m_editor.m_parent,
-                  m_thread,
-                  m_editor,
-                  m_collectFrom,
-                  m_editor.m_idx,
-                  m_wd);
+        doc->setLabeledHeadings(headings);
     }
+}
+
+void UndoEditBlock::redo()
+{
+    if (m_oldItem && m_idxs.m_idxs.isEmpty()) {
+        return;
+    }
+
+    Block *parent = nullptr;
+
+    if (!m_oldItem) {
+        m_idxs = findIndexes(m_doc, m_editor.m_current);
+        m_oldItem = m_editor.m_current->clone(m_doc.get());
+        parent = findParentBlock(m_idxs, m_blocksPane, m_doc);
+        m_editor.m_current = nullptr;
+        m_editor.m_parent = nullptr;
+    } else {
+        parent = findParentBlock(m_idxs, m_blocksPane, m_doc);
+        parent->takeBlockAt(m_idxs.m_idxs.back())->deleteLater();
+    }
+
+    auto p = replace(m_doc, m_collectFrom->items().at(1), m_idxs);
+
+    m_hash.remove(p.m_current);
+
+    for (auto i = 2; i < m_collectFrom->items().size(); ++i) {
+        processHeading(m_doc, m_collectFrom->items().at(i));
+        p.m_parent->insertItem(m_idxs.m_idxs.back() + i - 1, m_collectFrom->items().at(i));
+    }
+
+    BlocksCollector c;
+    c.collect(m_hash,
+              m_settings,
+              m_doc,
+              m_blocksPane,
+              parent,
+              m_thread,
+              m_editor,
+              m_collectFrom,
+              m_editor.m_idx,
+              m_wd);
 }
 
 void UndoEditBlock::undo()
 {
+    auto p = replace(m_doc, m_oldItem, m_idxs);
+
+    auto parent = findParentBlock(m_idxs, m_blocksPane, m_doc);
+    parent->takeBlockAt(m_idxs.m_idxs.back())->deleteLater();
+    m_hash.remove(p.m_current);
+
+    auto items = p.m_parent->items();
+
+    for (auto i = 2; i < m_collectFrom->items().size(); ++i) {
+        undoHeading(m_doc, m_collectFrom->items().at(i));
+        m_hash.remove(items.at(m_idxs.m_idxs.back() + 1).get());
+        parent->takeBlockAt(m_editor.m_idx)->deleteLater();
+        items.removeAt(m_idxs.m_idxs.back() + 1);
+    }
+
+    p.m_parent->setItems(items);
+
+    auto doc = QSharedPointer<MD::Document>::create();
+    doc->appendItem(m_oldItem);
+
+    BlocksCollector c;
+    c.collect(m_hash,
+              m_settings,
+              m_doc,
+              m_blocksPane,
+              parent,
+              m_thread,
+              m_editor,
+              doc,
+              m_editor.m_idx,
+              m_wd);
 }
 
 } /* namespace MdEditor */

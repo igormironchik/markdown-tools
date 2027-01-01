@@ -4,7 +4,10 @@
 */
 
 // md-editor include.
+#include "block.h"
+#include "blockspane.h"
 #include "itemreplacer.h"
+#include "footnote.h"
 
 namespace MdEditor
 {
@@ -53,83 +56,159 @@ void processHeading(QSharedPointer<MD::Document> doc,
     }
 }
 
-std::pair<MD::Block *,
-          qsizetype>
-replace(QSharedPointer<MD::Document> doc,
+Indexes
+findIndexes(QSharedPointer<MD::Document> doc,
         QSharedPointer<MD::Item> item,
         MD::Item *oldItem,
-        QSharedPointer<MD::Item> newItem)
+        Indexes idxs)
 {
     if (isBlock(item.get())) {
         auto block = item.staticCast<MD::Block>();
 
         qsizetype i = 0;
+        const auto size = idxs.m_idxs.size() + 1;
 
-        MD::Block::Items items = block->items();
+        for (auto it = block->items().cbegin(), last = block->items().cend(); it != last; ++it) {
+            idxs.m_idxs.append(i);
 
-        for (auto it = items.begin(), last = items.end(); it != last; ++it) {
             if (it->get() == oldItem) {
-                processHeading(doc, oldItem, newItem);
-
-                *it = newItem;
-
-                block->setItems(items);
-
-                return std::make_pair(block.get(), i);
+                return idxs;
             }
 
-            auto p = replace(doc, *it, oldItem, newItem);
+            auto ret = findIndexes(doc, *it, oldItem, idxs);
 
-            if (p.first) {
-                return p;
+            if (ret.m_idxs.size() > size) {
+                return ret;
+            }
+
+            ++i;
+
+            idxs.m_idxs.removeLast();
+        }
+    }
+
+    return {};
+}
+
+Indexes
+findIndexes(QSharedPointer<MD::Document> doc,
+            MD::Item *oldItem)
+{
+    Indexes idxs;
+    idxs.m_collection = Indexes::Item;
+
+    qsizetype i = 0;
+    const auto size = idxs.m_idxs.size() + 1;
+
+    for (auto it = std::next(doc->items().cbegin()), last = doc->items().cend(); it != last; ++it) {
+        idxs.m_idxs.append(i);
+
+        if (it->get() == oldItem) {
+            return idxs;
+        }
+
+        auto ret = findIndexes(doc, *it, oldItem, idxs);
+
+        if (ret.m_idxs.size() > size) {
+            return ret;
+        }
+
+        ++i;
+
+        idxs.m_idxs.removeLast();
+    }
+
+    i = 0;
+    idxs.m_collection = Indexes::Footnote;
+
+    for (auto it = doc->footnotesMap().cbegin(), last = doc->footnotesMap().cend(); it != last; ++it) {
+        idxs.m_idxs.append(i);
+
+        auto ret = findIndexes(doc, it.value().footnote(), oldItem, idxs);
+
+        if (ret.m_idxs.size() > size) {
+            return ret;
+        }
+
+        ++i;
+
+        idxs.m_idxs.removeLast();
+    }
+
+    return {};
+}
+
+Block * findParentBlock(const Indexes &idxs, BlocksPane *pane, QSharedPointer<MD::Document> doc)
+{
+    Block *root = pane;
+
+    if (idxs.m_collection == Indexes::Item) {
+        for (auto i = 0; i < idxs.m_idxs.size() - 1; ++i) {
+            root = root->childrenBlocks().at(idxs.m_idxs.at(i));
+        }
+    } else {
+        qsizetype i = 0;
+        MD::Footnote *f = nullptr;
+
+        for (auto it = doc->footnotesMap().cbegin(), last = doc->footnotesMap().cend(); it != last; ++it) {
+            if (i == idxs.m_idxs.front()) {
+                f = it.value().footnote().get();
+                break;
             }
 
             ++i;
         }
+
+        const auto first = pane->blockIndex(pane->firstFootnote());
+
+        i = first;
+
+        for (; i < pane->footnotesCount() + first; ++i) {
+            root = pane->childrenBlocks().at(i);
+
+            if (root->mdItem() == f) {
+                break;
+            }
+        }
+
+        for (auto i = 1; i < idxs.m_idxs.size() - 1; ++i) {
+            root = root->childrenBlocks().at(idxs.m_idxs.at(i));
+        }
     }
 
-    return std::make_pair(nullptr, -1);
+    return root;
 }
 
-std::pair<MD::Block *,
-          qsizetype>
-replace(QSharedPointer<MD::Document> doc,
-        MD::Item *oldItem,
-        QSharedPointer<MD::Item> newItem)
+Replaced replace(QSharedPointer<MD::Document> doc,
+                 QSharedPointer<MD::Item> newItem,
+                 const Indexes &idxs)
 {
-    qsizetype i = 0;
+    Replaced ret;
 
-    MD::Block::Items items = doc->items();
+    if (idxs.m_collection == Indexes::Item) {
+        ret.m_parent = static_cast<MD::Block *>(doc->items().at(idxs.m_idxs.front() + 1).get());
+    } else {
+        qsizetype i = 0;
 
-    for (auto it = items.begin(), last = items.end(); it != last; ++it) {
-        if (it->get() == oldItem) {
-            processHeading(doc, oldItem, newItem);
-
-            *it = newItem;
-
-            doc->setItems(items);
-
-            return std::make_pair(doc.get(), i);
-        }
-
-        auto p = replace(doc, *it, oldItem, newItem);
-
-        if (p.first) {
-            return p;
-        }
-
-        ++i;
-    }
-
-    for (auto it = doc->footnotesMap().begin(), last = doc->footnotesMap().end(); it != last; ++it) {
-        auto p = replace(doc, it.value().footnote(), oldItem, newItem);
-
-        if (p.first) {
-            return p;
+        for (auto it = doc->footnotesMap().cbegin(), last = doc->footnotesMap().cend(); it != last; ++it) {
+            if (i == idxs.m_idxs.front()) {
+                ret.m_parent = it.value().footnote().get();
+                break;
+            }
         }
     }
 
-    return std::make_pair(nullptr, -1);
+    for (auto i = 1; i < idxs.m_idxs.size() - 1; ++i) {
+        ret.m_parent = static_cast<MD::Block *>(ret.m_parent->items().at(idxs.m_idxs.at(i)).get());
+    }
+
+    auto items = ret.m_parent->items();
+    ret.m_current = items.at(idxs.m_idxs.back()).get();
+    processHeading(doc, ret.m_current, newItem);
+    items[idxs.m_idxs.back()] = newItem;
+    ret.m_parent->setItems(items);
+
+    return ret;
 }
 
 } /* namespace MdEditor */

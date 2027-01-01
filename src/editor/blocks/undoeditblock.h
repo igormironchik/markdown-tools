@@ -7,6 +7,7 @@
 
 // md-editor include.
 #include "block.h"
+#include "itemreplacer.h"
 
 // md4qt include.
 #include <md4qt/src/doc.h>
@@ -53,6 +54,8 @@ private:
     QThread *m_thread = nullptr;
     QSharedPointer<MD::Document> m_collectFrom;
     QString m_wd;
+    QSharedPointer<MD::Item> m_oldItem;
+    Indexes m_idxs;
 }; // class UndoEditBlock
 
 } /* namespace MdEditor */

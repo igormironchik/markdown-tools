@@ -49,6 +49,7 @@ public:
 
     qsizetype footnotesCount() const;
     void appendFootnote(Block *child);
+    Block *firstFootnote() const;
 
     qsizetype linkRefsCount() const;
     void appendLinkRef(Block *child);
@@ -72,6 +73,8 @@ public Q_SLOTS:
     void deinitEditMenu();
     void scrollTo(const QString &label);
     void openUrl(const QString &url);
+    void undo();
+    void redo();
 
 private:
     Q_DISABLE_COPY(BlocksPane)
@@ -84,6 +87,7 @@ private:
     QMenu *m_standardEditMenu = nullptr;
     MainWindow *m_mainWindow = nullptr;
     Block *m_lastFootnote = nullptr;
+    Block *m_firstFootnote = nullptr;
     Block *m_lastLinkRef = nullptr;
     QScrollArea *m_scroll = nullptr;
     QUndoStack *m_undo = nullptr;
