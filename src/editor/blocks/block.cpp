@@ -128,7 +128,7 @@ void Block::applyEdits(QHash<MD::Item *,
             command.redo();
         }
 
-        blocksPane()->mainWindow()->setWindowModified(modified);
+        blocksPane()->mainWindow()->setWindowModified(blocksPane()->mainWindow()->isWindowModified() || modified);
     }
 }
 

@@ -225,7 +225,7 @@ void Table::applyEdits(QHash<MD::Item *,
 
             updateGeometry();
 
-            blocksPane()->mainWindow()->setWindowModified(modified);
+            blocksPane()->mainWindow()->setWindowModified(blocksPane()->mainWindow()->isWindowModified() || modified);
         }
     }
 }
