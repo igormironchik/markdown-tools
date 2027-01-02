@@ -51,9 +51,6 @@ public:
     void updateFont(const QFont &f) override;
     MD::Item *mdItem() const override;
 
-    QSize minimumSizeHint() const override;
-    QSize sizeHint() const override;
-
 protected:
     void paintEvent(QPaintEvent *) override;
     void resizeEvent(QResizeEvent *e) override;

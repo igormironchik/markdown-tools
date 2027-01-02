@@ -112,16 +112,6 @@ Table::Table(const Settings &s,
 
 Table::~Table() = default;
 
-QSize Table::minimumSizeHint() const
-{
-    return m_layout->sizeHint();
-}
-
-QSize Table::sizeHint() const
-{
-    return minimumSizeHint();
-}
-
 MD::Item *Table::mdItem() const
 {
     return m_t;

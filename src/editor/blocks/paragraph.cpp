@@ -63,17 +63,6 @@ void Paragraph::onFirstBaselineChanged()
     Q_EMIT firstBaselineChanged();
 }
 
-QSize Paragraph::sizeHint() const
-{
-    return m_layout.optimalSize();
-}
-
-QSize Paragraph::minimumSizeHint() const
-{
-    const QFontMetrics fm(font());
-    return QSize(fm.averageCharWidth(), fm.lineSpacing());
-}
-
 int Paragraph::firstBaseline() const
 {
     return m_layout.firstBaseline();

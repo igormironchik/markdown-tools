@@ -46,9 +46,6 @@ public:
     void updateFont(const QFont &f) override;
     MD::Item *mdItem() const override;
 
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
-
 private:
     void calcMarkerWidth(int number);
 

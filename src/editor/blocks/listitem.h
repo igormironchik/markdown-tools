@@ -50,9 +50,6 @@ public:
     MD::Item *mdItem() const override;
     int firstBaseline() const override;
 
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
-
 protected:
     void paintEvent(QPaintEvent *) override;
 

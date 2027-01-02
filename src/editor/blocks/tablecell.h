@@ -40,8 +40,6 @@ public:
               BlocksPane *pane);
     ~TableCell() override;
 
-    QSize minimumSizeHint() const override;
-    QSize sizeHint() const override;
     int heightForWidth(int w) const override;
 
     MD::Item *mdItem() const override;
