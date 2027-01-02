@@ -78,7 +78,8 @@ void DataParser::onData(const QString &md,
                         unsigned long long int counter,
                         MdEditor::SyntaxVisitor syntax,
                         const MdPdf::PluginsCfg &pluginsCfg,
-                        QSharedPointer<MdUtils::BlockLines> blocks)
+                        QSharedPointer<MdUtils::BlockLines> blocks,
+                        QSharedPointer<MD::Document> contextDoc)
 {
     m_data.clear();
     m_data.push_back(md);
@@ -88,6 +89,7 @@ void DataParser::onData(const QString &md,
     m_syntax = syntax;
     m_pluginsCfg = pluginsCfg;
     m_oldBlocks = blocks;
+    m_contextDoc = contextDoc;
 
     Q_EMIT newData();
 }
@@ -107,11 +109,15 @@ void DataParser::onParse()
 
         setPlugins(m_parser, m_pluginsCfg, true);
 
-        const auto doc = m_parser.parse(stream, m_path, m_fileName);
+        const auto doc = m_parser.parse(
+            stream,
+            m_path,
+            m_fileName,
+            (m_contextDoc ? m_contextDoc->clone().staticCast<MD::Document>() : QSharedPointer<MD::Document>::create()));
 
         m_data.clear();
 
-        m_syntax.highlight(&lines, doc, m_syntax.colors());
+        m_syntax.highlight(&lines, doc, m_syntax.colors(), m_contextDoc);
 
         const auto ids = generateIds(doc);
 
@@ -638,6 +644,8 @@ struct EditorPrivate {
     Editor::ItemsMap m_itemsMap;
     //! Lines of blocks.
     QSharedPointer<MdUtils::BlockLines> m_blockLines;
+    //! Context init doc.
+    QSharedPointer<MD::Document> m_contextDoc;
     //! Syntax highlighter.
     SyntaxVisitor m_syntax;
     //! Tread for parsing.
@@ -721,6 +729,11 @@ Editor::Editor(QWidget *parent,
 
 Editor::~Editor()
 {
+}
+
+void Editor::setContextDocument(QSharedPointer<MD::Document> doc)
+{
+    m_d->m_contextDoc = doc;
 }
 
 SyntaxVisitor &Editor::syntaxHighlighter() const
@@ -2401,7 +2414,9 @@ void Editor::onContentChanged()
                      m_d->m_currentParsingCounter,
                      m_d->m_syntax,
                      m_d->m_settings.m_pluginsCfg,
-                     m_d->m_blockLines);
+                     m_d->m_blockLines,
+                     (m_d->m_contextDoc ? m_d->m_contextDoc->clone().staticCast<MD::Document>()
+                                        : QSharedPointer<MD::Document>::create()));
 }
 
 bool operator!=(const QVector<MdUtils::BlockLines *> &b1,

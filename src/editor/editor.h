@@ -97,7 +97,8 @@ Q_SIGNALS:
                    unsigned long long int counter,
                    MdEditor::SyntaxVisitor syntax,
                    const MdPdf::PluginsCfg &pluginsCfg,
-                   QSharedPointer<MdUtils::BlockLines> blocks);
+                   QSharedPointer<MdUtils::BlockLines> blocks,
+                   QSharedPointer<MD::Document> contextDoc);
     //! Link clicked.
     void linkClicked(const QString &url);
     //! Mermaid SVGs ready.
@@ -118,6 +119,9 @@ public:
            QStringListModel *tocModel,
            Mode mode = Mode::WithWebPreview);
     ~Editor() override;
+
+    //! Set context document.
+    void setContextDocument(QSharedPointer<MD::Document> doc);
 
     //! Set document file name.
     void setDocName(const QString &name);
@@ -367,7 +371,8 @@ public Q_SLOTS:
                 unsigned long long int counter,
                 MdEditor::SyntaxVisitor syntax,
                 const MdPdf::PluginsCfg &pluginsCfg,
-                QSharedPointer<MdUtils::BlockLines> blocks);
+                QSharedPointer<MdUtils::BlockLines> blocks,
+                QSharedPointer<MD::Document> contextDoc);
 
 private Q_SLOTS:
     //! Do parsing.
@@ -400,6 +405,8 @@ private:
     QSharedPointer<MdUtils::BlockLines> m_oldBlocks;
     //! Mermaid renderer.
     MdPdf::Diagram *m_diagram;
+    //! Context init document.
+    QSharedPointer<MD::Document> m_contextDoc;
 };
 
 //

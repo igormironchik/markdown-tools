@@ -65,19 +65,9 @@ void UndoEditCell::changeCellContentTo(MD::Block *p)
 
     BlocksCollector c;
     if (p->type() == MD::ItemType::Paragraph) {
-        c.collect(
-            m_settings,
-            cellBlock,
-            static_cast<MD::Paragraph *>(p),
-            m_thread,
-            m_wd);
+        c.collect(m_settings, cellBlock, static_cast<MD::Paragraph *>(p), m_thread, m_wd);
     } else {
-        c.collect(
-            m_settings,
-            cellBlock,
-            static_cast<MD::TableCell *>(p),
-            m_thread,
-            m_wd);
+        c.collect(m_settings, cellBlock, static_cast<MD::TableCell *>(p), m_thread, m_wd);
     }
 }
 

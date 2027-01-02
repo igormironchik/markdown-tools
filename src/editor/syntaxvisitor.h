@@ -56,7 +56,8 @@ public:
     //! Hyghlight syntax.
     void highlight(QStringList *stream,
                    QSharedPointer<MD::Document> doc,
-                   const Colors &cols);
+                   const Colors &cols,
+                   QSharedPointer<MD::Document> contextDoc);
 
     //! \return Colors scheme.
     const Colors &colors() const;

@@ -330,6 +330,11 @@ void BlocksPane::stop()
     updateGeometry();
     setUpdatesEnabled(true);
 
+    m_footnotesCount = 0;
+    m_firstFootnote = nullptr;
+    m_lastFootnote = nullptr;
+    m_linkRefsCount = 0;
+    m_lastLinkRef = nullptr;
     m_undo->clear();
 }
 
@@ -398,8 +403,12 @@ void BlocksPane::hideEditor()
         } break;
 
         default: {
+            auto doc = QSharedPointer<MD::Document>::create();
+            doc->setLabeledLinks(m_doc->labeledLinks());
+            doc->setFootnotesMap(m_doc->footnotesMap());
+
             m_editor.m_parent->applyEdits(m_hash,
-                                          m_parser.parse(stream, info.absolutePath(), info.fileName()),
+                                          m_parser.parse(stream, info.absolutePath(), info.fileName(), doc),
                                           info.absolutePath());
         } break;
         }
@@ -562,6 +571,12 @@ void BlocksPane::showEditorFor(Block *block)
         QTextStream stream(&md);
         stream << *block->mdItem();
 
+        auto contextDoc = QSharedPointer<MD::Document>::create();
+        contextDoc->setLabeledLinks(m_doc->labeledLinks());
+        contextDoc->setFootnotesMap(m_doc->footnotesMap());
+
+        m_editor.m_editor->setDocName(docName());
+        m_editor.m_editor->setContextDocument(contextDoc);
         m_editor.m_editor->setText(md);
 
         initEditMenu();

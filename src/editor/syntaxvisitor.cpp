@@ -176,6 +176,8 @@ struct SyntaxVisitorPrivate {
     QFont m_font;
     //! Lines stream.
     QStringList *m_stream = nullptr;
+    //! Context document.
+    QSharedPointer<MD::Document> m_contextDoc;
     //! Additional style that should be applied for any item.
     int m_additionalStyle = 0;
     //! Is spelling check enabled?
@@ -366,13 +368,15 @@ void SyntaxVisitor::highlightNextMisspelled(QPlainTextEdit *editor)
 
 void SyntaxVisitor::highlight(QStringList *stream,
                               QSharedPointer<MD::Document> doc,
-                              const Colors &cols)
+                              const Colors &cols,
+                              QSharedPointer<MD::Document> contextDoc)
 {
     m_d->m_misspelledPos.clear();
     m_d->m_codeRects.clear();
     m_d->m_currentHighlightedMisspelled = {-1, -1};
     m_d->m_colors = cols;
     m_d->m_stream = stream;
+    m_d->m_contextDoc = contextDoc;
 
     MD::PosCache::initialize(doc);
 
@@ -431,6 +435,10 @@ void SyntaxVisitor::onUserDefined(MD::Item *i)
 
 void SyntaxVisitor::onReferenceLink(MD::Link *l)
 {
+    if (m_d->m_contextDoc->labeledLinks().contains(l->url())) {
+        return;
+    }
+
     if (m_d->m_colors.m_enabled) {
         QTextCharFormat format;
         format.setForeground(m_d->m_colors.m_referenceColor);
@@ -918,6 +926,10 @@ void SyntaxVisitor::onFootnoteRef(MD::FootnoteRef *ref)
 
 void SyntaxVisitor::onFootnote(MD::Footnote *f)
 {
+    if (m_d->m_contextDoc && m_d->m_contextDoc->footnotesMap().contains(f->id())) {
+        return;
+    }
+
     if (m_d->m_colors.m_enabled) {
         QTextCharFormat format;
         format.setForeground(m_d->m_colors.m_referenceColor);
