@@ -110,7 +110,7 @@ void InlineCode::draw(QPainter &p,
     }
 
     p.drawRoundedRect(rect().adjusted(0, 1, 0, -1), s_margin, s_margin);
-    p.setPen(linkColor());
+    p.setPen(color());
     p.drawText(rect(), Qt::AlignCenter, m_c->text());
     drawUnderline(p, highlightLink);
     p.restore();

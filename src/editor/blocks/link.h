@@ -47,7 +47,7 @@ public:
     //! \return Link.
     virtual MD::Item *link() const;
     //! \return Link color.
-    QColor linkColor() const;
+    QColor color(bool forceLink = false) const;
     //! \return Baseline offset from top (positive number).
     virtual int baseline() const;
     //! \return Current settings.

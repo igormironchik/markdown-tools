@@ -31,8 +31,7 @@ public:
                   BlocksPane *pane);
     ~FootnotesLine() override;
 
-    QSize sizeHint() const override;
-    QSize minimumSizeHint() const override;
+    void updateFont(const QFont &f) override;
 
 protected:
     void paintEvent(QPaintEvent *) override;

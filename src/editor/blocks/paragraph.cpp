@@ -124,14 +124,14 @@ void Paragraph::resizeEvent(QResizeEvent *e)
 {
     Block::resizeEvent(e);
 
-    m_layout.setGeometry(contentsRect());
+    setMinimumHeight(m_layout.setGeometry(contentsRect()));
 
     e->accept();
 }
 
 void Paragraph::onUpdateLayout()
 {
-    m_layout.setGeometry(contentsRect());
+    setMinimumHeight(m_layout.setGeometry(contentsRect()));
 
     updateGeometry();
 }

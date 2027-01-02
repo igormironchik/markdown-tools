@@ -53,10 +53,10 @@ int ParagraphLayout::heightForWidth(int width) const
     return m_cachedHeight;
 }
 
-void ParagraphLayout::setGeometry(const QRect &rect)
+int ParagraphLayout::setGeometry(const QRect &rect)
 {
     m_rect = rect;
-    doLayout(rect, false);
+    return doLayout(rect, false);
 }
 
 int ParagraphLayout::firstBaseline() const

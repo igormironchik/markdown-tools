@@ -42,7 +42,7 @@ public:
     int heightForWidth(int width) const;
     int count() const;
     InlineBlock *blockAt(int index) const;
-    void setGeometry(const QRect &rect);
+    int setGeometry(const QRect &rect);
     int firstBaseline() const;
     void draw(QPainter &p);
     void invalidate();

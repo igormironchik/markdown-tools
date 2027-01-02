@@ -46,9 +46,9 @@ bool InlineBlock::isPartOfLink(MD::Item *l) const
     return (isLink() && m_l == l);
 }
 
-QColor InlineBlock::linkColor() const
+QColor InlineBlock::color(bool forceLink) const
 {
-    if (isLink()) {
+    if (isLink() || forceLink) {
         if (settings().m_colors.m_enabled) {
             return settings().m_colors.m_linkColor;
         }
@@ -130,7 +130,7 @@ void InlineBlock::drawUnderline(QPainter &p,
 {
     if (draw) {
         p.save();
-        p.setPen(linkColor());
+        p.setPen(color(true));
         p.drawLine(rect().x(),
                    rect().y() + baseline() + 1,
                    rect().x() + rect().width() + 1,

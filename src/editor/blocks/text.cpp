@@ -66,7 +66,7 @@ void Text::draw(QPainter &p,
 {
     p.save();
     p.setFont(font());
-    p.setPen(linkColor());
+    p.setPen(color());
     p.drawText(rect(), Qt::AlignCenter, m_word);
     drawUnderline(p, highlightLink);
     p.restore();

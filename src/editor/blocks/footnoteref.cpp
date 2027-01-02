@@ -64,7 +64,7 @@ void FootnoteRef::draw(QPainter &p,
 {
     p.save();
     if (settings().m_colors.m_enabled) {
-        p.setPen(linkColor());
+        p.setPen(color(true));
     } else {
         p.setPen(parentWidget()->palette().color(QPalette::Highlight));
     }

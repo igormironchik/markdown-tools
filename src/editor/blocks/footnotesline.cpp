@@ -40,15 +40,12 @@ FootnotesLine::FootnotesLine(const Settings &s,
 
 FootnotesLine::~FootnotesLine() = default;
 
-QSize FootnotesLine::sizeHint() const
+void FootnotesLine::updateFont(const QFont &f)
 {
-    return minimumSizeHint();
-}
+    Block::updateFont(f);
 
-QSize FootnotesLine::minimumSizeHint() const
-{
-    const auto fm = fontMetrics();
-    return QSize(fm.averageCharWidth(), fm.lineSpacing());
+    const auto fm = QFontMetrics(f);
+    setMinimumHeight(fm.lineSpacing());
 }
 
 void FootnotesLine::paintEvent(QPaintEvent *e)
