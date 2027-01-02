@@ -12,6 +12,7 @@
 #include "const.h"
 #include "md.h"
 #include "tablecell.h"
+#include "undoeditcell.h"
 
 // md4qt include.
 #include <md4qt/src/constants.h>
@@ -135,6 +136,16 @@ void Table::insertCell(TableCell *c,
     Block::appendBlock(c);
 }
 
+TableCell *Table::cell(int row,
+                       int column) const
+{
+    if (m_layout->rowCount() > row && m_layout->columnCount() > column) {
+        return static_cast<TableCell *>(m_layout->itemAtPosition(row, column)->widget());
+    }
+
+    return nullptr;
+}
+
 bool Table::insertEditorFor(QWidget *w)
 {
     const auto idx = m_layout->indexOf(w);
@@ -195,28 +206,35 @@ void Table::applyEdits(QHash<MD::Item *,
             const auto modified =
                 *static_cast<MD::Paragraph *>(collectFrom->items().at(1).get()) != *editor().m_cell->mdItem();
 
-            editor().m_cell->clear();
-
-            auto mdTableCell = static_cast<MD::TableCell *>(editor().m_cell->mdItem());
-            MD::Block::Items items;
-            auto p = static_cast<MD::Paragraph *>(collectFrom->items().at(1).get());
-
-            for (auto it = p->items().cbegin(), last = p->items().cend(); it != last; ++it) {
-                if ((*it)->type() != MD::ItemType::LineBreak) {
-                    items.append(*it);
-                }
-            }
-
-            mdTableCell->setItems(items);
-
-            BlocksCollector c;
-            c.collect(settings(), editor().m_cell, p, workingThread(), wd);
-
             m_layout->removeWidget(m_overlay);
             m_overlay->clearWidget(editor().m_editorPane);
             editor().m_editorPane->setContentsMargins(0, 0, 0, 0);
             editor().m_cell->setParent(this);
             m_layout->addWidget(editor().m_cell, m_editRow, m_editColumn);
+
+            if (modified) {
+                blocksPane()->undoStack()->push(new UndoEditCell(settings(),
+                                                                 document(),
+                                                                 blocksPane(),
+                                                                 m_editRow,
+                                                                 m_editColumn,
+                                                                 m_t,
+                                                                 workingThread(),
+                                                                 collectFrom,
+                                                                 wd));
+            } else {
+                UndoEditCell command(settings(),
+                                     document(),
+                                     blocksPane(),
+                                     m_editRow,
+                                     m_editColumn,
+                                     m_t,
+                                     workingThread(),
+                                     collectFrom,
+                                     wd);
+                command.redo();
+            }
+
             editor().m_cell->updateFont(settings().m_blockFont);
             editor().m_cell->show();
             editor().m_cell->updateGeometry();

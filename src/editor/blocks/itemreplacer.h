@@ -29,12 +29,17 @@ struct Indexes {
 };
 
 //! Find indexes to item.
-Indexes
-findIndexes(QSharedPointer<MD::Document> doc,
-            MD::Item *oldItem);
+Indexes findIndexes(QSharedPointer<MD::Document> doc,
+                    MD::Item *oldItem);
 
 //! \return Parent block.
-Block * findParentBlock(const Indexes &idxs, BlocksPane *pane, QSharedPointer<MD::Document> doc);
+Block *findParentBlock(const Indexes &idxs,
+                       BlocksPane *pane,
+                       QSharedPointer<MD::Document> doc);
+
+//! \return Item.
+MD::Item *findItem(const Indexes &idxs,
+                   QSharedPointer<MD::Document> doc);
 
 struct Replaced {
     MD::Block *m_parent = nullptr;

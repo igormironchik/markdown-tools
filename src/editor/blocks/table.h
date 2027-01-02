@@ -54,6 +54,8 @@ public:
     void insertCell(TableCell *c,
                     int row,
                     int column);
+    TableCell *cell(int row,
+                    int column) const;
 
 protected:
     bool insertEditorFor(QWidget *w) override;

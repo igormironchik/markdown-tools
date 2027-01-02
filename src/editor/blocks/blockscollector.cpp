@@ -209,6 +209,26 @@ void BlocksCollector::collect(const Settings &settings,
     onParagraph(p, false, false);
 }
 
+void BlocksCollector::collect(const Settings &settings,
+                              TableCell *parent,
+                              MD::TableCell *c,
+                              QThread *workingThread,
+                              const QString &wd)
+{
+    m_pane = nullptr;
+    m_workingThread = workingThread;
+    m_settings = &settings;
+    m_editor = nullptr;
+    m_hash = nullptr;
+    m_stack.push(parent);
+    m_skipTopLevel = true;
+    m_wd = wd;
+
+    QScopedValueRollback v(m_inTableCell, true);
+
+    onTableCell(c);
+}
+
 void BlocksCollector::processFootnotes()
 {
     if (!m_fns.isEmpty()) {
@@ -586,6 +606,8 @@ void BlocksCollector::onTable(MD::Table *t)
         if (cell) {
             m_lastLine = cell->startLine();
 
+            QScopedValueRollback v(m_inTableCell, true);
+
             MD::Visitor::onTableCell(cell);
         }
 
@@ -637,6 +659,9 @@ void BlocksCollector::onRawHtml(MD::RawHtml *h)
 
     if (m_inParagraph) {
         static_cast<Paragraph *>(parent)->addBlock(
+            QSharedPointer<InlineRawHtml>::create(*m_settings, h, m_currentLink, m_workingThread, parent));
+    } else if (m_inTableCell) {
+        static_cast<TableCell *>(parent)->addBlock(
             QSharedPointer<InlineRawHtml>::create(*m_settings, h, m_currentLink, m_workingThread, parent));
     } else {
         const auto useIdx = m_stack.size() == 1;

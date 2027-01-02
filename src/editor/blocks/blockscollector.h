@@ -78,6 +78,13 @@ public:
                  QThread *workingThread,
                  const QString &wd);
 
+    //! Collect blocks.
+    void collect(const Settings &settings,
+                 TableCell *parent,
+                 MD::TableCell *c,
+                 QThread *workingThread,
+                 const QString &wd);
+
 private:
     void processFootnotes();
     void processRefs(QSharedPointer<MD::Document> doc,
@@ -122,6 +129,7 @@ private:
     QVector<MD::Footnote *> m_fns;
     qsizetype m_lastLine = -1;
     bool m_inParagraph = false;
+    bool m_inTableCell = false;
     bool m_skipTopLevel = false;
     bool m_useHandle = true;
     MD::Link *m_currentLink = nullptr;

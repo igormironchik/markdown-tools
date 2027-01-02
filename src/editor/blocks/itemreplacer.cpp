@@ -4,9 +4,9 @@
 */
 
 // md-editor include.
+#include "itemreplacer.h"
 #include "block.h"
 #include "blockspane.h"
-#include "itemreplacer.h"
 #include "footnote.h"
 
 namespace MdEditor
@@ -56,11 +56,10 @@ void processHeading(QSharedPointer<MD::Document> doc,
     }
 }
 
-Indexes
-findIndexes(QSharedPointer<MD::Document> doc,
-        QSharedPointer<MD::Item> item,
-        MD::Item *oldItem,
-        Indexes idxs)
+Indexes findIndexes(QSharedPointer<MD::Document> doc,
+                    QSharedPointer<MD::Item> item,
+                    MD::Item *oldItem,
+                    Indexes idxs)
 {
     if (isBlock(item.get())) {
         auto block = item.staticCast<MD::Block>();
@@ -90,9 +89,8 @@ findIndexes(QSharedPointer<MD::Document> doc,
     return {};
 }
 
-Indexes
-findIndexes(QSharedPointer<MD::Document> doc,
-            MD::Item *oldItem)
+Indexes findIndexes(QSharedPointer<MD::Document> doc,
+                    MD::Item *oldItem)
 {
     Indexes idxs;
     idxs.m_collection = Indexes::Item;
@@ -138,7 +136,9 @@ findIndexes(QSharedPointer<MD::Document> doc,
     return {};
 }
 
-Block * findParentBlock(const Indexes &idxs, BlocksPane *pane, QSharedPointer<MD::Document> doc)
+Block *findParentBlock(const Indexes &idxs,
+                       BlocksPane *pane,
+                       QSharedPointer<MD::Document> doc)
 {
     Block *root = pane;
 
@@ -179,6 +179,38 @@ Block * findParentBlock(const Indexes &idxs, BlocksPane *pane, QSharedPointer<MD
     return root;
 }
 
+MD::Item *findItem(const Indexes &idxs,
+                   QSharedPointer<MD::Document> doc)
+{
+    MD::Item *root = nullptr;
+
+    if (idxs.m_collection == Indexes::Item) {
+        root = doc->items().at(idxs.m_idxs.front() + 1).get();
+    } else {
+        qsizetype i = 0;
+
+        for (auto it = doc->footnotesMap().cbegin(), last = doc->footnotesMap().cend(); it != last; ++it) {
+            if (i == idxs.m_idxs.front()) {
+                root = it.value().footnote().get();
+                break;
+            }
+
+            ++i;
+        }
+    }
+
+    for (auto i = 1; i < idxs.m_idxs.size(); ++i) {
+        if (isBlock(root)) {
+            root = static_cast<MD::Block *>(root)->items().at(idxs.m_idxs[i]).get();
+        } else {
+            root = nullptr;
+            break;
+        }
+    }
+
+    return root;
+}
+
 Replaced replace(QSharedPointer<MD::Document> doc,
                  QSharedPointer<MD::Item> newItem,
                  const Indexes &idxs)
@@ -186,7 +218,11 @@ Replaced replace(QSharedPointer<MD::Document> doc,
     Replaced ret;
 
     if (idxs.m_collection == Indexes::Item) {
-        ret.m_parent = static_cast<MD::Block *>(doc->items().at(idxs.m_idxs.front() + 1).get());
+        if (idxs.m_idxs.size() > 1) {
+            ret.m_parent = static_cast<MD::Block *>(doc->items().at(idxs.m_idxs.front() + 1).get());
+        } else {
+            ret.m_parent = doc.get();
+        }
     } else {
         qsizetype i = 0;
 
@@ -203,9 +239,10 @@ Replaced replace(QSharedPointer<MD::Document> doc,
     }
 
     auto items = ret.m_parent->items();
-    ret.m_current = items.at(idxs.m_idxs.back()).get();
+    const auto idx = idxs.m_idxs.size() > 1 ? idxs.m_idxs.back() : idxs.m_idxs.back() + 1;
+    ret.m_current = items.at(idx).get();
     processHeading(doc, ret.m_current, newItem);
-    items[idxs.m_idxs.back()] = newItem;
+    items[idx] = newItem;
     ret.m_parent->setItems(items);
 
     return ret;

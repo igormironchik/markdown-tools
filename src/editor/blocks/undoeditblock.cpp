@@ -58,7 +58,7 @@ void processHeading(QSharedPointer<MD::Document> doc,
 }
 
 void undoHeading(QSharedPointer<MD::Document> doc,
-                    QSharedPointer<MD::Item> item)
+                 QSharedPointer<MD::Item> item)
 {
     if (item->type() == MD::ItemType::Heading) {
         auto headings = doc->labeledHeadings();
@@ -102,16 +102,7 @@ void UndoEditBlock::redo()
     }
 
     BlocksCollector c;
-    c.collect(m_hash,
-              m_settings,
-              m_doc,
-              m_blocksPane,
-              parent,
-              m_thread,
-              m_editor,
-              m_collectFrom,
-              m_editor.m_idx,
-              m_wd);
+    c.collect(m_hash, m_settings, m_doc, m_blocksPane, parent, m_thread, m_editor, m_collectFrom, m_editor.m_idx, m_wd);
 }
 
 void UndoEditBlock::undo()
@@ -137,16 +128,7 @@ void UndoEditBlock::undo()
     doc->appendItem(m_oldItem);
 
     BlocksCollector c;
-    c.collect(m_hash,
-              m_settings,
-              m_doc,
-              m_blocksPane,
-              parent,
-              m_thread,
-              m_editor,
-              doc,
-              m_editor.m_idx,
-              m_wd);
+    c.collect(m_hash, m_settings, m_doc, m_blocksPane, parent, m_thread, m_editor, doc, m_editor.m_idx, m_wd);
 }
 
 } /* namespace MdEditor */
